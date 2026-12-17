@@ -3,15 +3,49 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "start:dev": "node --env-file=.env --watch dist/main.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
+    "lint": "eslint src test vitest.config.ts --max-warnings=0",
+    "format": "prettier --write src test package.json tsconfig.json tsconfig.build.json vitest.config.ts eslint.config.mjs .prettierrc.json docker-compose.yml .github README.md",
+    "format:check": "prettier --check src test package.json tsconfig.json tsconfig.build.json vitest.config.ts eslint.config.mjs .prettierrc.json docker-compose.yml .github README.md",
+    "start:local": "node --env-file=.env dist/main.js",
+    "migration:show": "npm run --silent build && node --env-file=.env node_modules/typeorm/cli.js migration:show -d dist/database/data-source.js",
+    "migration:run": "npm run --silent build && node --env-file=.env node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
+    "migration:revert": "npm run --silent build && node --env-file=.env node_modules/typeorm/cli.js migration:revert -d dist/database/data-source.js",
+    "test:fixtures": "vitest run --project fixtures",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "vitest run --project e2e"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.7.0",
+    "@nestjs/core": "12.7.0",
+    "@nestjs/platform-express": "12.7.0",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typeorm": "1.1.4",
+    "zod": "3.25.76"
   },
   "devDependencies": {
-    "typescript": "5.8.3",
-    "vitest": "3.2.4",
-    "zod": "3.25.76",
-    "@types/node": "22.15.30"
+    "@testcontainers/postgresql": "12.2.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "8.23.1",
+    "@types/supertest": "7.2.1",
+    "eslint": "^9.39.0",
+    "prettier": "^3.9.0",
+    "supertest": "7.3.2",
+    "testcontainers": "12.2.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "~4.1.0"
   }
 }

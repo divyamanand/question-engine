@@ -1,0 +1,76 @@
+name: Deploy staging
+
+on:
+  # Called by CI after every gate has passed on main.
+  workflow_call:
+  # Manual redeploy or rollback.
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of a commit on main (empty deploys the latest)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Migrate, deploy and verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_URL }}
+    steps:
+      # Current tooling and the release being deployed are separate, so a rollback uses today's scripts.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select the commit
+        id: release
+        env:
+          REQUESTED: ${{ inputs.commit || github.sha }}
+        run: |
+          if ! [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]; then echo '::error::Use a full 40-character SHA'; exit 1; fi
+          if ! git merge-base --is-ancestor "$REQUESTED" "$GITHUB_SHA"; then echo '::error::The commit is not on this branch'; exit 1; fi
+          git worktree add --detach release "$REQUESTED"
+          echo "sha=$REQUESTED" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: release/.nvmrc
+      - name: Build the release
+        working-directory: release
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Apply migrations
+        working-directory: release
+        env:
+          DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+          NODE_ENV: production
+          DB_SSL_MODE: verify-full
+          DB_CONNECT_TIMEOUT_MS: '10000'
+          DB_QUERY_TIMEOUT_MS: '60000'
+        run: |
+          # Driver errors can name the role and host, and these logs are public.
+          # shellcheck disable=SC2016
+          node -e 'const u = new URL(process.env.DATABASE_URL); for (const v of [u.hostname, u.username, u.password, decodeURIComponent(u.password)]) console.log(`::add-mask::${v}`)'
+          node node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js
+      - name: Deploy the commit
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          SHA: ${{ steps.release.outputs.sha }}
+        run: |
+          if [ -z "$HOOK" ]; then echo '::error::RENDER_DEPLOY_HOOK_URL is not set in the staging environment'; exit 1; fi
+          curl --fail -sS --retry 3 --max-time 30 -o /dev/null -X POST "$HOOK&ref=$SHA"
+      - name: Verify the live service
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
+          SHA: ${{ steps.release.outputs.sha }}
+        run: scripts/smoke-staging.sh "$STAGING_URL" "$SHA"

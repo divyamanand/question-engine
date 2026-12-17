@@ -1,0 +1,27 @@
+# Staging blueprint. Nothing is created until the owner applies it in Render.
+# Runbook: docs/phase-00/00.1.8-staging.md
+services:
+  - type: web
+    name: question-engine-staging
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    # GitHub Actions deploys, after CI and migrations.
+    autoDeployTrigger: 'off'
+    # Liveness: frequent platform checks must not keep the serverless database awake.
+    healthCheckPath: /health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL_MODE
+        value: verify-full
+      - key: DB_POOL_MAX
+        value: '5'
+      # Provisional allowance for a serverless database waking up; adjust after measuring.
+      - key: DB_CONNECT_TIMEOUT_MS
+        value: '10000'
+      - key: DB_READY_TIMEOUT_MS
+        value: '5000'

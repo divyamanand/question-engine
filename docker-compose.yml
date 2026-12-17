@@ -1,0 +1,38 @@
+# Local development stack. The credentials are local-only and match .env.example.
+services:
+  app:
+    build: .
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      DATABASE_URL: postgresql://qe_local:qe_local_dev_only@db:5432/question_engine
+      # Plaintext is accepted in production only for private host names such as `db`.
+      DB_SSL_MODE: disable
+    ports:
+      - '127.0.0.1:${QE_APP_PORT:-3000}:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+    # Longer than the application's own limits: 3 s for HTTP plus 5 s for the pool.
+    stop_grace_period: 15s
+
+  db:
+    image: postgres:18.7-bookworm@sha256:d61945156bb80d74caf2b77220d826eca2c1bc4e28fc8d9a4b3b7addd490ad3d
+    environment:
+      POSTGRES_USER: qe_local
+      POSTGRES_PASSWORD: qe_local_dev_only
+      POSTGRES_DB: question_engine
+    ports:
+      - '127.0.0.1:${QE_DB_PORT:-15432}:5432'
+    volumes:
+      # PostgreSQL 18 images keep data in a versioned directory below this path.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # TCP, because the temporary server used during first initialization listens only on a socket.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'qe_local', '-d', 'question_engine']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

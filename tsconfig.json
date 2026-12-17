@@ -6,9 +6,11 @@
     "strict": true,
     "noEmit": true,
     "resolveJsonModule": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "types": ["node"]
   },
-  "include": [
-    "fixtures/**/*.ts"
-  ]
+  "include": ["src/**/*.ts", "test/**/*.ts", "fixtures/**/*.ts"]
 }
