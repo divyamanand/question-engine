@@ -15,7 +15,7 @@ export type EnvironmentConfig = Readonly<{
 }>;
 
 export class EnvironmentConfigurationError extends Error {
-  constructor(fields: readonly ('NODE_ENV' | 'PORT')[]) {
+  constructor(readonly fields: readonly string[]) {
     super(`Invalid environment configuration: ${fields.join(', ')}`);
     this.name = 'EnvironmentConfigurationError';
   }
