@@ -10,6 +10,7 @@ pass() { echo "ok: $*"; }
 
 # `! grep` does not stop a script under `set -e`, so absence needs an explicit branch.
 assert_absent() { # pattern file
+  if [ ! -f "$2" ]; then fail "missing file $2"; fi
   if grep -Eq -- "$1" "$2"; then fail "forbidden text matching '$1' found in $2"; fi
 }
 
@@ -46,6 +47,7 @@ free_port() {
 self_test() { # scratch_directory
   echo 'known SENTINEL value' >"$1/self-test"
   if (assert_absent SENTINEL "$1/self-test") 2>/dev/null; then fail 'assert_absent accepted a known sentinel'; fi
+  if (assert_absent SENTINEL "$1/no-such-file") 2>/dev/null; then fail 'assert_absent accepted a missing file'; fi
   (assert_absent OTHER "$1/self-test") || fail 'assert_absent rejected clean text'
   pass 'negative assertion detects a known sentinel'
 }

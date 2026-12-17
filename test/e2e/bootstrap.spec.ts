@@ -38,7 +38,7 @@ describe('application bootstrap', () => {
     );
   });
 
-  it('rejects when the database is unavailable and destroys nothing twice', async () => {
+  it('rejects without logging credentials when the database refuses them', async () => {
     const output: string[] = [];
     const capture = (chunk: unknown): boolean => {
       output.push(String(chunk));

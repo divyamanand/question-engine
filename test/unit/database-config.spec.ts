@@ -128,6 +128,18 @@ describe('database configuration contract', () => {
   );
 });
 
+describe('plaintext rule outside production', () => {
+  const DATABASE_URL = 'postgresql://u:p@db.example.com/db';
+
+  it.each([undefined, '', 'prod', 'PRODUCTION'])('fails closed for NODE_ENV %j', (NODE_ENV) => {
+    expect(() => parseDatabaseConfig({ ...valid, NODE_ENV, DATABASE_URL })).toThrow('DB_SSL_MODE');
+  });
+
+  it.each(['development', 'test'])('permits a remote host for NODE_ENV %s', (NODE_ENV) => {
+    expect(parseDatabaseConfig({ ...valid, NODE_ENV, DATABASE_URL }).sslMode).toBe('disable');
+  });
+});
+
 describe('runtime configuration', () => {
   it('composes application and database configuration', () => {
     const config = parseRuntimeConfig(valid);

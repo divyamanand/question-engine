@@ -1,4 +1,5 @@
 import { Logger } from '@nestjs/common';
+import type { Client } from 'pg';
 import type { DataSourceOptions } from 'typeorm';
 import type { DatabaseConfig } from '../config/database.js';
 import { migrations } from './migrations/index.js';
@@ -24,6 +25,9 @@ export function createDataSourceOptions(config: DatabaseConfig) {
       statement_timeout: config.queryTimeoutMs,
       query_timeout: config.queryTimeoutMs + CLIENT_TIMEOUT_GRACE_MS,
       keepAlive: true,
+      // Between checkout and TypeORM attaching its listener a client has none, and an
+      // 'error' event in that gap would terminate the process.
+      onConnect: (client: Client) => void client.on('error', () => undefined),
     },
     // The default handler prints the raw driver error.
     poolErrorHandler: () => Logger.warn('An idle database connection was lost', 'Database'),

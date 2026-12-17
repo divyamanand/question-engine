@@ -41,7 +41,7 @@ expect_startup_failure() { # log_name expected_message [VAR=value...]
   env -i PATH="$PATH" "$@" node dist/main.js >"$log" 2>&1 || code=$?
   assert_equal 1 "$code" "exit code for $log"
   assert_present "$message" "$log"
-  assert_absent 'SENTINEL|successfully started' "$log"
+  assert_absent 'SENTINEL|Listening on port' "$log"
 }
 expect_startup_failure missing 'Invalid environment configuration: PORT, DATABASE_URL, DB_SSL_MODE' NODE_ENV=production
 expect_startup_failure invalid 'Invalid environment configuration: NODE_ENV, PORT, DATABASE_URL, DB_SSL_MODE' \

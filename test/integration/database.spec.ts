@@ -1,7 +1,11 @@
 import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { DataSource } from 'typeorm';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { connectDataSource, disconnectDataSource } from '../../src/database/connection.js';
+import {
+  connectDataSource,
+  disconnectDataSource,
+  pingDatabase,
+} from '../../src/database/connection.js';
 import { createDataSourceOptions } from '../../src/database/database.options.js';
 import { testConfig } from '../support/config.js';
 import {
@@ -12,7 +16,7 @@ import {
   databaseUrl,
   startPostgres,
 } from '../support/postgres.js';
-import { READY_FOR_QUERY, TcpProxy } from '../support/tcp-proxy.js';
+import { fatalError, READY_FOR_QUERY, TcpProxy } from '../support/tcp-proxy.js';
 import { elapsed, waitFor } from '../support/wait-for.js';
 
 describe('PostgreSQL connectivity', () => {
@@ -168,6 +172,18 @@ describe('PostgreSQL connectivity', () => {
       'terminated connections',
     );
     expect(await source.query('SELECT 1 AS value')).toEqual([{ value: 1 }]);
+  });
+
+  it('survives a session that is terminated as soon as it becomes ready', async () => {
+    const { proxy: terminating, target } = await proxy();
+    const source = dataSource(target, { DB_POOL_MAX: '2' });
+    await connectDataSource(source);
+    const busy = source.query('SELECT pg_sleep(0.5)');
+    terminating.appendToReady = fatalError();
+    await expect(pingDatabase(source)).rejects.toThrow();
+    terminating.appendToReady = undefined;
+    await busy;
+    await pingDatabase(source);
   });
 
   it('closes every connection on disconnect and tolerates a repeated call', async () => {

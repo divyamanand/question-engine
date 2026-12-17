@@ -3,6 +3,15 @@ import { createConnection, createServer, type AddressInfo, type Socket } from 'n
 /** First ReadyForQuery message: authentication is complete and the session is usable. */
 export const READY_FOR_QUERY = Buffer.from([0x5a, 0, 0, 0, 5, 0x49]);
 
+/** A FATAL ErrorResponse such as the one sent when an administrator terminates a session. */
+export function fatalError(): Buffer {
+  const fields = Buffer.from('SFATAL\0C57P01\0Mterminating connection SENTINEL\0\0');
+  const header = Buffer.alloc(5);
+  header.write('E');
+  header.writeInt32BE(fields.length + 4, 1);
+  return Buffer.concat([header, fields]);
+}
+
 /**
  * Loopback proxy that can silently drop traffic on established connections, which
  * models a network partition: no RST or FIN ever reaches the client.
@@ -14,6 +23,8 @@ export class TcpProxy {
   readonly clients = new Set<Socket>();
   stallNewConnections = false;
   stallAfter: Buffer | undefined;
+  /** Delivered in the same write as ReadyForQuery, so the client sees both at once. */
+  appendToReady: Buffer | undefined;
 
   constructor(private readonly target: { host: string; port: number }) {}
 
@@ -52,7 +63,8 @@ export class TcpProxy {
     });
     upstream.on('data', (chunk) => {
       if (this.stalled.has(client)) return;
-      client.write(chunk);
+      const append = this.appendToReady && chunk.includes(READY_FOR_QUERY);
+      client.write(append ? Buffer.concat([chunk, this.appendToReady!]) : chunk);
       if (this.stallAfter && chunk.includes(this.stallAfter)) this.stalled.add(client);
     });
   }

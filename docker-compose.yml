@@ -13,7 +13,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    # Longer than the application's own 5 s limit for closing the pool.
+    # Longer than the application's own limits: 3 s for HTTP plus 5 s for the pool.
     stop_grace_period: 15s
 
   db:

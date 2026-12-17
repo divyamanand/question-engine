@@ -70,6 +70,11 @@ describe('health endpoints', () => {
   });
   afterEach(async () => {
     await app?.close();
+    const log = output.splice(0).join('');
+    expect(log).toContain('Nest application successfully started');
+    expect(log).not.toContain(credentials.username);
+    expect(log).not.toContain(credentials.password);
+    expect(log).not.toMatch(/ECONNREFUSED|terminating connection|timeout/i);
   });
   afterAll(async () => {
     vi.restoreAllMocks();
@@ -157,13 +162,5 @@ describe('health endpoints', () => {
     const responses = await Promise.all(Array.from({ length: 100 }, () => ready()));
     expect(new Set(responses.map((response) => response.status))).toEqual(new Set([200]));
     expect(await appConnectionCount(container)).toBe(1);
-  });
-
-  it('never logs credentials or driver errors during the outages above', () => {
-    const log = output.join('');
-    expect(log).toContain('Nest application successfully started');
-    expect(log).not.toContain(credentials.username);
-    expect(log).not.toContain(credentials.password);
-    expect(log).not.toMatch(/ECONNREFUSED|terminating connection|timeout/i);
   });
 });

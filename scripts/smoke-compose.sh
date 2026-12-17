@@ -63,7 +63,7 @@ if [ $((SECONDS - STARTED)) -gt 8 ]; then fail 'graceful stop exceeded 8s'; fi
 pass 'SIGTERM produces a clean exit'
 
 compose logs --no-color app >"$WORK/log"
-assert_present 'Nest application successfully started' "$WORK/log"
+assert_present 'Listening on port 3000' "$WORK/log"
 assert_absent 'qe_local|postgres(ql)?://|ECONNREFUSED' "$WORK/log"
 pass 'application log contains no credentials or driver errors'
 

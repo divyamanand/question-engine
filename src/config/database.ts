@@ -86,7 +86,8 @@ export function parseDatabaseConfig(
   }
 
   const { DATABASE_URL: target, DB_SSL_MODE: sslMode, ...limits } = result.data;
-  if (env.NODE_ENV === 'production' && sslMode === 'disable' && !isPrivateHost(target.host)) {
+  const local = env.NODE_ENV === 'development' || env.NODE_ENV === 'test';
+  if (!local && sslMode === 'disable' && !isPrivateHost(target.host)) {
     throw new EnvironmentConfigurationError(['DB_SSL_MODE']);
   }
 

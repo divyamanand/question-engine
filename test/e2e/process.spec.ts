@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { createServer, type AddressInfo } from 'node:net';
+import { once } from 'node:events';
+import { createServer, Socket, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
@@ -14,8 +15,10 @@ import {
   databaseUrl,
   startPostgres,
 } from '../support/postgres.js';
+import { TcpProxy } from '../support/tcp-proxy.js';
+import { waitFor } from '../support/wait-for.js';
 
-const STARTED = 'Nest application successfully started';
+const STARTED = 'Listening on port';
 
 describe('compiled process', () => {
   let container: StartedPostgreSqlContainer;
@@ -54,13 +57,55 @@ describe('compiled process', () => {
     },
   );
 
+  it.each([
+    ['an idle connection', ''],
+    ['partial headers', 'GET /health/live HTTP/1.1\r\nHost: x\r\n'],
+    ['a partial body', 'POST / HTTP/1.1\r\nHost: x\r\nContent-Length: 10\r\n\r\nabc'],
+  ])('exits 0 on SIGTERM while a client holds %s', async (_name, bytes) => {
+    const env = await environment();
+    const app = new NodeProcess(['dist/main.js'], env);
+    const client = new Socket();
+    client.on('error', () => undefined);
+    try {
+      await app.waitForOutput(STARTED);
+      client.connect(Number(env.PORT), '127.0.0.1');
+      await once(client, 'connect');
+      client.write(bytes);
+      await fetch(`http://127.0.0.1:${env.PORT}/health/live`);
+      app.signal('SIGTERM');
+      expect(await app.exitWithin(8000)).toBe(0);
+      expect(await appConnectionCount(container)).toBe(0);
+    } finally {
+      client.destroy();
+      app.signal('SIGKILL');
+    }
+  });
+
+  it('stops promptly when signalled while still connecting to the database', async () => {
+    const silent = new TcpProxy(addressOf(container));
+    silent.stallNewConnections = true;
+    const DATABASE_URL = databaseUrl(await silent.start());
+    const app = new NodeProcess(
+      ['dist/main.js'],
+      await environment({ DATABASE_URL, DB_CONNECT_TIMEOUT_MS: '30000' }),
+    );
+    try {
+      await waitFor(() => silent.clients.size > 0, 8000, 'database connection attempt');
+      app.signal('SIGTERM');
+      expect(await app.exitWithin(2000)).toBe(0);
+      expect(app.output).not.toContain(STARTED);
+    } finally {
+      await silent.stop();
+    }
+  });
+
   it('exits 1 naming every missing field without starting', async () => {
     const app = new NodeProcess(['dist/main.js'], {});
     expect(await app.exitWithin(8000)).toBe(1);
     expect(app.output).toContain(
       'Invalid environment configuration: NODE_ENV, PORT, DATABASE_URL, DB_SSL_MODE',
     );
-    expect(app.output).not.toMatch(/Starting Nest|successfully started/);
+    expect(app.output).not.toMatch(/Starting Nest|Listening/);
   });
 
   it('exits 1 on invalid values without printing them', async () => {
@@ -86,7 +131,7 @@ describe('compiled process', () => {
     const app = new NodeProcess(['dist/main.js'], env);
     expect(await app.exitWithin(8000)).toBe(1);
     expect(app.output).toContain('Database connection failed (28P01)');
-    expect(app.output).not.toMatch(/SENTINEL|successfully started/);
+    expect(app.output).not.toMatch(/SENTINEL|Listening/);
     await expect(fetch(`http://127.0.0.1:${env.PORT}/`)).rejects.toThrow();
   });
 
@@ -101,6 +146,7 @@ describe('compiled process', () => {
       );
       expect(await app.exitWithin(8000)).toBe(1);
       expect(app.output).toContain('Application startup failed');
+      expect(app.output).not.toContain(STARTED);
       expect(await appConnectionCount(container)).toBe(0);
     } finally {
       await new Promise((resolve) => blocker.close(resolve));
