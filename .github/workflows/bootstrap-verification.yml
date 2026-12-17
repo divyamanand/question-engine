@@ -14,14 +14,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-      - name: Resolve lockfile if absent
-        run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --no-audit --no-fund
-          fi
-      - name: Export generated lockfile for read-only retrieval
-        run: |
-          node -e 'const b=require("fs").readFileSync("package-lock.json").toString("base64"); console.log("LOCK_LENGTH="+b.length); for(let i=0;i<b.length;i+=2000) console.log("LOCK_CHUNK_"+(i/2000)+"="+b.slice(i,i+2000))'
       - name: Reproducible install
         run: npm ci --no-audit --no-fund
       - run: npm run format:check

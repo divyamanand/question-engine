@@ -10,13 +10,7 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "esModuleInterop": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
-  "include": [
-    "src/**/*.ts",
-    "test/**/*.ts",
-    "fixtures/**/*.ts"
-  ]
+  "include": ["src/**/*.ts", "test/**/*.ts", "fixtures/**/*.ts"]
 }
