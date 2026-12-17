@@ -4,22 +4,22 @@
 | --- | --- |
 | Project | Question Intelligence Engine |
 | Phase | 00.1 — Backend Foundation |
-| Status | **LOCAL COMPLETE, RELEASE BLOCKED** (staging does not exist) |
+| Status | **COMPLETE**, pending merge and the v0.0.1 tag |
 | Branch | `feat/00-1-backend-foundation` |
 | Baseline SHA | 23e1700d5e6f0acf99ba947cad230c5c9dfef282 |
-| Latest verified code SHA | 0de7268df9358e61d16386b4593de6435c2f9894; later commits change documentation only |
-| Pull request | [#1](https://github.com/divyamanand/question-engine/pull/1), draft, not merged, no tag |
+| Latest verified code SHA | 731828061a6ff2cf5de2b527e04ce938f870caa8; later commits change documentation only |
+| Pull request | [#1](https://github.com/divyamanand/question-engine/pull/1) |
 
 ## Release state
 
 | Gate | State |
 | --- | --- |
 | Implementation | Complete |
-| CI | Passed on 0de7268 |
-| Independent review | Complete: ACCEPT after fixes |
-| Staging | BLOCKED: needs the owner's hosting accounts |
-| Pull request | Draft until staging passes or the owner defers it |
-| Merge and tag v0.0.1 | Not done; needs the owner's approval |
+| CI | Passed on 7318280 |
+| Independent review | ACCEPT on 0de7268. The later deployment workflow and revision header were not part of it |
+| Staging | [Live and verified](https://question-engine-staging.onrender.com/health/ready) |
+| Merge | Approved by the owner; triggers the first automatic deployment |
+| Tag v0.0.1 | Needs the owner's approval |
 
 ## Milestones
 
@@ -29,10 +29,10 @@
 | 00.1.2 Configuration | Complete before this work | [record](00.1.2-environment-configuration.md) |
 | 00.1.3 PostgreSQL | Complete | [record](00.1.3-database.md), e4b26c2 |
 | 00.1.4 Health | Complete | [record](00.1.4-health-endpoints.md), e4e7b9d |
-| 00.1.5 Tests | Complete except T15 | [record and T01–T15 matrix](00.1.5-automated-testing.md), cd147af |
+| 00.1.5 Tests | Complete | [record and T01–T15 matrix](00.1.5-automated-testing.md), cd147af |
 | 00.1.6 Containers | Complete | [record](00.1.6-containerization.md), b7cdae4 |
 | 00.1.7 CI | Complete | [record](00.1.7-continuous-integration.md), cd147af |
-| 00.1.8 Staging | BLOCKED; blueprint and runbook ready | [runbook](00.1.8-staging.md), 6cf687d |
+| 00.1.8 Staging | Complete | [record](00.1.8-staging.md), 6cf687d |
 | 00.1.9 Review | Complete; release pending | [record](00.1.9-release-review.md), 0de7268 |
 
 Architecture and dependency decisions, including rejected alternatives, are in the milestone records.
@@ -50,9 +50,10 @@ macOS 26.5.2 arm64, Node 24.22.2, npm 11.19.1, Docker 29.5.2 on Colima, Compose 
 | RED 00.1.4 | Six HTTP cases returned 404; then the partition case failed against the first implementation |
 | RED 00.1.6 | Smoke script failed: no Compose configuration |
 | RED review fixes | Four configuration cases, three process cases and one unhandled driver error |
-| GREEN | `npm test`, exit 0, 237 tests: 120 fixtures, 79 unit, 16 integration, 22 e2e |
+| GREEN | `npm test`, exit 0, 241 tests: 120 fixtures, 82 unit, 16 integration, 23 e2e |
 | Fresh clone of 0de7268 | Every gate and both smoke scripts exit 0 |
 | CI on 0de7268 | [Run 50061458827](https://github.com/divyamanand/question-engine/actions/runs/50061458827), three jobs passed |
+| CI on 7318280 | [Run 50066368668](https://github.com/divyamanand/question-engine/actions/runs/50066368668), passed |
 | First CI run | [Run 50058905226](https://github.com/divyamanand/question-engine/actions/runs/50058905226) on 6cf687d |
 | Fixtures | Byte-identical to the baseline |
 | Image | Built on arm64 and amd64, uid 1000. Local arm64 ID `sha256:c78a064b1c23…`; not published |
@@ -60,7 +61,7 @@ macOS 26.5.2 arm64, Node 24.22.2, npm 11.19.1, Docker 29.5.2 on Colima, Compose 
 
 RED runs are recorded in the documents rather than as failing commits.
 
-Not executed: T15, cold-start measurements, and rollback of a deployment. No deployment exists.
+Not yet executed: the automatic deployment workflow, which can only run on `main`.
 
 ## Security and limitations
 
@@ -68,13 +69,14 @@ Not executed: T15, cold-start measurements, and rollback of a deployment. No dep
 - One non-blocking `npm audit` finding (zod) is triaged in the [release review](00.1.9-release-review.md#dependency-audit).
 - After a network partition, ordinary queries can meet dead pooled connections until a readiness check evicts them, one per check.
 - Other accepted limitations are listed in the release review.
-- Cost so far: none. No cloud resource was created. Memon was not touched.
+- Cost: none; both cloud resources are on free plans. Memon was not touched.
 
 ## Owner's actions
 
-1. Create the free Render and Neon resources by following the [staging runbook](00.1.8-staging.md), then run `scripts/smoke-staging.sh`; or explicitly defer staging.
-2. Review and merge the pull request, then tag v0.0.1.
-3. Optionally require the three CI jobs for merging into `main`.
+1. Add `RENDER_DEPLOY_HOOK_URL` to the GitHub `staging` environment, if not already done.
+2. Approve the v0.0.1 tag.
+
+The three CI jobs are required for merging into `main`.
 
 ## Next task
 
