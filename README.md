@@ -1,9 +1,28 @@
 # Question Intelligence Engine
 
-Standalone backend, independent of Memon. Target stack: NestJS, TypeORM, PostgreSQL; pure TypeScript domain with Vitest and Zod.
+Standalone educational intelligence backend, independent of Memon. See the [product charter](docs/product-charter.md).
 
-Current milestone: Engine 1 / 1.1 — Question Equivalence Policy. Draft policy and fixture labels require learner approval. No question classifier, database, HTTP service, normalization, hashing, embeddings or AI integration is implemented in this milestone.
+Current milestone: 00.1.1 — backend initialization. The Engine 01 [equivalence policy](docs/engine-01/1.1-equivalence-policy.md) and 59 proposed fixture pairs remain unchanged and require learner approval. No question algorithms, database or health endpoints are implemented.
 
-The learner implements core algorithms; the mentor prepares contracts, fixtures, tests, infrastructure and reviews. Follow Red → Green → Refactor.
+## Local development
 
-See `docs/engine-01/1.1-equivalence-policy.md` when added. Run `npm install` and `npm test` once the fixture harness is committed.
+Use Node.js 24 LTS and npm.
+
+```sh
+nvm use
+npm ci
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+npm start
+```
+
+The application listens on port 3000. An unregistered route such as `GET /` returns HTTP 404. Press Ctrl+C to shut down. Configuration, database connectivity and health routes arrive in subsequent milestones. To run only the original fixture suite:
+
+```sh
+npm test -- fixtures/engine-01/1.1/fixtures.spec.ts
+```
+
+See the [initialization decision record](docs/phase-00/00.1.1-backend-initialization.md). Follow RED → GREEN → REFACTOR. The learner implements core algorithms; the mentor prepares scaffolding, contracts, tests and reviews.
