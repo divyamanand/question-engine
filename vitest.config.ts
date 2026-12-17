@@ -4,6 +4,7 @@ const container = { testTimeout: 30_000, hookTimeout: 180_000 };
 
 export default defineConfig({
   test: {
+    allowOnly: false,
     fileParallelism: false,
     projects: [
       { test: { name: 'fixtures', include: ['fixtures/**/*.spec.ts'] } },

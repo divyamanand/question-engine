@@ -1,4 +1,5 @@
 import { Logger } from '@nestjs/common';
+import type { Client } from 'pg';
 import type { DataSource } from 'typeorm';
 
 const DISCONNECT_TIMEOUT_MS = 5000;
@@ -45,4 +46,23 @@ export async function disconnectDataSource(
   const outcome = await Promise.race([closed, deadline]);
   clearTimeout(timer);
   if (outcome !== 'closed') Logger.warn(`Database disconnect ${outcome}`, 'Database');
+}
+
+/**
+ * Runs a real query and discards the connection if it fails. `dataSource.query` would return a
+ * timed-out, still-busy connection to the pool, where later queries queue behind it indefinitely.
+ */
+export async function pingDatabase(dataSource: DataSource): Promise<void> {
+  const queryRunner = dataSource.createQueryRunner();
+  try {
+    const client = (await queryRunner.connect()) as Client;
+    try {
+      await queryRunner.query('SELECT 1');
+    } catch (error) {
+      void client.end().catch(() => undefined);
+      throw error;
+    }
+  } finally {
+    await queryRunner.release();
+  }
 }
