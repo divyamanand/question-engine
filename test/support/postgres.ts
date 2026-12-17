@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { Client } from 'pg';
 
-export const POSTGRES_IMAGE =
-  'postgres:18.7-bookworm@sha256:d61945156bb80d74caf2b77220d826eca2c1bc4e28fc8d9a4b3b7addd490ad3d';
+/** The Compose file is the single source of the pinned PostgreSQL image. */
+const image = /^ *image: *(postgres:\S+)$/m.exec(readFileSync('docker-compose.yml', 'utf8'))?.[1];
+if (!image) throw new Error('No PostgreSQL image found in docker-compose.yml');
+export const POSTGRES_IMAGE = image;
 
 export const credentials = {
   username: 'qe_test_user',
