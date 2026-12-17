@@ -1,0 +1,22 @@
+name: Bootstrap verification (temporary TDD)
+on:
+  push:
+    branches:
+      - feat/00-1-backend-foundation
+permissions:
+  contents: read
+jobs:
+  red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install baseline dependencies
+        run: npm install --no-audit --no-fund
+      - name: Verify baseline fixtures
+        run: npx vitest run fixtures/engine-01/1.1/fixtures.spec.ts
+      - name: Bootstrap acceptance test (expected RED before implementation)
+        run: npx vitest run test/e2e/bootstrap.spec.ts
