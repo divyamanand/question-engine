@@ -6,7 +6,8 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    branch: feat/00-1-backend-foundation
+    branch: main
+    # GitHub Actions deploys, after CI and migrations.
     autoDeployTrigger: 'off'
     # Liveness: frequent platform checks must not keep the serverless database awake.
     healthCheckPath: /health/live

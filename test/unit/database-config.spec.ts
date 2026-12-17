@@ -151,6 +151,14 @@ describe('runtime configuration', () => {
     expect(Object.isFrozen(config)).toBe(true);
   });
 
+  it.each([
+    ['0de7268df9358e61d16386b4593de6435c2f9894', '0de7268df9358e61d16386b4593de6435c2f9894'],
+    [undefined, undefined],
+    ['bad\r\nvalue', undefined],
+  ])('reads the deployed revision %j as %j', (RENDER_GIT_COMMIT, revision) => {
+    expect(parseRuntimeConfig({ ...valid, RENDER_GIT_COMMIT }).revision).toBe(revision);
+  });
+
   it('reports every invalid field once and never a value', () => {
     expect(() =>
       parseRuntimeConfig({

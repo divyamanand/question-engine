@@ -38,6 +38,25 @@ Configuration is validated before the server starts, and errors name the variabl
 
 Migrations are always explicit: `npm run migration:show`, `migration:run`, `migration:revert`. None exist yet.
 
+## Add a feature
+
+1. Branch from `main` and write the failing tests first.
+2. If the schema changes: add the entity to `entities` in `src/database/database.options.ts`, then generate a migration against your local database and list its class in `src/database/migrations/index.ts`:
+
+   ```sh
+   npm run migration:run
+   node --env-file=.env node_modules/typeorm/cli.js migration:generate --esm -d dist/database/data-source.js src/database/migrations/<Name>
+   npm run format
+   npm run migration:run
+   ```
+
+   Review the generated SQL and make sure `down` reverses `up`. The tests fail if a migration cannot be applied and reverted, or if entities and migrations disagree.
+
+3. Open a pull request. CI runs every check.
+4. Merge. GitHub Actions then migrates the staging database, deploys that commit and verifies the live service. See [staging](docs/phase-00/00.1.8-staging.md).
+
+Migrations run before the new version starts, so each one must also work with the version still running. Add columns or tables first; remove old ones in a later release.
+
 ## Test
 
 Tests start disposable PostgreSQL containers, so Docker must be running. Without it they fail; they are never skipped.

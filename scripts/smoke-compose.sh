@@ -42,7 +42,9 @@ assert_present dist "$WORK/files"
 assert_absent '^(\.env.*|\.git|src|test|fixtures|typescript|vitest|testcontainers)$' "$WORK/files"
 pass 'non-root image contains only runtime files'
 
-compose exec -T app node node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js >"$WORK/migration"
+migrate() { compose exec -T app node node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js; }
+migrate >/dev/null
+migrate >"$WORK/migration"
 assert_present 'No migrations are pending' "$WORK/migration"
 pass 'migration command runs inside the production image'
 

@@ -61,6 +61,7 @@ describe('PostgreSQL connectivity', () => {
       synchronize: false,
       dropSchema: false,
       migrationsRun: false,
+      installExtensions: false,
     });
   });
 

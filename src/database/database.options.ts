@@ -34,6 +34,9 @@ export function createDataSourceOptions(config: DatabaseConfig) {
     logging: false,
     entities: [],
     migrations,
+    // Use PostgreSQL's built-in gen_random_uuid(); the application role may not create extensions.
+    uuidExtension: 'pgcrypto',
+    installExtensions: false,
     synchronize: false,
     dropSchema: false,
     migrationsRun: false,

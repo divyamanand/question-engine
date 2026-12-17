@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { migrations } from '../../src/database/migrations/index.js';
 import { NodeProcess } from '../support/app-process.js';
 import { testEnvironment } from '../support/config.js';
 import { addressOf, adminQuery, databaseUrl, startPostgres } from '../support/postgres.js';
@@ -25,9 +26,10 @@ describe('migration tooling', () => {
     command: string,
     dataSource = DATA_SOURCE,
     overrides: Record<string, string> = {},
+    extra: string[] = [],
   ): Promise<{ code: unknown; output: string }> {
     const cli = new NodeProcess(
-      [CLI, `migration:${command}`, '-d', dataSource],
+      [CLI, `migration:${command}`, '-d', dataSource, ...extra],
       testEnvironment(addressOf(container), overrides),
     );
     const code = await cli.exitWithin(15_000);
@@ -42,11 +44,18 @@ describe('migration tooling', () => {
     return rows.map((row) => row.tablename);
   }
 
-  it('shows and runs with no migrations, creating only the history table', async () => {
+  it('applies every migration once and leaves no difference from the entities', async () => {
     expect((await migrate('show')).code).toBe(0);
-    const run = await migrate('run');
-    expect(run.code).toBe(0);
-    expect(run.output).toContain('No migrations are pending');
+    expect((await migrate('run')).code).toBe(0);
+    expect((await migrate('run')).output).toContain('No migrations are pending');
+    const drift = await migrate('generate', DATA_SOURCE, {}, ['--check', 'drift']);
+    expect(drift.code, drift.output).toBe(0);
+  });
+
+  it('reverts every migration', async () => {
+    for (let count = migrations.length; count > 0; count--) {
+      expect((await migrate('revert')).code).toBe(0);
+    }
     expect(await tables()).toEqual(['migrations']);
   });
 

@@ -58,3 +58,10 @@ jobs:
       - *checkout
       - *node
       - run: scripts/smoke-compose.sh
+
+  deploy-staging:
+    name: Staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, production-install, compose]
+    uses: ./.github/workflows/deploy-staging.yml
+    secrets: inherit

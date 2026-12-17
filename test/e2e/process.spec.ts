@@ -43,11 +43,13 @@ describe('compiled process', () => {
   it.each(['SIGTERM', 'SIGINT'] as const)(
     'serves HTTP, then exits 0 on %s and releases its connections',
     async (signal) => {
-      const env = await environment();
+      const env = await environment({ RENDER_GIT_COMMIT: 'a'.repeat(40) });
       const app = new NodeProcess(['dist/main.js'], env);
       try {
         await app.waitForOutput(STARTED);
-        expect((await fetch(`http://127.0.0.1:${env.PORT}/`)).status).toBe(404);
+        const response = await fetch(`http://127.0.0.1:${env.PORT}/`);
+        expect(response.status).toBe(404);
+        expect(response.headers.get('x-revision')).toBe(env.RENDER_GIT_COMMIT);
         expect(await appConnectionCount(container)).toBeGreaterThan(0);
       } finally {
         app.signal(signal);
