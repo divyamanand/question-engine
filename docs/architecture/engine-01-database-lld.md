@@ -449,11 +449,11 @@ Not built in 1.8. This section fixes what any upgrade must guarantee, so the 1.8
 | Cut-over only when the report is empty | Every entry has a row under the new policy, checked again inside the cut-over transaction |
 | Old registry rows do not outlive cut-over | Cut-over deletes them. Writers stop maintaining a retired policy, so a left-over row would fail the next edit at `COMMIT` on `question_identity_registry_current_fk` (harness R04). Old `revision_identity` rows stay |
 
-Owner resolutions for a reported entry `[OPEN U6]`: **edit** one entry so the prompts differ (or fix the invalid record), **keep the old policy**, or **merge** `[OPEN U5]`. Archiving one side does **not** resolve a key collision: the archived entry keeps its registry row and still needs one under the new policy (harness R03).
+Owner resolutions for a reported entry `[OPEN U6]`: **edit** one entry so the prompts differ (or fix the invalid record), **keep the old policy**, or **merge** `[OPEN U5]`. Edits are ordinary §5.5/§5.6 writes, so resolution happens while the application is writable. Archiving one side does **not** resolve a key collision: the archived entry keeps its registry row and still needs one under the new policy (harness R03).
 
 | U13 option | Procedure | Cost |
 | --- | --- | --- |
-| **Offline (recommended for the first upgrade)** | Freeze writes (application in read-only mode), backfill and report, resolve, cut over in one transaction, unfreeze | No dual writes and no policy gate in the application. Needs a write freeze long enough for the backfill |
+| **Offline (recommended for the first upgrade)** | 1. While the application is still writable, run the backfill as a **dry run** that writes nothing and produces the report. 2. Resolve each entry through normal edits (an archived side is restored, edited and archived again, because archived entries are read-only, E1-DB-016). Repeat 1–2 until the report is empty. 3. Freeze writes, run the real backfill, confirm the report is still empty, cut over in one transaction, unfreeze | No dual writes and no policy gate in the application. The freeze lasts only for the final backfill, not for the resolution work |
 | Online | Policy goes `PROPOSED → BACKFILLING`. Writers take the shared policy gate (§5.1) and dual-write identities and registry rows for both policies. Backfill runs in batches that lock their entries; a content change that collides only under the new policy is rejected as `REVIEW`. Cut-over takes the gate exclusively, re-checks the invariant, flips states (retire the old policy first, because the single-admitting index is checked row by row), deletes old rows | No downtime. Every write path gains a second-policy branch and tests DB-P04, DB-P06, DB-P07 |
 
 ## 6. TypeORM mapping
