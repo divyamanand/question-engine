@@ -21,7 +21,7 @@
 | Independent review | ACCEPT on 0de7268. The deployment workflow and revision header added after it were reviewed separately during closure: ACCEPT_WITH_CHANGES, nothing blocking ([findings](00.1.9-release-review.md#closure-review-of-the-deployment-workflow)) |
 | Staging | [Live](https://question-engine-staging.onrender.com/health/ready), serving 0cfa4fd; deployed automatically by CI |
 | Merge | Done; the first automatic deployment passed |
-| Release closure | zod 4.6.7 (d43db83, cfe9f50) and deploy gating (e1eff42, fb19671); every local gate passed; reviewed at e1eff42; the fixes in cfe9f50 and fb19671 were verified on real commits ([review](00.1.9-release-review.md#review-of-the-release-closure)). Merging it migrates (no migrations exist) and redeploys staging |
+| Release closure | zod 4.6.7 (d43db83, cfe9f50) and deploy gating (e1eff42, fb19671); every local gate passed; independent review ACCEPT after re-review of the fixes in cfe9f50 and fb19671 ([review](00.1.9-release-review.md#review-of-the-release-closure)). Merging it migrates (no migrations exist) and redeploys staging |
 | Tag v0.0.1 | On the closure merge commit, after its CI and Staging job pass; needs the owner's approval |
 
 ## Milestones
