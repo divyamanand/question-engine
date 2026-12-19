@@ -1,6 +1,6 @@
 # Engine 01 — Question identity database: high-level design
 
-Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11, 44/44 disposable-database checks). Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
+Status: **APPROVED** by the product owner (Divyam Anand), 2026-12-19, through the [final review](engine-01-database-final-review.md#10-owner-ruling); previously PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11, 44/44 disposable-database checks) and by the [final review](engine-01-database-final-review.md) (N-01..N-08, 61/61 checks). Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
 
 References such as `1.1 D14` cite the **owner-approved** 1.1 equivalence policy, its ADR (D01–D19) and rulings OD01–OD24 at commit `325adcb` (PR #2, approved 2026-12-19 by Divyam Anand). "Row n" is a row of the policy §6 admission table. The 1.1 decisions are mirrored as `E1-EQ-0xx` nodes in [the Decision Graph](../decisions/engine-01-equivalence.md).
 
@@ -116,7 +116,7 @@ An answer correction is a new revision with `change_kind = 'ANSWER_CORRECTED'`, 
 
 ## 7. Deterministic identities and current uniqueness (topics 4–5)
 
-### 7.1 Stored identities (E1-DB-004, E1-DB-005, E1-DB-006)
+### 7.1 Stored identities (E1-DB-021, E1-DB-005, E1-DB-006)
 
 `revision_identity` holds, per revision and per identity policy: the canonical prompt text and its fingerprint, an order-insensitive *order probe* for MCQs (E1-DB-015), the canonical solution text and its fingerprint, and the content fingerprint. Canonical text is stored so a fingerprint match can be verified byte for byte (1.1 D08 collision verification) and so fingerprints can be reproduced after a review.
 
@@ -169,7 +169,7 @@ How the registry meets the requirements:
 
 ## 9. Transaction boundaries (topic 7)
 
-All write paths run at READ COMMITTED (00.1.3) and do validation, canonicalization and hashing before `BEGIN`. 1.8 builds a single-policy store (E1-DB-017); the second-policy paths are 1.9. Details and sequence diagrams: LLD §5. Every behaviour in this table was checked against PostgreSQL 18.7 ([harness](engine-01-database-verification/README.md)).
+All write paths run at READ COMMITTED (00.1.3), requested explicitly by the adapter (E1-DB-022), and do validation, canonicalization and hashing before `BEGIN`. 1.8 builds a single-policy store (E1-DB-017); the second-policy paths are 1.9. Details and sequence diagrams: LLD §5. Every behaviour in this table was checked against PostgreSQL 18.7 ([harness](engine-01-database-verification/README.md)).
 
 | Operation | Atomic unit | Concurrency control | Writes |
 | --- | --- | --- | --- |
@@ -209,17 +209,17 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | --- | --- | --- | --- |
 | U1 | ~~Key on `policy_version` instead of D08's `representation_version`?~~ | Closed: the key is D08's; any recipe change bumps `representation_version` (E1-DB-021) | — |
 | U2 | ~~Restore with correction~~ cannot arise: OFFER_RESTORE requires SAME solutions (row 9). The real case is a key fill after INCOMPLETE (OD12) | Key fill is an explicit answer-correction revision (LLD §5.5), never part of admission | 1.8 API |
-| U3 | Persist duplicate and conflict reports for a review queue? | No table in 1.8; return results only | Review workflow design |
+| U3 | Persist duplicate and conflict reports for a review queue? | **Confirmed 2026-12-19 (E1-DB-024):** no table in 1.8; return results only | Review workflow design |
 | U4 | Is cross-bank equal-prompt discovery (`SEPARATE_BANK`) reported, and to whom? | Not reported until authorization exists | Authorization model |
 | U5 | Merging two entries after an edit or policy collision | Out of scope; reject and report | Policy upgrades with collisions |
 | U6 | Who resolves policy-upgrade collisions, and with which options? | Owner decision per collision before cut-over | First policy v2 |
 | U7 | Which role runs backfill and cut-over: `qe_owner` or a dedicated maintenance role? | `qe_owner`, as an operator command | 1.9 |
 | U8 | Size limits for prompt, solution and canonical text | Zod limits; a coarse DB CHECK once measured | 1.4 |
-| U9 | Bank ownership and authorization: what is `owner_ref`, who creates banks? | Opaque text until an authorization model exists | Any multi-tenant use |
+| U9 | Bank ownership and authorization: what is `owner_ref`, who creates banks? | **Confirmed 2026-12-19 (E1-DB-025):** opaque text; banks created by an operator or a seed until an authorization model exists | Any multi-tenant use |
 | U10 | Do drafts (Engine 04 output) occupy the registry? | No; drafts are a later status that skips the registry | Engine 04 |
 | U11 | Canonical serialization and hash (RFC 8785 + SHA-256 proposed) | As proposed | 1.1A, 1.7 |
 | U12 | Content-fingerprint construction (domain separation) | Hash of tagged prompt and solution fingerprints | 1.7 |
-| U13 | First identity-policy upgrade: offline in a write freeze, or online with dual writes and a policy gate? | Offline for the first upgrade | 1.9 |
+| U13 | First identity-policy upgrade: offline in a write freeze, or online with dual writes and a policy gate? | Offline for the first upgrade. **Deferred to 1.9 by the owner, 2026-12-19** | 1.9 |
 | U14 | ~~Keep the order probe?~~ | Closed: OD05 (REVIEW) and OD11 (keep) require it | — |
 | U15 | OD06 lint on a lone candidate with no stored match: REVIEW at admission, or only when an exact match exists (QE-069)? | Only with a match: row 4 is a pair condition and QE-069 is the only fixture | 1.4 contract (lint list) |
 
@@ -227,24 +227,28 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| E1-DB-001 | Stable question entry with immutable revisions | PROPOSED |
-| E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | PROPOSED |
-| E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | PROPOSED |
+| E1-DB-001 | Stable question entry with immutable revisions | APPROVED 2026-12-19 |
+| E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | APPROVED 2026-12-19 |
+| E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | APPROVED 2026-12-19 |
 | E1-DB-004 | Separate revision, content-schema and identity-policy versions | SUPERSEDED by E1-DB-021 |
-| E1-DB-005 | SHA-256 `bytea` fingerprints plus stored canonical text | PROPOSED |
-| E1-DB-006 | Unknown solution means NULL solution and content fingerprints | PROPOSED |
-| E1-DB-007 | Hybrid relational and validated JSONB storage | PROPOSED |
+| E1-DB-005 | SHA-256 `bytea` fingerprints plus stored canonical text | APPROVED 2026-12-19 |
+| E1-DB-006 | Unknown solution means NULL solution and content fingerprints | APPROVED 2026-12-19 |
+| E1-DB-007 | Hybrid relational and validated JSONB storage | APPROVED 2026-12-19 |
 | E1-DB-008 | READ COMMITTED, the unique index as arbiter, per-entry row lock | SUPERSEDED by E1-DB-017 |
-| E1-DB-009 | Immutability through table privileges, not triggers | PROPOSED |
-| E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | PROPOSED |
-| E1-DB-011 | Disputed 1.1 rules stay in the service layer, not in constraints | PROPOSED |
-| E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | PROPOSED |
+| E1-DB-009 | Immutability through table privileges, not triggers | APPROVED 2026-12-19 |
+| E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | APPROVED 2026-12-19 |
+| E1-DB-011 | 1.1 classification rules stay in the service layer, not in constraints | APPROVED 2026-12-19 |
+| E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | APPROVED 2026-12-19 |
 | E1-DB-013 | Cross-bank reuse by reference to a revision, or by copy with provenance | SUPERSEDED by E1-DB-018 |
 | E1-DB-014 | Identity-policy upgrades build a parallel registry before cut-over | SUPERSEDED by E1-DB-019 |
-| E1-DB-015 | Non-unique order probe routes undecidable MCQ order to REVIEW | PROPOSED |
-| E1-DB-016 | Archived entries are read-only until restored | PROPOSED |
-| E1-DB-017 | Single-policy 1.8 store: READ COMMITTED, arbiter, entry lock alone | PROPOSED |
-| E1-DB-018 | Reuse by reference to a revision; cross-bank copy deferred | PROPOSED |
-| E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED |
-| E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED |
-| E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED |
+| E1-DB-015 | Non-unique order probe routes undecidable MCQ order to REVIEW | APPROVED 2026-12-19 |
+| E1-DB-016 | Archived entries are read-only until restored | APPROVED 2026-12-19 |
+| E1-DB-017 | Single-policy 1.8 store: READ COMMITTED, arbiter, entry lock alone | APPROVED 2026-12-19 |
+| E1-DB-018 | Reuse by reference to a revision; cross-bank copy deferred | APPROVED 2026-12-19 |
+| E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | APPROVED 2026-12-19 (guarantees) |
+| E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | APPROVED 2026-12-19 |
+| E1-DB-021 | One representation version per identity recipe; D08's registry key | APPROVED 2026-12-19 |
+| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock and serialization failures retried once, then BUSY | APPROVED 2026-12-19 |
+| E1-DB-023 | Revision-chain invariants: pointer only moves forward, corrections cannot move the key | APPROVED 2026-12-19 |
+| E1-DB-024 | No persisted duplicate or conflict reports in 1.8 (U3) | APPROVED 2026-12-19 |
+| E1-DB-025 | `owner_ref` stays opaque; banks created by an operator or a seed (U9) | APPROVED 2026-12-19 |
