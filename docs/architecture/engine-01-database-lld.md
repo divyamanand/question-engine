@@ -1,6 +1,6 @@
 # Engine 01 — Question identity database: low-level design
 
-Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11) and by the [final review](engine-01-database-final-review.md) (findings N-01..N-08, E1-DB-022 and E1-DB-023; table SQL unchanged). Branch `design/01-question-database`, base `0cfa4fd`. This document specifies; it implements nothing. No table, entity or migration exists, and nothing here may be applied to any database before 1.8 is approved. The high-level design, research and trade-offs are in [engine-01-database-hld.md](engine-01-database-hld.md). Decisions are nodes `E1-DB-0xx` in [the Decision Graph](../decisions/engine-01-database.md).
+Status: **APPROVED** by the product owner (Divyam Anand), 2026-12-19, with the conditions recorded in E1-DB-015, E1-DB-022 and E1-DB-023 ([final review §10](engine-01-database-final-review.md#10-owner-ruling)). Nothing here is implemented before milestone 1.8 (DG-007). Previously PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11) and by the [final review](engine-01-database-final-review.md) (findings N-01..N-08, E1-DB-022 and E1-DB-023; table SQL unchanged). Branch `design/01-question-database`, base `0cfa4fd`. This document specifies; it implements nothing. No table, entity or migration exists, and nothing here may be applied to any database before 1.8 is approved. The high-level design, research and trade-offs are in [engine-01-database-hld.md](engine-01-database-hld.md). Decisions are nodes `E1-DB-0xx` in [the Decision Graph](../decisions/engine-01-database.md).
 
 References such as `1.1 D14` cite the owner-approved 1.1 equivalence policy, its ADR (D01–D19) and rulings OD01–OD24 at commit `325adcb` (PR #2, 97 approved pairs, approved 2026-12-19). Row numbers such as "row 4" are rows of the policy §6 admission table. The key column follows D08 (E1-DB-021).
 
@@ -299,7 +299,8 @@ GRANT UPDATE (prompt_fingerprint, revision_id, updated_at) ON question_identity_
 | A content change that alters the prompt runs its registry `UPDATE` inside a savepoint | `ON CONFLICT` does not apply to `UPDATE`, and an unhandled 23505 aborts the whole transaction (harness C04). Admission needs no savepoint: a losing `DO NOTHING` raises nothing (harness A01) |
 | *1.9:* every write transaction starts with `pg_advisory_xact_lock_shared(<policy gate key>)`, then reads the policy states | Policy cut-over takes the same key exclusively, so it waits for in-flight writers and new writers wait for it (harness G04). `SELECT … FOR SHARE` on `identity_policy` would need an `UPDATE` grant that `qe_app` must not have (harness G02) |
 | No other advisory locks | The unique index is the lock for uniqueness; advisory keys there would duplicate it and be invisible to constraint review |
-| Error mapping by SQLSTATE and constraint name (E1-DB-022) | `23505` on `question_identity_registry_pk` → prompt collision; `23505` on `question_revision_no_uq` → stale revision; `40P01` (deadlock) and `40001` (serialization failure) → one retry of the whole transaction, then `BUSY`; `57014` (statement timeout) → `BUSY` at once; anything else is a defect. Two editors swapping prompts (X→Y while Y→X) can deadlock, and PostgreSQL then aborts one of them with 40P01 (harness X07). TypeORM exposes `QueryFailedError.driverError.code` / `.constraint` (harness T02) |
+| Retry budget (E1-DB-022, approval condition) | One bounded budget per operation, shared by the lost-winner retry (F-10) and the 40P01/40001 retries: at most one retry, two attempts in total. Each attempt is a fresh transaction that re-reads entry status, current revision and winner; nothing from a failed attempt is reused. No external side effect happens inside or between attempts; any later one happens once, after the final outcome |
+| Error mapping by SQLSTATE and constraint name (E1-DB-022) | `23505` on `question_identity_registry_pk` → prompt collision; `23505` on `question_revision_no_uq` → stale revision; `40P01` (deadlock) and `40001` (serialization failure) → retry within the operation's retry budget, then `BUSY`; `57014` (statement timeout) → `BUSY` at once; anything else is a defect. Two editors swapping prompts (X→Y while Y→X) can deadlock, and PostgreSQL then aborts one of them with 40P01 (harness X07). TypeORM exposes `QueryFailedError.driverError.code` / `.constraint` (harness T02) |
 
 A transaction waiting on another's uncommitted registry key, or an editor waiting on the entry lock, is bounded by `DB_QUERY_TIMEOUT_MS` (default 2 s). The adapter maps `57014` (query cancelled) to a retryable `BUSY` result rather than a 500, and the connection is clean after `ROLLBACK` (harness C07, X16).
 
@@ -589,6 +590,8 @@ All tests run against real PostgreSQL 18.7 through Testcontainers (00.1.5 patter
 | DB-B17 | UNSPECIFIED-order permutation of a stored MCQ (QE-055); same options with contradictory declarations (QE-072); MEANINGFUL permutation | `REVIEW`, `REVIEW`, `CREATED`; the probe never matches a historical revision |
 | DB-B18 | Stored winner that fails validation when re-read (crafted as `qe_owner`, QE-084) | `REVIEW`; the valid candidate is not rejected |
 | DB-B19 | Every read and match port called with a scope that excludes the entry's bank | `null` / `NOT_FOUND`, never the row |
+| DB-B20 | Negative (E1-DB-023, mandatory): every adapter write operation, driven with stale or older expected revisions, revert requests and archived/restored entries | The current revision never moves to a lower `revision_no`; a revert creates revision `n + 1`; DB-I01 is empty afterwards |
+| DB-B21 | Negative (E1-DB-023, mandatory): concurrent and sequential edits of one entry through the adapter | Every revision `n > 1` has parent `n − 1`; no two revisions share a parent; DB-I01 is empty afterwards |
 
 ### 8.3 Concurrency tests
 
@@ -612,13 +615,14 @@ Each uses two separate connections (two `pg` clients, not one pool that could se
 | DB-C14 | Archive commits while an edit waits on the entry lock; and the reverse order | Edit returns `ENTRY_ARCHIVED`; in the reverse order the corrected revision is archived (harness X02, X03) |
 | DB-C15 | Two concurrent restores | Second returns `WRONG_STATE` (harness X04) |
 | DB-C16 | Answer correction racing a duplicate admission of the corrected content | Admission waits, then `MATCHED` against revision 2, classified `DUPLICATE` (harness X06) |
+| DB-C18 | Retry budget (E1-DB-022 condition): force a lost winner and then a deadlock in one operation | At most two attempts in total, each in a fresh transaction that re-reads state; then `BUSY`; no partial rows |
 | DB-C17 | Adapter transaction when the role default is REPEATABLE READ | Adapter still runs READ COMMITTED; a lost admission is `MATCHED`, not 40001 (harness X12) |
 
 ### 8.3a Invariant query (E1-DB-023)
 
 | ID | Case | Expectation |
 | --- | --- | --- |
-| DB-I01 | After every behaviour and concurrency test, and in the 1.9 cut-over runbook | Zero rows from: entries whose current revision is not their highest `revision_no`; revisions `n > 1` whose parent is not revision `n − 1` of the same entry; entries without a registry row for the admitting representation version; registry rows whose fingerprint differs from the current revision's identity |
+| DB-I01 | **Mandatory** (E1-DB-023 approval condition): after every behaviour and concurrency test, and in the 1.9 cut-over runbook; a non-empty result fails the suite | Zero rows from: entries whose current revision is not their highest `revision_no`; revisions `n > 1` whose parent is not revision `n − 1` of the same entry; entries without a registry row for the admitting representation version; registry rows whose fingerprint differs from the current revision's identity |
 
 ### 8.4 Policy upgrade tests (1.9)
 
@@ -645,7 +649,7 @@ DB-P04, DB-P06 and DB-P07 apply only if `[OPEN U13]` chooses the online upgrade.
 | "Current is the latest revision" and "parent is the previous current" are not declarative | A bug that moves the pointer back makes every later edit fail on `question_revision_no_uq` and report `STALE_REVISION` forever (harness X11); a forked parent breaks history order (X09) | The adapter sets the pointer only to the revision it just inserted; DB-I01. A revert is a new revision that copies old content |
 | Edits take `FOR UPDATE` on the entry | Future tables with an FK to `question_entry(id)` wait for in-flight edits (harness X14) | Short edit transactions; future engines reference `question_revision.id` where history matters (E1-DB-018) |
 | A policy upgrade needs a write freeze (offline) or dual writes (online) `[OPEN U13]` | Either downtime for writes, or a second branch on every write path | Decided at 1.9 with the first real v2; the 1.8 schema supports both |
-| The order probe is advisory, not arbitrated | Two concurrent row-4 permutations can both be created | A missed review, never a false merge; the next lookup of either finds the other |
+| The order probe is advisory, not arbitrated | Two concurrent row-4 permutations can both be created (harness X08) | **Accepted by the owner, 2026-12-19 (E1-DB-015):** a missed manual review, never an incorrect deterministic merge; the next lookup of either finds the other |
 | Waiting writers hold a pool connection | Under a burst of equal prompts, waits consume the default pool of 5 | Short transactions; `BUSY` after `statement_timeout`; measure in DB-C09 before choosing limits |
 | JSONB shape is not checked by the database | A bad writer could store an invalid payload | Single adapter writes; Zod on write and read; `content_schema_version` |
 | No merge of two entries | Collisions after edits or policy upgrades need a human | Explicit report; merge is `[OPEN U5]` |

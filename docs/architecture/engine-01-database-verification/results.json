@@ -2,7 +2,7 @@
   "summary": {
     "server": "18.7 (Debian 18.7-1.pgdg12+5)",
     "node": "v24.22.2",
-    "database": "qe_verify_1797666941669",
+    "database": "qe_verify_1797667714995",
     "pass": 61,
     "fail": 0
   },
@@ -21,8 +21,8 @@
       "claim": "admission inserts entry, revision 1, identity, registry row (deferred cycle FK accepts the insert order)",
       "result": "PASS",
       "observed": {
-        "entryId": "485d42dd-fbb3-42dc-aafb-ea90d9a80324",
-        "revId": "ab7c650e-bdaa-4149-b4f3-04d1e2d5f859",
+        "entryId": "410c892b-1e70-478f-b460-690e93e646b9",
+        "revId": "1e27d355-a4c2-4414-8211-8054378200b1",
         "won": true
       }
     },
@@ -40,8 +40,8 @@
       "claim": "same fingerprint in another bank is admitted (SEPARATE_BANK -> CREATED)",
       "result": "PASS",
       "observed": {
-        "entryId": "87c1f14a-9a03-4870-ae50-5a0d4b56e867",
-        "revId": "c5a855bc-b4a6-45f0-8e3e-20c51288a26d",
+        "entryId": "c6339326-1f94-46c2-9d45-aef3e2c995a1",
+        "revId": "9caf180e-fbea-4aba-be3d-0d6b2ea2271c",
         "won": true
       }
     },
@@ -210,8 +210,8 @@
       "claim": "qe_app runs INSERT ... ON CONFLICT (pk) DO NOTHING RETURNING with INSERT+SELECT only",
       "result": "PASS",
       "observed": {
-        "entryId": "e97ce2f9-c5b0-42bb-bd72-3eb23473d89d",
-        "revId": "4dd9c2c8-ff0d-4ff9-9892-db447e841bab",
+        "entryId": "1e11c45d-4112-45c5-ad7b-efb3505245c0",
+        "revId": "3f9f8040-a9c2-4dd2-a946-8223a4d4c47a",
         "won": true
       }
     },
@@ -352,7 +352,7 @@
       "result": "PASS",
       "observed": {
         "kind": "REVISED",
-        "revId": "49fa56de-e569-4673-a99d-f35aa9147196"
+        "revId": "45745eba-2b64-4bbe-bc05-8f611ef2837f"
       }
     },
     {
@@ -370,7 +370,7 @@
       "result": "PASS",
       "observed": {
         "matches": 1,
-        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((representation_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (representation_version = 1)) / Filter: ((bank_id = '839fd086-cd72-4cdc-a474-f2ff0b9ed938'::uuid) AND (r.id = revision_id))"
+        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((representation_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (representation_version = 1)) / Filter: ((bank_id = 'fd0acec5-896a-4217-8963-5ec4c79a66fc'::uuid) AND (r.id = revision_id))"
       }
     },
     {
@@ -503,6 +503,7 @@
       "result": "PASS",
       "observed": {
         "outcomes": {
+          "23505+23505": 1,
           "23505+40P01": 1
         },
         "ownersIntact": true

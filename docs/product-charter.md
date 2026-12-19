@@ -62,6 +62,6 @@ Updated 2026-12-19 by the architecture freeze (see [freeze report](architecture/
 | Phase 00.1 backend foundation | 014ab14 (main, tag `v0.0.1`) | Released: release closure (PR #5) merged, CI and staging passed |
 | 1.1 Equivalence policy | 325adcb (PR #2) | **APPROVED** by the owner: D01–D19, OD01–OD24, all 97 pairs, frozen (sha256 `10a199a9…26ab`) |
 | 1.1A Open-source feasibility | 3733010 (PR #6) | Complete; adopt/adapt/reject decisions ruled by OD17–OD24. Dependencies are added only in their milestones (1.2, 1.7) |
-| Engine 01 database design | 31a0f09 + review 654982c (PR #4) + freeze reconciliation | Reconciled with the approved policy; E1-DB-001..021 PROPOSED, awaiting owner review before 1.8 |
+| Engine 01 database design | 31a0f09 + review 654982c (PR #4) + freeze reconciliation | **APPROVED** 2026-12-19 by Divyam Anand (final review, PR #7): E1-DB-001–003, 005–007, 009–012, 015–025; E1-DB-019 guarantees only (U13 at 1.9). Implementation starts at 1.8 (DG-007) |
 
-Next action: milestone 1.2 (text normalization), starting from the `main` merge commit of the architecture freeze (PR #3). The E1-DB review must be approved before 1.8 persistence. This charter does not replace the detailed policy.
+Next action: milestone 1.2 (text normalization), starting from the `main` merge commit of the architecture freeze (PR #3). The E1-DB design is approved (PR #7); 1.8 persistence must meet its conditions (E1-DB-015, 022, 023). This charter does not replace the detailed policy.

@@ -1,6 +1,6 @@
 # Engine 01 database architecture: final review for owner approval
 
-Status: REVIEW COMPLETE, 2026-12-19. Documentation and a disposable-database harness only. No entity, migration, endpoint or live database was created or changed. **No decision is marked APPROVED by this review**: section 9 is the owner's checklist.
+Status: REVIEW COMPLETE and **APPROVED** by the product owner (Divyam Anand), 2026-12-19: see [section 10](#10-owner-ruling). Documentation and a disposable-database harness only. No entity, migration, endpoint or live database was created or changed.
 
 | Item | Value |
 | --- | --- |
@@ -422,3 +422,26 @@ Short reply format:
 > Approve E1-DB-001..003, 005..007, 009..012, 015..023 as recommended; confirm U3 and U9 defaults; U13 stays at 1.9. Approver: <name>.
 
 On your reply, the mentor records each ruling in the node's Status and Owner fields with the date, and updates the index in `docs/decisions/README.md`. Superseded nodes stay as they are.
+
+## 10. Owner ruling
+
+Recorded 2026-12-19. Approver: **Divyam Anand** (product owner).
+
+| Item | Ruling | Recorded in |
+| --- | --- | --- |
+| E1-DB-001–003, 005–007, 009–012, 015–018, 020–023 | Approved as recommended | Node Status and Owner fields |
+| E1-DB-019 | Upgrade guarantees approved; operating procedure deferred to U13 (1.9) | E1-DB-019 |
+| U3 | Confirmed: no report table in 1.8 | E1-DB-024 |
+| U9 | Confirmed: `owner_ref` opaque; banks by operator or seed | E1-DB-025 |
+| U13 | Stays deferred to 1.9 | HLD §12, E1-DB-019 |
+| E1-DB-004, 008, 013, 014 | Superseded; kept unchanged as history | Decision Graph |
+
+Implementation acceptance conditions:
+
+| # | Condition | Where it binds | Verified by (at 1.8) |
+| --- | --- | --- | --- |
+| 1 | E1-DB-022 uses one bounded retry budget across the complete operation; every retry is a fresh transaction that re-reads state and repeats no external side effect | E1-DB-022; LLD §5.1 | DB-C12, DB-C13, DB-C18 |
+| 2 | E1-DB-023 includes mandatory DB-I01 verification and negative tests proving application operations cannot move the current revision backwards or fork history | E1-DB-023; LLD §8.2, §8.3a | DB-I01, DB-B20, DB-B21 |
+| 3 | E1-DB-015's limitation is retained: concurrent order-probe matches can miss manual review but cannot cause an incorrect deterministic merge | E1-DB-015; LLD §9 | DB-B17, harness X08 |
+| 4 | Superseded decision records keep their history | Decision Graph; DG-007 | — |
+| 5 | No production entities, migrations or persistence adapters before milestone 1.8 | DG-007 | Review of each PR before 1.8 |

@@ -71,3 +71,15 @@
 | Depends on | DG-003, DG-004 |
 | Status | APPROVED 2026-12-19 |
 | Owner | Project owner, in the architecture-freeze session |
+
+### DG-007 — Engine 01 database design approved; implementation waits for milestone 1.8
+
+| Field | Content |
+| --- | --- |
+| Problem | With the E1-DB design approved, it must be clear that approval does not authorize persistence code. |
+| Decision | The database design session closes with the approval of 2026-12-19 (PR #7). No production entity, migration or persistence adapter is created before milestone 1.8. Superseded E1-DB nodes stay unchanged as history. PR #7 is retargeted to `main` only after PR #3 merges and is merged only with the owner's approval. |
+| Why | Owner instruction with the approval (conditions 4 and 5). |
+| Alternatives rejected | Starting persistence scaffolding before 1.2–1.7 deliver the identity recipe and content contract. |
+| Depends on | DG-002, E1-DB-001..025 |
+| Status | APPROVED 2026-12-19 |
+| Owner | Divyam Anand (product owner) |
