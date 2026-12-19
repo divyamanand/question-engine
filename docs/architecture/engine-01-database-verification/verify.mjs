@@ -108,10 +108,10 @@ async function insertIdentity(c, revId, cand) {
   );
 }
 // Steps of admission up to (not including) COMMIT. Returns the registry insert result.
-async function admitSteps(c, bankId, cands, { registry = true } = {}) {
+async function admitSteps(c, bankId, cands, { registry = true, gate = true } = {}) {
   const entryId = randomUUID();
   const revId = randomUUID();
-  await c.query('SELECT pg_advisory_xact_lock_shared($1)', [GATE]);
+  if (gate) await c.query('SELECT pg_advisory_xact_lock_shared($1)', [GATE]);
   await c.query(
     `INSERT INTO question_entry (id, bank_id, status, current_revision_id) VALUES ($1,$2,'ACTIVE',$3)`,
     [entryId, bankId, revId],
@@ -892,6 +892,13 @@ const B2 = await bank('bank-2');
   await qr.release();
   await ds.destroy();
 }
+
+// --- K, X: final design review (verify-final.mjs) ----------------------------------------------
+const final = await import('./verify-final.mjs');
+await final.run({
+  ...{ app, app2, owner, watcher, connect, record, sqlstate, blocked, admitSteps },
+  ...{ insertIdentity, candidate, count, fp, PROBE, B1, B2 },
+});
 
 await Promise.all([app.end(), app2.end(), owner.end()]);
 await su.end();
