@@ -1,10 +1,10 @@
 # Engine 01 — Question identity database: high-level design
 
-Status: PROPOSED for master architecture review, 2026-12-19. Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
+Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11, 44/44 disposable-database checks). Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
 
-References such as `1.1 D07` cite the 1.1 policy and fixtures as of commit `0cfa4fd`. A revision of 1.1 is in progress; renumbered or changed rules must be re-mapped here before approval.
+References such as `1.1 D14` cite the 1.1 equivalence policy draft v2, its ADR (D01–D19) and owner checklist (OD01–OD16) at commit `bf6e16d` (PR #2). "Row n" is a row of the policy §6 admission table.
 
-Inputs read: [product charter](../product-charter.md), [1.1 equivalence policy](../engine-01/1.1-equivalence-policy.md) and its 59 fixture pairs, [00.1.3 database](../phase-00/00.1.3-database.md), [00.1.8 staging roles](../phase-00/00.1.8-staging.md), `src/database/*`.
+Inputs read: [product charter](../product-charter.md), 1.1 equivalence policy draft v2 and its 97 fixture pairs (branch `feat/01-1-equivalence-policy`, `bf6e16d`; this branch still carries draft v1 at [docs/engine-01](../engine-01/1.1-equivalence-policy.md)), the 1.1A feasibility report (`docs/research/engine-01-open-source-feasibility.md` on branch `research/01-1a-open-source-feasibility`, `fe00f87`), [00.1.3 database](../phase-00/00.1.3-database.md), [00.1.8 staging roles](../phase-00/00.1.8-staging.md), `src/database/*`.
 
 ## 1. Goal and scope
 
@@ -20,21 +20,22 @@ Out of scope: semantic similarity, embeddings, curriculum, generation, assessmen
 
 ## 2. Assumptions that depend on pending work
 
-All 59 fixture pairs and decisions D01–D10 are still PROPOSED. The design is shaped so that changing any of these moves service code, not table structure, except where noted.
+All 97 fixture pairs, decisions D01–D19 and open decisions OD01–OD16 are still PROPOSED. The design is shaped so that changing any of these moves service code, not table structure, except where noted. The full list of database decisions waiting on the 1.1 sign-off is in the [review, §5](engine-01-database-review.md#5-decisions-that-wait-on-the-11-owner-sign-off).
 
 | ID | Assumption | Depends on | If it changes |
 | --- | --- | --- | --- |
-| A1 | MCQ is the only admitted `question_type` at first | 1.1 open decision (MCQ-first) | Zod schemas only; the column has a format check, not a type list |
-| A2 | Prompt identity covers type, body, assessment constraints, options, stimulus and tree structure; excludes the answer | 1.1 D01 | Canonicalization code only |
-| A3 | Solution identity is the answer key only; missing key is unknown | 1.1 D02, open "answer-key-only" | Canonicalization code; an assessable rubric moves into `solution` under a new `content_schema_version` |
-| A4 | Bank is scope, never content identity; cross-bank equal content stays separate | 1.1 D03, D07 | If cross-bank uniqueness were wanted, a second registry scope; not expected |
-| A5 | Option IDs, order and duplicate-option rules are domain validation | 1.1 D05 | Domain code only |
-| A6 | Outcome precedence: invalid → conflict → incomplete → restore offer → duplicate | 1.1 D07 | Domain classifier only (E1-DB-011) |
-| A7 | An archived match blocks a new authoritative row | 1.1 D09 | If reversed, registry rows would be removed on archive; a one-line service change plus a migration of existing rows |
-| A8 | Representation version starts at 1; no silent cross-version comparison | 1.1 D08 | Key shape question U1 |
-| A9 | Canonical form is a deterministic JSON text (RFC 8785-style) hashed with SHA-256 | 1.1A, 1.7 | New `identity_policy` row; tables unchanged |
-| A10 | Math syntax is not canonicalized; unsupported cases return `REVIEW` | 1.1 D04, 1.1A (Cortex) | New policy version |
-| A11 | Authorization happens before any repository call | 1.1 D09, charter | `owner_ref` becomes a real FK when the model exists (U9) |
+| A1 | MCQ (SINGLE/MULTIPLE) is the only admitted `question_type` at first | 1.1 OD01 | Zod schemas only; the column has a format check, not a type list |
+| A2 | Prompt identity covers type, body, `selectionMode`, options, `optionOrder`, assessment constraints, stimulus and tree structure; excludes the answer | 1.1 D01, D11 | Canonicalization code only |
+| A3 | Solution identity is the answer key plus any assessable rubric (scoring rule, accepted answers); explanations are excluded; missing solution is unknown | 1.1 D02, D15, OD07, OD15 | Canonicalization code; "key only" (OD15) would just drop rubric fields from the projection |
+| A4 | Bank is scope, never content identity; equal prompts in another bank are created silently | 1.1 D03, D14 row 6, OD03 | An OD03 "report" ruling adds a cross-bank index and report path, behind authorization (U4) |
+| A5 | Option IDs, order, selection mode and option-validity rules are domain validation | 1.1 D05, D11, D18, OD14 | Domain code only |
+| A6 | Admission precedence is policy §6 rows 1–10: candidate invalid → stored-only invalid → version mismatch → undecidable order → distinct → other bank → conflict → incomplete → restore offer → duplicate | 1.1 D14, OD04 | Domain classifier only (E1-DB-011). Row 4 needs the order probe (E1-DB-015) |
+| A7 | An archived match blocks a new authoritative row, and an archived entry is read-only until restored | 1.1 D09, OD04 | If reversed, archive would delete the registry row: a `DELETE` grant plus a migration of existing rows |
+| A8 | Representation version starts at 1; no silent cross-version comparison; a mismatch is REVIEW | 1.1 D08, OD09 | Key shape question U1 |
+| A9 | Canonical form is RFC 8785 JSON text hashed with SHA-256 | 1.1A D-7, 1.7 | New `identity_policy` row; tables unchanged |
+| A10 | Math syntax is not canonicalized in v1: different notations are DISTINCT | 1.1 D04, OD16, 1.1A D-4 | New policy version |
+| A11 | Authorization happens before any repository call, and every port takes the authorized bank scope | Charter, E1-DB-020 | `owner_ref` becomes a real FK when the model exists (U9) |
+| A12 | Text whitespace and invisible-character rules (`bodyKind`, NBSP, ZWSP) affect canonicalization only | 1.1 D12, OD02, OD08 | Canonicalization code only |
 
 ## 3. What established systems do
 
@@ -49,7 +50,7 @@ Two read-only research passes read primary sources: schemas, source code and spe
 | Historical reference | `question_attempts.questionid` points at the exact version | Version rows protected by `RESTRICT`; container rows pin a version or NULL for latest | `assessmentItemRef` by identifier and href | Revisions retained; suppression hides, never deletes | Future engines reference `question_revision.id`; nothing deletes revisions |
 | Delete / archive | Hide if in use, else hard delete | Pointer set to NULL | — | `rev_deleted` flags | Status on the entry; rows never deleted |
 | Bank scope | Category → context; 5.x `mod_qbank` (detail UNVERIFIED) | `LearningPackage` | Exchange package only | Namespace | `question_bank`; uniqueness scoped to bank |
-| Reuse elsewhere | `question_references` with NULL = always latest, or a pinned version | Pinned or unpinned rows; ADR 0011 rejects copy-on-write and copies with provenance links | Same item referenced many times | — | Reference a revision (pinned) or entry (follow current); cross-bank copy is a new entry with `copied_from_revision_id` |
+| Reuse elsewhere | `question_references` with NULL = always latest, or a pinned version | Pinned or unpinned rows; ADR 0011 rejects copy-on-write and copies with provenance links | Same item referenced many times | — | Reference a revision (pinned) or entry (follow current); cross-bank copy deferred until a milestone needs it (E1-DB-018) |
 | Content hashing | None; `stamp` is random | BLAKE2b for media dedup only, per package; algorithm must not change in place | — | `content_sha1`; Git hashes type and size with content | SHA-256 of canonical text, with the policy recorded next to every hash |
 | Content-based uniqueness | None | None | None | None | **New**: the identity registry (§7). No studied system enforces deterministic content uniqueness, so this part has no precedent to copy |
 
@@ -83,17 +84,19 @@ Three kinds of identity are kept apart, as the charter requires:
 | Revision identity: `question_revision.id`, `revision_no` | Every content or answer change | "The exact version shown in assessment A" |
 | Deterministic identity: prompt, solution and content fingerprints under policy *p* | Content changes, or a new policy | Duplicate and conflict detection |
 
-## 5. Question bank boundaries (topic 1, E1-DB-002, E1-DB-013)
+## 5. Question bank boundaries (topic 1, E1-DB-002, E1-DB-018, E1-DB-020)
 
 A bank is a persistence and authorization scope: who may see and change a set of questions, and within which set "the same question twice" is forbidden. It is not part of what a question *is*: identical content in two banks has identical fingerprints (1.1 D03), so moving or copying a question never changes its fingerprints.
 
 | Rule | Reason |
 | --- | --- |
 | An entry belongs to exactly one bank, for life (`bank_id` not updatable) | A moving entry would invalidate the registry and every authorization decision made about it |
-| Uniqueness is per bank | Different owners may legitimately hold the same question (1.1 D07 `SEPARATE_BANK`) |
+| Uniqueness is per bank | Different owners may legitimately hold the same question (1.1 D14 row 6, `SEPARATE_BANK`) |
 | Fingerprints exclude the bank | Equal content can be recognized across banks later, under authorization (U4) |
 | Reuse within the system is by reference to an entry or a revision, not by copy | One source of truth; corrections are visible to followers |
-| Reuse into another bank's ownership is a copy: a new entry whose first revision has `source_kind = 'COPIED'` and `copied_from_revision_id` | Open edX ADR 0011: no copy-on-write, provenance by link |
+| Reuse into another bank's ownership is a copy with provenance, **built only when a milestone needs it** (E1-DB-018) | Open edX ADR 0011: no copy-on-write. No Engine 01 milestone copies questions, and a cross-bank foreign key would tie one owner's data lifetime to another's |
+| A bank key is unique per owner, not globally | Bank names do not leak across owners, and the key survives a future tenant model (E1-DB-020) |
+| Every read and match takes the caller's authorized bank scope; a bank outside it looks missing | Charter: authorization before retrieval. Row-level security keyed through `question_bank` is the future multi-tenant path, not built now |
 
 ## 6. Stable question identity and revisions (topics 2–3, E1-DB-001)
 
@@ -102,11 +105,11 @@ A bank is a persistence and authorization scope: who may see and change a set of
 | Group | Stored as | Identity-relevant |
 | --- | --- | --- |
 | Prompt (type, body, options, option-order declaration, stimulus, assessment constraints) | `question_type` column + `prompt` JSONB | Yes, prompt fingerprint |
-| Solution (answer key) | `solution` JSONB, NULL = unknown | Yes, solution fingerprint |
+| Solution (answer key and any assessable rubric, 1.1 D15) | `solution` JSONB, NULL = unknown | Yes, solution fingerprint |
 | Explanation, if non-assessable | `explanation` JSONB | No (1.1 D02) |
 | Descriptive metadata (topic, labels, external difficulty tags) | `metadata` JSONB | No (1.1 D03) |
 | Payload schema | `content_schema_version` | No; it selects the Zod schema |
-| Provenance | `source_kind`, `source_ref`, `copied_from_revision_id` columns + `provenance` JSONB | No |
+| Provenance | `source_kind`, `source_ref` columns + `provenance` JSONB | No |
 | Revision metadata | `revision_no`, `parent_revision_id`, `change_kind`, `change_reason`, `created_by`, `created_at` | No |
 
 An answer correction is a new revision with `change_kind = 'ANSWER_CORRECTED'`, the same prompt fingerprint and a new solution fingerprint. The old revision, and everything that refers to it, is unchanged. Immutability is enforced by table privileges for the application role (E1-DB-009), not by convention.
@@ -115,7 +118,7 @@ An answer correction is a new revision with `change_kind = 'ANSWER_CORRECTED'`, 
 
 ### 7.1 Stored identities (E1-DB-004, E1-DB-005, E1-DB-006)
 
-`revision_identity` holds, per revision and per identity policy: the canonical prompt text and its fingerprint, the canonical solution text and its fingerprint, and the content fingerprint. Canonical text is stored so a fingerprint match can be verified byte for byte (1.1 D08 collision verification) and so fingerprints can be reproduced after a review.
+`revision_identity` holds, per revision and per identity policy: the canonical prompt text and its fingerprint, an order-insensitive *order probe* for MCQs (E1-DB-015), the canonical solution text and its fingerprint, and the content fingerprint. Canonical text is stored so a fingerprint match can be verified byte for byte (1.1 D08 collision verification) and so fingerprints can be reproduced after a review.
 
 Four version numbers, each answering a different question:
 
@@ -151,6 +154,7 @@ How the registry meets the requirements:
 | Concurrent duplicate admission | `INSERT … ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING`; the second transaction waits for the first and then sees its row |
 | Registry cannot drift from content | Composite FKs force the registry row to name the entry's current revision and that revision's computed fingerprint |
 | Policy versions coexist | `policy_version` is part of the key, so v1 and v2 registries can both exist during an upgrade |
+| Undecidable order (policy row 4) is noticed | A non-unique order probe finds current MCQs with the same options in another order or under another order declaration; the domain returns REVIEW. It is advisory and never an arbiter (E1-DB-015) |
 
 ## 8. Storage trade-offs (topic 6, E1-DB-007)
 
@@ -166,17 +170,17 @@ How the registry meets the requirements:
 
 ## 9. Transaction boundaries (topic 7)
 
-All write paths run at READ COMMITTED (00.1.3) and do validation, canonicalization and hashing before `BEGIN`. Details and sequence diagrams: LLD §5.
+All write paths run at READ COMMITTED (00.1.3) and do validation, canonicalization and hashing before `BEGIN`. 1.8 builds a single-policy store (E1-DB-017); the second-policy paths are 1.9. Details and sequence diagrams: LLD §5. Every behaviour in this table was checked against PostgreSQL 18.7 ([harness](engine-01-database-verification/README.md)).
 
 | Operation | Atomic unit | Concurrency control | Writes |
 | --- | --- | --- | --- |
-| Create | Entry + revision 1 + identity + registry row | Registry PK via `ON CONFLICT DO NOTHING`; loser rolls back and reads the winner | 4 rows or none |
+| Create | Entry + revision 1 + identity + registry row | Advisory exact-key and order-probe reads first; then the registry PK via `ON CONFLICT DO NOTHING`; the loser reads the winner and rolls back | 4 rows or none |
 | Detect duplicate | Single read | None; advisory only | None |
 | Report answer conflict | Same read; classifier compares solution fingerprints | None | None (persisting reports is U3) |
-| Correct answer | New revision + identity + entry pointer + registry revision | Entry `FOR UPDATE` + expected `revision_no` | 2 inserts, 2 updates |
+| Correct answer | New revision + identity + entry pointer + registry revision | Entry `FOR UPDATE` (alone, not in a join) + ACTIVE + expected `revision_no` | 2 inserts, 2 updates |
 | Change content | As above, registry fingerprint also moves | Plus a savepoint around the registry update; a collision rejects the whole change | Same, or none |
 | Archive / restore | Entry status only | Entry `FOR UPDATE` | 1 update |
-| Policy upgrade | Batched backfill transactions; one cut-over transaction | Writers take a shared transaction-level advisory gate, cut-over takes it exclusively | Parallel registry; collision report; no merge |
+| Policy upgrade (1.9) | Backfill and report, then one cut-over transaction | Offline in a write freeze, or online with an advisory policy gate (U13) | Parallel registry; collision and invalid-record report; no merge |
 
 Future assessment references (Engine 06) will point at `question_revision.id`, so no transaction here ever needs to touch them.
 
@@ -216,6 +220,8 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | U10 | Do drafts (Engine 04 output) occupy the registry? | No; drafts are a later status that skips the registry | Engine 04 |
 | U11 | Canonical serialization and hash (RFC 8785 + SHA-256 proposed) | As proposed | 1.1A, 1.7 |
 | U12 | Content-fingerprint construction (domain separation) | Hash of tagged prompt and solution fingerprints | 1.7 |
+| U13 | First identity-policy upgrade: offline in a write freeze, or online with dual writes and a policy gate? | Offline for the first upgrade | 1.9 |
+| U14 | Order probe: keep it, or drop it because OD05 chooses DISTINCT and UNSPECIFIED order is rejected at admission? | Keep, as the proposed 1.1 policy requires REVIEW | 1.1 OD05, OD11 |
 
 ## 13. Decisions
 
@@ -228,10 +234,16 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | E1-DB-005 | SHA-256 `bytea` fingerprints plus stored canonical text | PROPOSED |
 | E1-DB-006 | Unknown solution means NULL solution and content fingerprints | PROPOSED |
 | E1-DB-007 | Hybrid relational and validated JSONB storage | PROPOSED |
-| E1-DB-008 | READ COMMITTED, the unique index as arbiter, per-entry row lock | PROPOSED |
+| E1-DB-008 | READ COMMITTED, the unique index as arbiter, per-entry row lock | SUPERSEDED by E1-DB-017 |
 | E1-DB-009 | Immutability through table privileges, not triggers | PROPOSED |
 | E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | PROPOSED |
 | E1-DB-011 | Disputed 1.1 rules stay in the service layer, not in constraints | PROPOSED |
 | E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | PROPOSED |
-| E1-DB-013 | Cross-bank reuse by reference to a revision, or by copy with provenance | PROPOSED |
-| E1-DB-014 | Identity-policy upgrades build a parallel registry before cut-over | PROPOSED |
+| E1-DB-013 | Cross-bank reuse by reference to a revision, or by copy with provenance | SUPERSEDED by E1-DB-018 |
+| E1-DB-014 | Identity-policy upgrades build a parallel registry before cut-over | SUPERSEDED by E1-DB-019 |
+| E1-DB-015 | Non-unique order probe routes undecidable MCQ order to REVIEW | PROPOSED |
+| E1-DB-016 | Archived entries are read-only until restored | PROPOSED |
+| E1-DB-017 | Single-policy 1.8 store: READ COMMITTED, arbiter, entry lock alone | PROPOSED |
+| E1-DB-018 | Reuse by reference to a revision; cross-bank copy deferred | PROPOSED |
+| E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED |
+| E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED |

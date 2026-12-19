@@ -1,6 +1,6 @@
 # Engine 01 database decisions (E1-DB-0xx)
 
-All nodes are PROPOSED on 2026-12-19 by the database design session and await master architecture review. Context: [HLD](../architecture/engine-01-database-hld.md), [LLD](../architecture/engine-01-database-lld.md).
+Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session. The [independent review](../architecture/engine-01-database-review.md) the same day superseded three of them and added E1-DB-015..020. Every node awaits master architecture review. Policy references cite 1.1 draft v2 at `bf6e16d` (D01–D19, OD01–OD16). Context: [HLD](../architecture/engine-01-database-hld.md), [LLD](../architecture/engine-01-database-lld.md).
 
 ### E1-DB-001 — Stable question entry with immutable revisions
 
@@ -20,9 +20,9 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | --- | --- |
 | Problem | Banks scope ownership and uniqueness, but equal content in two banks must still be recognizable as equal. |
 | Decision | `question_entry.bank_id` is set once and never updated. Uniqueness is scoped to the bank; fingerprints never include the bank. |
-| Why | 1.1 D03 and D07: the bank is a persistence scope, and cross-bank equal content stays separate. |
+| Why | 1.1 D03 and D14 row 6: the bank is a persistence scope, and cross-bank equal content stays separate. |
 | Alternatives rejected | Bank inside the fingerprint (loses cross-bank recognition); global uniqueness (forbids legitimate separate owners); movable entries (invalidate registry and authorization). |
-| Depends on | 1.1 D03, D07 |
+| Depends on | 1.1 D03, D14 (row 6), OD03 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -34,7 +34,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Decision | `question_identity_registry` with PK `(bank_id, policy_version, prompt_fingerprint)`, one row per entry per policy, composite FKs tying it to the entry's current revision and that revision's computed fingerprint. The key is the prompt fingerprint, never the content fingerprint. |
 | Why | Plain non-deferrable unique key: a valid `ON CONFLICT` arbiter, no predicate-matching traps. History never competes. Keying on content would admit answer conflicts as separate entries. |
 | Alternatives rejected | Partial unique index `WHERE is_current` on identity rows (mutable flag on immutable rows); fingerprint columns on the entry (one column set per policy); exclusion or deferrable constraint (cannot be an arbiter); SERIALIZABLE check-then-insert; advisory locks. |
-| Depends on | E1-DB-001, E1-DB-004, E1-DB-005; 1.1 D07, D08; charter Engine 01 exit gate |
+| Depends on | E1-DB-001, E1-DB-004, E1-DB-005; 1.1 D08, D14; charter Engine 01 exit gate |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -46,7 +46,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Decision | `revision_no` per entry; `content_schema_version` per revision; `identity_policy` rows with `policy_version` pinning `representation_version`, canonicalization and hash algorithm. Identities and registry rows carry `policy_version`. At most one policy is `ADMITTING`. |
 | Why | Charter "keep content revision, schema, identity-policy and later model versions distinct"; 1.1 D08 "no silent cross-version comparison". |
 | Alternatives rejected | A single version number; storing only `representation_version` (hash or serialization changes would be invisible). Whether the registry key uses `policy_version` instead of D08's `representation_version` is open question U1. |
-| Depends on | 1.1 D08 |
+| Depends on | 1.1 D08, OD09 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -70,7 +70,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Decision | `solution_canonical`, `solution_fingerprint` and `content_fingerprint` are NULL together, enforced by CHECK. No sentinel hash for "unknown". |
 | Why | 1.1 D02: missing is unknown, never equal to a known answer. |
 | Alternatives rejected | Hashing a null sentinel (makes all unknowns equal). |
-| Depends on | 1.1 D02 |
+| Depends on | 1.1 D02, D15, OD12, OD15 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -95,7 +95,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Why | The unique index already serializes the race; Open edX uses its unique key the same way. Avoids SERIALIZABLE retry loops. |
 | Alternatives rejected | SERIALIZABLE; advisory locks for uniqueness (the policy gate is their only use); target-less `ON CONFLICT DO NOTHING` (swallows unrelated unique violations). |
 | Depends on | E1-DB-003; 00.1.3 isolation decision |
-| Status | PROPOSED 2026-12-19 |
+| Status | SUPERSEDED by E1-DB-017, 2026-12-19 |
 | Owner | pending review |
 
 ### E1-DB-009 — Immutability through table privileges, not triggers
@@ -116,9 +116,9 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | --- | --- |
 | Problem | An archived match must not allow another authoritative row and should offer restore. |
 | Decision | Archive and restore change only `question_entry.status` and `archived_at`. The registry row stays. |
-| Why | 1.1 D07 and D09. Restore can then never collide. |
+| Why | 1.1 D09 and D14 rows 9–10. Restore can then never collide (verified, harness L01). |
 | Alternatives rejected | Partial unique index on active entries only (allows a second authoritative row); status duplicated in the registry (two sources of truth). |
-| Depends on | E1-DB-003; 1.1 D07, D09 (provisional) |
+| Depends on | E1-DB-003; 1.1 D09, D14, OD04. Refined by E1-DB-016 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -127,10 +127,10 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Field | Content |
 | --- | --- |
 | Problem | All 1.1 labels are PROPOSED; schema must not freeze disputed rules. |
-| Decision | Only the charter's exit gate (one authoritative registration per prompt in scope) is a database constraint. Admitted question types (MCQ-first), option-order and duplicate-option rules (D05), outcome precedence (D07) and restore behaviour live in domain code over the winner snapshot returned by the store. |
+| Decision | Only the charter's exit gate (one authoritative registration per prompt in scope) is a database constraint. Admitted question types (MCQ-first, OD01), option-order, selection-mode and option-validity rules (D05, D11, D18), outcome precedence (D14 rows 1–10) and restore behaviour live in domain code over the winner snapshot and order-probe matches returned by the store. |
 | Why | Rule changes then touch code and tests, not table shape. |
-| Alternatives rejected | Encoding D05/D07 in CHECKs or triggers. |
-| Depends on | 1.1 D05, D07, D09 |
+| Alternatives rejected | Encoding D05/D14 in CHECKs or triggers. |
+| Depends on | 1.1 D05, D09, D11, D14, D18; OD01, OD04, OD05, OD14 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -155,7 +155,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Why | Moodle `question_references`, Open edX pinned or unpinned rows and ADR 0011 (no copy-on-write). |
 | Alternatives rejected | Shared revisions across banks (breaks bank ownership); copy-on-write. |
 | Depends on | E1-DB-001, E1-DB-002 |
-| Status | PROPOSED 2026-12-19 |
+| Status | SUPERSEDED by E1-DB-018, 2026-12-19 |
 | Owner | pending review |
 
 ### E1-DB-014 — Identity-policy upgrades build a parallel registry before cut-over
@@ -167,5 +167,80 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Why | No silent merges, no failed migration, no silent cross-version comparison (1.1 D08, fixture QE-057). |
 | Alternatives rejected | Recomputing fingerprints in place (destroys history); big-bang migration that fails on the first collision. |
 | Depends on | E1-DB-003, E1-DB-004 |
+| Status | SUPERSEDED by E1-DB-019, 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-015 — Non-unique order probe routes undecidable MCQ order to REVIEW
+
+| Field | Content |
+| --- | --- |
+| Problem | Policy §6 row 4 sends an unspecified-order permutation (QE-055) and contradictory order declarations (QE-072) to REVIEW. Their prompt fingerprints differ by design, so an exact-key lookup cannot find the stored record, and the candidate was silently CREATED (review F-01, harness R01). |
+| Decision | `revision_identity.order_probe` (nullable, 32 bytes) holds, for MCQs, the hash of the canonical prompt with options sorted and `optionOrder` removed. A non-unique partial index `(policy_version, order_probe)` supports an advisory pre-admission lookup restricted to current entries in the bank. The domain returns REVIEW for a match with a different prompt fingerprint unless both sides declare MEANINGFUL. The probe is never unique and never an arbiter. |
+| Why | Still a function of one record, so it adds no similarity and cannot break transitivity. It is three index lookups (harness R02). Missing a probe match under a race creates two entries, a missed review rather than a false merge, which the 1.1 policy accepts. |
+| Alternatives rejected | Unique probe (would forbid legitimate MEANINGFUL permutations); scanning the bank's MCQs (unbounded); reject UNSPECIFIED order at admission (changes the proposed policy; kept as owner option U14). |
+| Depends on | E1-DB-003, E1-DB-011; 1.1 D05, D14 (row 4), OD05, OD11, OD01 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-016 — Archived entries are read-only until restored
+
+| Field | Content |
+| --- | --- |
+| Problem | The design did not say whether an archived entry can be edited, and the schema allows it (review F-06, harness L02). An edit could change a hidden question's prompt, or move another editor's change into an archived key. |
+| Decision | Answer corrections and content changes require `status = 'ACTIVE'`, checked under the entry lock. Otherwise the result is `ENTRY_ARCHIVED`; restore first. Service rule, test DB-B16. |
+| Why | Keeps archive a pure visibility state with one transition out (restore), consistent with OFFER_RESTORE being the only path back. |
+| Alternatives rejected | Allow edits while archived (surprising, and edits to hidden content escape review); a CHECK or trigger (status lives on the entry, the edit on the revision; cross-table). |
+| Depends on | E1-DB-010; 1.1 D09, OD04 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-017 — Single-policy 1.8 store: READ COMMITTED, arbiter, entry lock alone
+
+| Field | Content |
+| --- | --- |
+| Problem | E1-DB-008 put the online policy-upgrade machinery (advisory gate on every write, dual writes, second-policy branches) into every 1.8 write path, before any second policy exists (review F-05). It also kept a redundant create-path savepoint (F-08) and did not warn against locking the entry inside a join (F-09). |
+| Decision | 1.8 runs with exactly one ADMITTING policy and no policy gate. READ COMMITTED; admission arbitrated by `INSERT … ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING`, with no savepoint; edits lock `question_entry` by id alone, then read the current revision and check the expected `revision_no`; the content-change registry `UPDATE` runs in a savepoint; a losing admission that finds no winner retries once, then returns `BUSY`. `policy_version` stays in every key. |
+| Why | Verified on PostgreSQL 18.7: harness C01–C08, A01–A03, G01–G03. Halves the write paths 1.8's TDD must cover without closing the 1.9 upgrade. |
+| Alternatives rejected | Keep E1-DB-008 as is (correct, harness G04 and R04, but premature); SERIALIZABLE; advisory locks for uniqueness; target-less `ON CONFLICT`. |
+| Depends on | E1-DB-003; 00.1.3 isolation decision |
+| Supersedes | E1-DB-008 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-018 — Reuse by reference to a revision; cross-bank copy deferred
+
+| Field | Content |
+| --- | --- |
+| Problem | E1-DB-013 added `source_kind = 'COPIED'` and a `copied_from_revision_id` foreign key for a cross-bank copy feature that no Engine 01 milestone builds (review F-11). A cross-bank FK would also tie one owner's data lifetime to another's. |
+| Decision | Future consumers reference `question_revision.id` (pinned) or `question_entry.id` (follow current). The copy column, value and index are removed from the 1.8 schema. A copy feature, when approved, adds them by migration and decides then whether the link is a foreign key or provenance data. |
+| Why | No speculative schema. The reference model, the part future engines need, costs nothing now. |
+| Alternatives rejected | Keep the column now (unused, and fixes a cross-owner coupling before the tenant model exists); shared revisions across banks (breaks bank ownership). |
+| Depends on | E1-DB-001, E1-DB-002 |
+| Supersedes | E1-DB-013 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-019 — Policy upgrades report collisions and invalid records; no archive resolution
+
+| Field | Content |
+| --- | --- |
+| Problem | E1-DB-014's procedure offered "archive one" to resolve a collision, which does not free the key (review F-02, harness R03). It hashed records that the new representation makes invalid (F-03, policy row 2). And it fixed an online procedure before 1.9 has requirements (F-05). |
+| Decision | Any upgrade builds the new policy's registry beside the old one, never in place. It reports `KEY_COLLISION` and `INVALID_UNDER_NEW_POLICY` (a current revision re-validated under the new representation) and gives neither a row. Cut-over happens only when the report is empty, re-checked inside the cut-over transaction, which also deletes the old policy's registry rows (harness R04). Owner resolutions: edit an entry, keep the old policy, or merge (U5). Archive is not a resolution. Resolutions are ordinary edits, made while the application is writable (an archived side is restored first, E1-DB-016). Online (dual writes, advisory gate) versus offline is owner decision U13. Offline is recommended for the first upgrade: dry-run report and resolve while writable, then freeze writes only for the final backfill and cut-over. |
+| Why | No silent merges, no failed migration, no silent cross-version comparison (1.1 D08, QE-057), and every report entry has a resolution that actually clears it. |
+| Alternatives rejected | Recompute in place (destroys history); big-bang migration failing on the first collision; archive as resolution (does not free the key). |
+| Depends on | E1-DB-003, E1-DB-004, E1-DB-010; 1.1 D08, D14 (row 2), D18; U5, U6, U13 |
+| Supersedes | E1-DB-014 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-020 — Authorized bank scope on every port; bank key unique per owner
+
+| Field | Content |
+| --- | --- |
+| Problem | Repository ports took a bank id or a revision id with no authorized scope, so a revision id from another bank would resolve. `bank_key` was globally unique, leaking bank names across owners (review F-07). |
+| Decision | Every read and write port takes a `BankScope` (authorized bank ids, resolved before the call) and joins to `question_entry.bank_id`; a bank outside the scope behaves as missing. `question_bank_key_uq` is `UNIQUE (owner_ref, bank_key)`. No row-level security in Engine 01; RLS keyed through `question_bank` is the future multi-tenant path. |
+| Why | Charter: authorization before retrieval and scoped access. Verified: harness S16, S17. |
+| Alternatives rejected | Unscoped ports with checks in callers (one missed check leaks content); RLS now (no authorization model yet, U9); a tenant column on every table (speculative). |
+| Depends on | E1-DB-002; U9 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |

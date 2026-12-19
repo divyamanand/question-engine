@@ -1,0 +1,423 @@
+{
+  "summary": {
+    "server": "18.7 (Debian 18.7-1.pgdg12+5)",
+    "node": "v24.22.2",
+    "database": "qe_verify_1797662372465",
+    "pass": 44,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": "D01",
+      "claim": "schema.sql tables and privileges are identical (ignoring comments) to LLD §2 and §4",
+      "result": "PASS",
+      "observed": {
+        "tables": true,
+        "privileges": true
+      }
+    },
+    {
+      "id": "S01",
+      "claim": "admission inserts entry, revision 1, identity, registry row (deferred cycle FK accepts the insert order)",
+      "result": "PASS",
+      "observed": {
+        "entryId": "18deb1d9-fd4c-4018-96b2-e9412bfbfa5d",
+        "revId": "7ea8df26-1e78-449e-88f2-7e64758acc41",
+        "won": true
+      }
+    },
+    {
+      "id": "S02",
+      "claim": "second registry row for the same (bank, policy, fp) on another entry -> 23505 registry_pk",
+      "result": "PASS",
+      "observed": {
+        "code": "23505",
+        "constraint": "question_identity_registry_pk"
+      }
+    },
+    {
+      "id": "S03",
+      "claim": "same fingerprint in another bank is admitted (SEPARATE_BANK -> CREATED)",
+      "result": "PASS",
+      "observed": {
+        "entryId": "83afa6d4-4f44-4a40-b3ec-9304580bf565",
+        "revId": "3b796b67-17d1-4846-9003-9dbae495fb1e",
+        "won": true
+      }
+    },
+    {
+      "id": "S05",
+      "claim": "registry naming a non-current revision fails at COMMIT -> 23503 current_fk",
+      "result": "PASS",
+      "observed": {
+        "code": "23503",
+        "constraint": "question_identity_registry_current_fk"
+      }
+    },
+    {
+      "id": "S06",
+      "claim": "registry fingerprint differing from the computed one -> 23503 identity_fk",
+      "result": "PASS",
+      "observed": {
+        "code": "23503",
+        "constraint": "question_identity_registry_identity_fk"
+      }
+    },
+    {
+      "id": "S07",
+      "claim": "registry bank differing from the entry bank -> 23503 bank_fk",
+      "result": "PASS",
+      "observed": {
+        "code": "23503",
+        "constraint": "question_identity_registry_bank_fk"
+      }
+    },
+    {
+      "id": "S08",
+      "claim": "entry whose current revision belongs to another entry fails at COMMIT -> 23503 entry_current_fk",
+      "result": "PASS",
+      "observed": {
+        "code": "23503",
+        "constraint": "question_entry_current_fk"
+      }
+    },
+    {
+      "id": "S09a",
+      "claim": "duplicate revision_no -> 23505 revision_no_uq",
+      "result": "PASS",
+      "observed": {
+        "code": "23505",
+        "constraint": "question_revision_no_uq"
+      }
+    },
+    {
+      "id": "S09b",
+      "claim": "revision 2 without parent -> 23514 root_ck",
+      "result": "PASS",
+      "observed": {
+        "code": "23514",
+        "constraint": "question_revision_root_ck"
+      }
+    },
+    {
+      "id": "S10",
+      "claim": "solution fingerprint without content fingerprint -> 23514 solution_ck",
+      "result": "PASS",
+      "observed": {
+        "code": "23514",
+        "constraint": "revision_identity_solution_ck"
+      }
+    },
+    {
+      "id": "S11",
+      "claim": "31-byte fingerprint -> 23514",
+      "result": "PASS",
+      "observed": {
+        "code": "23514",
+        "constraint": "revision_identity_prompt_fingerprint_check"
+      }
+    },
+    {
+      "id": "S12",
+      "claim": "second ADMITTING policy -> 23505 single_admitting_uq",
+      "result": "PASS",
+      "observed": {
+        "code": "23505",
+        "constraint": "identity_policy_single_admitting_uq"
+      }
+    },
+    {
+      "id": "S13",
+      "claim": "ARCHIVED without archived_at -> 23514 archived_ck",
+      "result": "PASS",
+      "observed": {
+        "code": "23514",
+        "constraint": "question_entry_archived_ck"
+      }
+    },
+    {
+      "id": "S14a",
+      "claim": "qe_app UPDATE on question_revision -> 42501",
+      "result": "PASS",
+      "observed": {
+        "code": "42501",
+        "constraint": null
+      }
+    },
+    {
+      "id": "S14b",
+      "claim": "qe_app DELETE on revision_identity -> 42501",
+      "result": "PASS",
+      "observed": {
+        "code": "42501",
+        "constraint": null
+      }
+    },
+    {
+      "id": "S14c",
+      "claim": "qe_app UPDATE question_entry.bank_id -> 42501",
+      "result": "PASS",
+      "observed": {
+        "code": "42501",
+        "constraint": null
+      }
+    },
+    {
+      "id": "S15",
+      "claim": "qe_app DELETE on registry -> 42501",
+      "result": "PASS",
+      "observed": {
+        "code": "42501",
+        "constraint": null
+      }
+    },
+    {
+      "id": "S16",
+      "claim": "bank_key is unique per owner, not globally (same key, same owner) -> 23505",
+      "result": "PASS",
+      "observed": {
+        "code": "23505",
+        "constraint": "question_bank_key_uq"
+      }
+    },
+    {
+      "id": "S17",
+      "claim": "same bank_key under another owner is accepted",
+      "result": "PASS",
+      "observed": {
+        "code": "OK"
+      }
+    },
+    {
+      "id": "G01",
+      "claim": "qe_app may SELECT ... FOR UPDATE on question_entry with column-level UPDATE only",
+      "result": "PASS",
+      "observed": {
+        "code": "OK"
+      }
+    },
+    {
+      "id": "G02",
+      "claim": "qe_app SELECT ... FOR SHARE on identity_policy -> 42501 (justifies the advisory gate)",
+      "result": "PASS",
+      "observed": {
+        "code": "42501",
+        "constraint": null
+      }
+    },
+    {
+      "id": "G03",
+      "claim": "qe_app runs INSERT ... ON CONFLICT (pk) DO NOTHING RETURNING with INSERT+SELECT only",
+      "result": "PASS",
+      "observed": {
+        "entryId": "b52fdcb8-79ea-40c9-a067-c26c5976a4fb",
+        "revId": "a794b17b-0b53-4cdb-afde-917159071402",
+        "won": true
+      }
+    },
+    {
+      "id": "G04",
+      "claim": "cut-over exclusive advisory gate waits for a writer holding the shared gate",
+      "result": "PASS",
+      "observed": {
+        "waited": true
+      }
+    },
+    {
+      "id": "A01",
+      "claim": "losing ON CONFLICT DO NOTHING returns 0 rows and leaves the transaction usable (create-path SAVEPOINT is redundant)",
+      "result": "PASS",
+      "observed": {
+        "won": false,
+        "after": {
+          "code": "OK"
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "claim": "explicit conflict target still raises 23505 on registry_entry_uq",
+      "result": "PASS",
+      "observed": {
+        "code": "23505",
+        "constraint": "question_identity_registry_entry_uq"
+      }
+    },
+    {
+      "id": "A03",
+      "claim": "target-less ON CONFLICT DO NOTHING silently swallows the entry_uq violation (why orIgnore() is banned)",
+      "result": "PASS",
+      "observed": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "C01",
+      "claim": "concurrent equal admissions: B waits on A, then gets 0 rows and reads A as winner in the same transaction",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "aWon": true,
+        "bWon": false,
+        "bSeesWinner": true,
+        "registryRows": 1
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "A rolls back: B inserts and commits",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "bWon": true
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "edit into X then admission of X: admission waits and loses; one owner of X",
+      "result": "PASS",
+      "observed": {
+        "edit": "REVISED",
+        "waited": true,
+        "admissionWon": false
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "admission of Y then edit into Y: edit waits, gets 23505 registry_pk inside the savepoint -> MATCHED",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "kind": "MATCHED",
+        "code": "23505",
+        "constraint": "question_identity_registry_pk"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "admission of the old prompt waits for the in-flight edit that frees it, then succeeds",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "admissionWon": true
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "two edits at the same expected revision: second waits on FOR UPDATE, then STALE_REVISION; history dense",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "second": "STALE_REVISION",
+        "revisions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "pitfall: FOR UPDATE OF e joined to the current revision returns 0 rows after a concurrent edit (lock the entry alone, then read)",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "rows": 0
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "lock wait beyond statement_timeout -> 57014; connection reusable after ROLLBACK",
+      "result": "PASS",
+      "observed": {
+        "timeout": {
+          "code": "57014",
+          "constraint": null
+        },
+        "reuse": {
+          "code": "OK"
+        }
+      }
+    },
+    {
+      "id": "L01",
+      "claim": "archived entry keeps its registry row: equal prompt is MATCHED (OFFER_RESTORE), no second row",
+      "result": "PASS",
+      "observed": {
+        "won": false
+      }
+    },
+    {
+      "id": "L02",
+      "claim": "the schema does NOT stop edits of an ARCHIVED entry (service rule needed, finding F-06)",
+      "result": "PASS",
+      "observed": {
+        "kind": "REVISED",
+        "revId": "074b8060-aa8e-4939-8448-43b6eda65c03"
+      }
+    },
+    {
+      "id": "R01",
+      "claim": "QE-055 gap: exact-key lookup misses an UNSPECIFIED-order permutation, so it is CREATED instead of REVIEW",
+      "result": "PASS",
+      "observed": {
+        "exactLookupHits": 0,
+        "secondCreated": true
+      }
+    },
+    {
+      "id": "R02",
+      "claim": "proposed order_probe lookup finds the current permuted entry (and only current ones) in the bank",
+      "result": "PASS",
+      "observed": {
+        "matches": 1,
+        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((policy_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (policy_version = 1)) / Filter: ((bank_id = '900dd51c-1dc1-4e3b-9500-84049df6807e'::uuid) AND (r.id = revision_id))"
+      }
+    },
+    {
+      "id": "R03",
+      "claim": "archiving one side of a v2 collision does not free the v2 key (LLD §5.8 \"archive one\" cannot resolve it)",
+      "result": "PASS",
+      "observed": {
+        "firstBackfilled": true,
+        "secondBackfilled": false,
+        "afterArchiveBackfilled": false
+      }
+    },
+    {
+      "id": "R04",
+      "claim": "retired-policy registry rows left in place make the next edit fail at COMMIT (23503 current_fk), as LLD §5.8 claims",
+      "result": "PASS",
+      "observed": {
+        "kind": "COMMIT_FAILED",
+        "code": "23503",
+        "constraint": "question_identity_registry_current_fk"
+      }
+    },
+    {
+      "id": "T01",
+      "claim": "TypeORM nested transaction emits SAVEPOINT / ROLLBACK TO SAVEPOINT",
+      "result": "PASS",
+      "observed": [
+        "START TRANSACTION",
+        "SAVEPOINT typeorm_1",
+        "ROLLBACK TO SAVEPOINT typeorm_1",
+        "ROLLBACK"
+      ]
+    },
+    {
+      "id": "T02",
+      "claim": "QueryFailedError exposes driverError.code and driverError.constraint for error mapping",
+      "result": "PASS",
+      "observed": {
+        "code": "23505",
+        "constraint": "question_identity_registry_pk"
+      }
+    },
+    {
+      "id": "T03",
+      "claim": "TypeORM orIgnore() emits a target-less ON CONFLICT DO NOTHING",
+      "result": "PASS",
+      "observed": "INSERT INTO \"question_identity_registry\"(\"bank_id\") VALUES (:orm_param_0) ON CONFLICT DO NOTHING"
+    }
+  ]
+}
