@@ -27,6 +27,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | `DG-0xx` | Project governance and process | [governance.md](governance.md) |
 | `E1-DB-0xx` | Engine 01 database architecture | [engine-01-database.md](engine-01-database.md) |
 | `E1-EQ-0xx` | Engine 01 equivalence policy (1.1 D01–D19, OD01–OD24; ruling OD13) | [engine-01-equivalence.md](engine-01-equivalence.md) |
+| `E1-MN-0xx` | Engine 01 mathematical normalization (1.3 MD01–MD15) | [engine-01-math.md](engine-01-math.md) |
 
 ## Index
 
@@ -102,3 +103,18 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-EQ-041 | OD22: Bounds on MULTIPLE selection | APPROVED 2026-12-19 |
 | E1-EQ-042 | OD23: QE-095 has two invalid reasons | APPROVED 2026-12-19 |
 | E1-EQ-043 | OD24: Ill-formed UTF-16 | APPROVED 2026-12-19 (deferred to 1.2) |
+| E1-MN-001 | MD01: Introduce representation version c_2 | APPROVED 2026-12-19 |
+| E1-MN-002 | MD02: Math is only what the author declares | APPROVED 2026-12-19 |
+| E1-MN-003 | MD03: Declaration by `mathMarkup: LATEX_INLINE` and `\(…\)` | APPROVED 2026-12-19 |
+| E1-MN-004 | MD04: Stem and option text, respecting `bodyKind` | APPROVED 2026-12-19 |
+| E1-MN-005 | MD05: Input syntax inside spans | APPROVED 2026-12-19 |
+| E1-MN-006 | MD06: A closed, versioned allowlist of notation transformations | APPROVED 2026-12-19 |
+| E1-MN-007 | MD07: MALFORMED_MATH | APPROVED 2026-12-19 |
+| E1-MN-008 | MD08: Unsupported spans are opaque | APPROVED 2026-12-19 |
+| E1-MN-009 | MD09: No parser dependency | APPROVED 2026-12-19 |
+| E1-MN-010 | MD10: Pipeline order and boundary-preserving prose whitespace | APPROVED 2026-12-19 |
+| E1-MN-011 | MD11: Segmented canonical representation | APPROVED 2026-12-19 |
+| E1-MN-012 | MD12: Escaping and delimiter rules | PROPOSED 2026-12-19 |
+| E1-MN-013 | MD13: Allowlist `MN-1` and supported grammar | PROPOSED 2026-12-19 |
+| E1-MN-014 | MD14: Malformed versus unsupported boundary | PROPOSED 2026-12-19 |
+| E1-MN-015 | MD15: `mathMarkup` requires a PROSE stem | PROPOSED 2026-12-19 |
