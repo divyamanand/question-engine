@@ -6,7 +6,7 @@ const record = z.object({
   bankId: z.string(), recordId: z.string(), status: z.enum(['ACTIVE','ARCHIVED']),
   representationVersion: z.number().int(),
   prompt: z.object({ type: z.string(), body: z.string() }).passthrough(),
-  solution: z.record(z.unknown()).nullable(),
+  solution: z.record(z.string(), z.unknown()).nullable(),
 }).passthrough();
 
 const expected = z.object({

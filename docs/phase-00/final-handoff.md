@@ -4,13 +4,13 @@
 | --- | --- |
 | Project | Question Intelligence Engine |
 | Phase | 00.1 — Backend Foundation |
-| Status | **COMPLETE**: merged and deployed to staging; the v0.0.1 tag needs the owner's approval |
+| Status | **COMPLETE**: merged and deployed to staging. Release closure (zod 4, deploy gating) is in review on `feat/00-1-release-closure`; the v0.0.1 tag needs the owner's approval |
 | Branch | `main` (implemented on `feat/00-1-backend-foundation`; closure on `feat/00-1-release-closure`) |
 | Baseline SHA | 23e1700d5e6f0acf99ba947cad230c5c9dfef282 |
 | Merge commit | 0cfa4fd04ed7bae7461c0202a96c70f987e93dce, merged 2026-12-17T18:42:29Z |
-| Latest verified code SHA | 731828061a6ff2cf5de2b527e04ce938f870caa8; later commits change documentation only |
-| Release candidate | 0cfa4fd04ed7bae7461c0202a96c70f987e93dce ([release notes](release-notes-v0.0.1.md)) |
-| Pull request | [#1](https://github.com/divyamanand/question-engine/pull/1), merged |
+| Latest verified code SHA | fb19671 on `feat/00-1-release-closure`; on `main`, 0cfa4fd04ed7bae7461c0202a96c70f987e93dce |
+| Release candidate | The merge commit of `feat/00-1-release-closure` into `main`, once CI and the Staging job pass on it ([release notes](release-notes-v0.0.1.md)). Approved by the owner on 2026-12-19 in place of 0cfa4fd |
+| Pull requests | [#1](https://github.com/divyamanand/question-engine/pull/1), merged; [#5](https://github.com/divyamanand/question-engine/pull/5) release closure, in review. PR CI on 7684a00: [run 50456289475](https://github.com/divyamanand/question-engine/actions/runs/50456289475), three jobs passed |
 
 ## Release state
 
@@ -21,7 +21,8 @@
 | Independent review | ACCEPT on 0de7268. The deployment workflow and revision header added after it were reviewed separately during closure: ACCEPT_WITH_CHANGES, nothing blocking ([findings](00.1.9-release-review.md#closure-review-of-the-deployment-workflow)) |
 | Staging | [Live](https://question-engine-staging.onrender.com/health/ready), serving 0cfa4fd; deployed automatically by CI |
 | Merge | Done; the first automatic deployment passed |
-| Tag v0.0.1 | Needs the owner's approval |
+| Release closure | zod 4.6.7 (d43db83, cfe9f50) and deploy gating (e1eff42, fb19671); every local gate passed; independent review ACCEPT after re-review of the fixes in cfe9f50 and fb19671 ([review](00.1.9-release-review.md#review-of-the-release-closure)). Merging it migrates (no migrations exist) and redeploys staging |
+| Tag v0.0.1 | On the closure merge commit, after its CI and Staging job pass; needs the owner's approval |
 
 ## Milestones
 
@@ -70,19 +71,21 @@ Release closure:
 | CI on 0cfa4fd (merge) | [Run 50129262122](https://github.com/divyamanand/question-engine/actions/runs/50129262122): static checks and tests, production-only install, Docker and Compose, and Staging (migrate, deploy, verify) all passed |
 | Staging, 2026-12-19 05:10 UTC | `scripts/smoke-staging.sh` with the merge SHA: `X-Revision` matched 0cfa4fd; live and ready returned 200 in 0.13 s and 0.14 s; ready body `{"status":"ok","database":"up"}` |
 | Closure, local on 0cfa4fd | Format, lint, typecheck and build passed; `npm test` exit 0 with 241 tests (120/82/16/23); `smoke-production.sh` and `smoke-compose.sh` passed (Testcontainers pointed at Colima as in the README); `pairs.json` unchanged since 23e1700 (sha256 `51d84ee8…`) |
-| zod 4.6.7 trial | Run in a scratch worktree and discarded: typecheck failed in the fixture schema and the database configuration defaults, and one unit test failed. See the [dependency audit](00.1.9-release-review.md#dependency-audit) |
+| zod 4.6.7 | Adopted in d43db83 with `.prefault` and the two-argument `z.record`, approved by the owner. On fb19671 with Node 24.22.2 and npm 11.19.1: format, lint, typecheck, build; `npm test` 241 passed (120/82/16/23); both smoke scripts passed; `pairs.json` unchanged; `npm audit` 0 vulnerabilities. See the [dependency audit](00.1.9-release-review.md#dependency-audit) |
+| Deploy gating | `scripts/check-release.sh` accepted 0cfa4fd and refused 7318280 and 2dd7a84 (not first-parent), 251913b (no CI) and malformed SHAs. actionlint and shellcheck clean |
 
 ## Security and limitations
 
 - The health endpoints are public and unauthenticated. Nothing else is exposed.
-- One non-blocking `npm audit` finding (zod) is triaged in the [release review](00.1.9-release-review.md#dependency-audit).
+- `npm audit` reports no vulnerabilities since the zod 4.6.7 upgrade.
 - After a network partition, ordinary queries can meet dead pooled connections until a readiness check evicts them, one per check.
 - Other accepted limitations are listed in the release review.
 - Cost: none; both cloud resources are on free plans. Memon was not touched.
 
 ## Owner's actions
 
-1. Approve the v0.0.1 tag on 0cfa4fd: `git tag -a v0.0.1 0cfa4fd04ed7bae7461c0202a96c70f987e93dce -m "v0.0.1: Backend Foundation"`, then `git push origin v0.0.1`.
+1. Approve merging [#5](https://github.com/divyamanand/question-engine/pull/5) with **Create a merge commit**, not squash or rebase, so the commits these records cite stay on `main`. The merge migrates and redeploys staging.
+2. Once `Staging / Check the commit` and `Staging / Migrate, deploy and verify` pass on the merge commit `<MERGE_SHA>`, and `scripts/smoke-staging.sh "$STAGING_URL" <MERGE_SHA>` passes, approve the tag, with that CI run and smoke result in its message: `git tag -a v0.0.1 <MERGE_SHA> -m "v0.0.1: Backend Foundation"`, then `git push origin v0.0.1`.
 
 `RENDER_DEPLOY_HOOK_URL` is set: the Staging job deployed with it.
 
@@ -90,7 +93,6 @@ Rollback: Actions → Deploy staging → Run workflow with an earlier full SHA o
 
 The three CI jobs are required for merging into `main`.
 
-Before the next release: close closure-review findings 1 and 2 (a manual deploy can skip CI).
 
 ## Next task
 
