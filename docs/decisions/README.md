@@ -27,6 +27,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | `DG-0xx` | Project governance and process | [governance.md](governance.md) |
 | `E1-DB-0xx` | Engine 01 database architecture | [engine-01-database.md](engine-01-database.md) |
 | `E1-EQ-0xx` | Engine 01 equivalence policy (1.1 D01–D19, OD01–OD24; ruling OD13) | [engine-01-equivalence.md](engine-01-equivalence.md) |
+| `E1-TN-0xx` | Engine 01 text normalization (1.2) | [engine-01-text-normalization.md](engine-01-text-normalization.md) |
 
 ## Index
 
@@ -103,3 +104,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-EQ-041 | OD22: Bounds on MULTIPLE selection | APPROVED 2026-12-19 |
 | E1-EQ-042 | OD23: QE-095 has two invalid reasons | APPROVED 2026-12-19 |
 | E1-EQ-043 | OD24: Ill-formed UTF-16 | APPROVED 2026-12-19 (deferred to 1.2) |
+| E1-TN-001 | T3 trims and collapses only U+0020 and U+0009 | APPROVED 2026-12-19 |
+| E1-TN-002 | `bodyKind` is enforced by the 1.4 schema; 1.2 has no default kind | APPROVED 2026-12-19 |
+| E1-TN-003 | Failure modes: ILL_FORMED_TEXT is a result; a bad version or kind throws | APPROVED 2026-12-19 |
+| E1-TN-004 | Only CRLF and CR are line endings in v1 | APPROVED 2026-12-19 |
