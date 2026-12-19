@@ -1,6 +1,6 @@
 # Engine 01 database decisions (E1-DB-0xx)
 
-Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session; E1-DB-021 was added in the architecture freeze. The [independent review](../architecture/engine-01-database-review.md) the same day superseded three of them and added E1-DB-015..020. Every node awaits master architecture review. Policy references cite the owner-approved 1.1 policy at `325adcb` (D01–D19, OD01–OD24, mirrored as [E1-EQ nodes](engine-01-equivalence.md)). Context: [HLD](../architecture/engine-01-database-hld.md), [LLD](../architecture/engine-01-database-lld.md).
+Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session; E1-DB-021 was added in the architecture freeze; E1-DB-022 and E1-DB-023 were added by the [final review](../architecture/engine-01-database-final-review.md), which also reworded E1-DB-011 and restated E1-DB-004's version split inside E1-DB-021 without changing either decision. The [independent review](../architecture/engine-01-database-review.md) the same day superseded three of them and added E1-DB-015..020. Every node awaits master architecture review. Policy references cite the owner-approved 1.1 policy at `325adcb` (D01–D19, OD01–OD24, mirrored as [E1-EQ nodes](engine-01-equivalence.md)). Context: [HLD](../architecture/engine-01-database-hld.md), [LLD](../architecture/engine-01-database-lld.md).
 
 ### E1-DB-001 — Stable question entry with immutable revisions
 
@@ -34,7 +34,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Decision | `question_identity_registry` with PK `(bank_id, representation_version, prompt_fingerprint)` (column named by E1-DB-021; was `policy_version`), one row per entry per policy, composite FKs tying it to the entry's current revision and that revision's computed fingerprint. The key is the prompt fingerprint, never the content fingerprint. |
 | Why | Plain non-deferrable unique key: a valid `ON CONFLICT` arbiter, no predicate-matching traps. History never competes. Keying on content would admit answer conflicts as separate entries. |
 | Alternatives rejected | Partial unique index `WHERE is_current` on identity rows (mutable flag on immutable rows); fingerprint columns on the entry (one column set per policy); exclusion or deferrable constraint (cannot be an arbiter); SERIALIZABLE check-then-insert; advisory locks. |
-| Depends on | E1-DB-001, E1-DB-004, E1-DB-005; 1.1 D08, D14; charter Engine 01 exit gate |
+| Depends on | E1-DB-001, E1-DB-021 (was E1-DB-004), E1-DB-005; 1.1 D08, D14; charter Engine 01 exit gate |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -58,7 +58,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Decision | 32-byte `bytea` with a length CHECK; canonical prompt and solution stored as exact `text`. A fingerprint match with different canonical text is a collision and yields `REVIEW`. |
 | Why | `jsonb` reorders keys and drops duplicates, so it cannot be re-hashed reproducibly. `bytea` is half the size of hex. The algorithm itself is pending 1.1A / 1.7. |
 | Alternatives rejected | Hex text (larger, case ambiguity); no canonical storage (collisions unverifiable); hashing JSONB output. |
-| Depends on | E1-DB-004; 1.1A |
+| Depends on | E1-DB-021 (was E1-DB-004); 1.1A, OD19 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -122,11 +122,11 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
-### E1-DB-011 — Disputed 1.1 rules stay in the service layer, not in constraints
+### E1-DB-011 — 1.1 classification rules stay in the service layer, not in constraints
 
 | Field | Content |
 | --- | --- |
-| Problem | All 1.1 labels are PROPOSED; schema must not freeze disputed rules. |
+| Problem | The 1.1 rules (approved 2026-12-19) will change with later representation versions (1.3 math, 1.9 upgrades), so the schema must not freeze them. (Wording revised by the final review, 2026-12-19: the original problem said the labels were PROPOSED; the decision is unchanged.) |
 | Decision | Only the charter's exit gate (one authoritative registration per prompt in scope) is a database constraint. Admitted question types (MCQ-first, OD01), option-order, selection-mode and option-validity rules (D05, D11, D18), outcome precedence (D14 rows 1–10) and restore behaviour live in domain code over the winner snapshot and order-probe matches returned by the store. |
 | Why | Rule changes then touch code and tests, not table shape. |
 | Alternatives rejected | Encoding D05/D14 in CHECKs or triggers. |
@@ -228,7 +228,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Decision | Any upgrade builds the new policy's registry beside the old one, never in place. It reports `KEY_COLLISION` and `INVALID_UNDER_NEW_POLICY` (a current revision re-validated under the new representation) and gives neither a row. Cut-over happens only when the report is empty, re-checked inside the cut-over transaction, which also deletes the old policy's registry rows (harness R04). Owner resolutions: edit an entry, keep the old policy, or merge (U5). Archive is not a resolution. Resolutions are ordinary edits, made while the application is writable (an archived side is restored first, E1-DB-016). Online (dual writes, advisory gate) versus offline is owner decision U13. Offline is recommended for the first upgrade: dry-run report and resolve while writable, then freeze writes only for the final backfill and cut-over. |
 | Why | No silent merges, no failed migration, no silent cross-version comparison (1.1 D08, QE-057), and every report entry has a resolution that actually clears it. |
 | Alternatives rejected | Recompute in place (destroys history); big-bang migration failing on the first collision; archive as resolution (does not free the key). |
-| Depends on | E1-DB-003, E1-DB-004, E1-DB-010; 1.1 D08, D14 (row 2), D18; U5, U6, U13 |
+| Depends on | E1-DB-003, E1-DB-021 (was E1-DB-004), E1-DB-010; 1.1 D08, D14 (row 2), D18; U5, U6, U13 |
 | Supersedes | E1-DB-014 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
@@ -250,10 +250,34 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Field | Content |
 | --- | --- |
 | Problem | Approved 1.1 D08 (E1-EQ-008) names the uniqueness key `(bank_id, representation_version, prompt_fingerprint)`. E1-DB-004 keyed on a separate `policy_version` and left the difference as open question U1. The 1.1 record field `representationVersion` had no column (freeze conflicts C2, C3). |
-| Decision | `identity_policy` is keyed by `representation_version`. Any change to normalization rules, canonical serialization or hash algorithm creates a new `representation_version`. `revision_identity` and `question_identity_registry` carry `representation_version` instead of `policy_version`, so the registry key is D08's key exactly. A 1.1 record's `representationVersion` is the version that computed its identity; a candidate declaring a different version than the admitting one is REVIEW (row 3, OD09). |
+| Decision | `identity_policy` is keyed by `representation_version`. Any change to normalization rules, canonical serialization or hash algorithm creates a new `representation_version`. `revision_identity` and `question_identity_registry` carry `representation_version` instead of `policy_version`, so the registry key is D08's key exactly. A 1.1 record's `representationVersion` is the version that computed its identity; a candidate declaring a different version than the admitting one is REVIEW (row 3, OD09). Carried over from E1-DB-004 (restated by the final review, unchanged): three independent versions remain, `revision_no` per entry, `content_schema_version` per revision (selects the Zod payload schema) and `representation_version` per identity. At most one `identity_policy` row is `ADMITTING`. |
 | Why | Conforms to an approved decision instead of asking to amend it, and removes one of four version numbers. Bumping on any recipe change keeps D08's "never compare across versions silently" true even for a hash change. Verified: harness 44/44 after the rename, D01 confirms the LLD and the tested SQL match. |
 | Alternatives rejected | Keep `policy_version` and amend D08 (changes an approved decision for no behavioural gain); keep both columns with `UNIQUE (representation_version)` (two isomorphic identifiers). |
 | Depends on | E1-EQ-008 (D08), E1-EQ-028 (OD09), E1-DB-003 |
 | Supersedes | E1-DB-004 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-022 — Adapter transaction contract: explicit READ COMMITTED; deadlock, serialization and timeout errors are BUSY
+
+| Field | Content |
+| --- | --- |
+| Problem | E1-DB-017 relies on READ COMMITTED but only inherits it from the database default, and its error mapping treats everything except two named 23505s and 57014 as a defect. Under REPEATABLE READ a losing admission raises 40001 instead of returning no row (final review N-02, harness X12). Two editors swapping prompts can deadlock, and PostgreSQL aborts one with 40P01 (N-01, harness X07: 41 of 300 forced attempts in the probe run). Both would surface as 500s for legal concurrent requests. |
+| Decision | Every `QuestionIdentityStore` transaction requests `READ COMMITTED` explicitly. The adapter maps SQLSTATE `40P01`, `40001` and `57014` to a transient failure: it retries the whole transaction once, then returns `BUSY`. Named 23505s keep their E1-DB-017 meaning; any other error stays a defect. |
+| Why | Makes the isolation the design depends on part of the code, not an environment default. A swap deadlock cannot be prevented by lock ordering, because each editor must move its own row into a key the other still holds; a retry resolves it, since the survivor's outcome (MATCHED) is already correct. |
+| Alternatives rejected | SERIALIZABLE everywhere (retry loops on every write, E1-DB-017); pre-locking the target key with an advisory lock (reintroduces advisory locks for uniqueness); mapping 40P01 to `MATCHED` (the victim's key owner is not yet known). |
+| Depends on | E1-DB-017; 00.1.3 isolation decision |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-023 — Revision-chain invariants: pointer only moves forward, corrections cannot move the key
+
+| Field | Content |
+| --- | --- |
+| Problem | The schema accepts a current pointer moved back to an older revision and a revision whose parent is not the previous current one (final review N-03, harness X09, X11). After a backward move, every edit computes `revision_no = current + 1`, collides with an existing number and reports `STALE_REVISION` forever. LLD §9 also listed "ANSWER_CORRECTED keeps the prompt" as a service-only rule. |
+| Decision | The adapter sets `current_revision_id` only to the revision it inserted in the same transaction, with `parent_revision_id` = the previous current revision. A revert is a new revision that copies old content. The answer-correction path updates only the registry's `revision_id`, never `prompt_fingerprint`, so `question_identity_registry_identity_fk` rejects a changed prompt at once (harness X10). Invariant query DB-I01 (current = highest `revision_no`; parent of `n` is `n − 1`; one registry row per entry for the admitting version; registry fingerprint = current identity) runs after every 1.8 behaviour and concurrency test and in the 1.9 cut-over runbook. |
+| Why | Turns one service rule into a database guard at no cost and makes the remaining two observable. A declarative "pointer is the maximum" needs a trigger or a denormalized column, which E1-DB-009 and E1-DB-011 avoid. |
+| Alternatives rejected | Trigger enforcing monotonic pointers (procedural code the design avoids, and `qe_owner` bypasses it); computing the next number from `MAX(revision_no)` (hides the corrupt pointer instead of exposing it); revoking `UPDATE (current_revision_id)` (every edit needs it). |
+| Depends on | E1-DB-001, E1-DB-003, E1-DB-009 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |

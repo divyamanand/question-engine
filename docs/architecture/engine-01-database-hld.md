@@ -1,6 +1,6 @@
 # Engine 01 — Question identity database: high-level design
 
-Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11, 44/44 disposable-database checks). Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
+Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11, 44/44 disposable-database checks) and by the [final review](engine-01-database-final-review.md) (N-01..N-08, 61/61 checks). Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
 
 References such as `1.1 D14` cite the **owner-approved** 1.1 equivalence policy, its ADR (D01–D19) and rulings OD01–OD24 at commit `325adcb` (PR #2, approved 2026-12-19 by Divyam Anand). "Row n" is a row of the policy §6 admission table. The 1.1 decisions are mirrored as `E1-EQ-0xx` nodes in [the Decision Graph](../decisions/engine-01-equivalence.md).
 
@@ -116,7 +116,7 @@ An answer correction is a new revision with `change_kind = 'ANSWER_CORRECTED'`, 
 
 ## 7. Deterministic identities and current uniqueness (topics 4–5)
 
-### 7.1 Stored identities (E1-DB-004, E1-DB-005, E1-DB-006)
+### 7.1 Stored identities (E1-DB-021, E1-DB-005, E1-DB-006)
 
 `revision_identity` holds, per revision and per identity policy: the canonical prompt text and its fingerprint, an order-insensitive *order probe* for MCQs (E1-DB-015), the canonical solution text and its fingerprint, and the content fingerprint. Canonical text is stored so a fingerprint match can be verified byte for byte (1.1 D08 collision verification) and so fingerprints can be reproduced after a review.
 
@@ -237,7 +237,7 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | E1-DB-008 | READ COMMITTED, the unique index as arbiter, per-entry row lock | SUPERSEDED by E1-DB-017 |
 | E1-DB-009 | Immutability through table privileges, not triggers | PROPOSED |
 | E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | PROPOSED |
-| E1-DB-011 | Disputed 1.1 rules stay in the service layer, not in constraints | PROPOSED |
+| E1-DB-011 | 1.1 classification rules stay in the service layer, not in constraints | PROPOSED |
 | E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | PROPOSED |
 | E1-DB-013 | Cross-bank reuse by reference to a revision, or by copy with provenance | SUPERSEDED by E1-DB-018 |
 | E1-DB-014 | Identity-policy upgrades build a parallel registry before cut-over | SUPERSEDED by E1-DB-019 |
@@ -248,3 +248,5 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED |
 | E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED |
 | E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED |
+| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock, serialization and timeout errors are BUSY | PROPOSED |
+| E1-DB-023 | Revision-chain invariants: pointer only moves forward, corrections cannot move the key | PROPOSED |

@@ -48,7 +48,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-DB-008 | READ COMMITTED, the unique index as arbiter, per-entry row lock | SUPERSEDED by E1-DB-017, 2026-12-19 |
 | E1-DB-009 | Immutability through table privileges, not triggers | PROPOSED 2026-12-19 |
 | E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | PROPOSED 2026-12-19 |
-| E1-DB-011 | Disputed 1.1 rules stay in the service layer, not in constraints | PROPOSED 2026-12-19 |
+| E1-DB-011 | 1.1 classification rules stay in the service layer, not in constraints | PROPOSED 2026-12-19 |
 | E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | PROPOSED 2026-12-19 |
 | E1-DB-013 | Cross-bank reuse by reference to a revision, or by copy with provenance | SUPERSEDED by E1-DB-018, 2026-12-19 |
 | E1-DB-014 | Identity-policy upgrades build a parallel registry before cut-over | SUPERSEDED by E1-DB-019, 2026-12-19 |
@@ -59,6 +59,8 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED 2026-12-19 |
 | E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED 2026-12-19 |
 | E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED 2026-12-19 |
+| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock, serialization and timeout errors are BUSY | PROPOSED 2026-12-19 |
+| E1-DB-023 | Revision-chain invariants: pointer only moves forward, corrections cannot move the key | PROPOSED 2026-12-19 |
 | E1-EQ-001 | D01: What is prompt content? | APPROVED 2026-12-19 |
 | E1-EQ-002 | D02: What is solution identity? | APPROVED 2026-12-19 |
 | E1-EQ-003 | D03: Are metadata and bank content? | APPROVED 2026-12-19 |

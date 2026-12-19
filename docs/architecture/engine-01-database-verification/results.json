@@ -2,8 +2,8 @@
   "summary": {
     "server": "18.7 (Debian 18.7-1.pgdg12+5)",
     "node": "v24.22.2",
-    "database": "qe_verify_1797664370876",
-    "pass": 44,
+    "database": "qe_verify_1797666941669",
+    "pass": 61,
     "fail": 0
   },
   "results": [
@@ -21,8 +21,8 @@
       "claim": "admission inserts entry, revision 1, identity, registry row (deferred cycle FK accepts the insert order)",
       "result": "PASS",
       "observed": {
-        "entryId": "7c12f11d-5b78-4678-af34-06eb77714731",
-        "revId": "97e87d88-04f4-4f68-94b5-a545fef05e5f",
+        "entryId": "485d42dd-fbb3-42dc-aafb-ea90d9a80324",
+        "revId": "ab7c650e-bdaa-4149-b4f3-04d1e2d5f859",
         "won": true
       }
     },
@@ -40,8 +40,8 @@
       "claim": "same fingerprint in another bank is admitted (SEPARATE_BANK -> CREATED)",
       "result": "PASS",
       "observed": {
-        "entryId": "3eafdf0d-00a4-4ecb-a317-a2890d7fa471",
-        "revId": "98f50d3f-dfe9-4da9-9f25-f7cc8c460255",
+        "entryId": "87c1f14a-9a03-4870-ae50-5a0d4b56e867",
+        "revId": "c5a855bc-b4a6-45f0-8e3e-20c51288a26d",
         "won": true
       }
     },
@@ -210,8 +210,8 @@
       "claim": "qe_app runs INSERT ... ON CONFLICT (pk) DO NOTHING RETURNING with INSERT+SELECT only",
       "result": "PASS",
       "observed": {
-        "entryId": "aa37f586-06e1-4fa8-abc1-440ca3e30a84",
-        "revId": "88fbd87b-5061-42a6-a844-580fc0460730",
+        "entryId": "e97ce2f9-c5b0-42bb-bd72-3eb23473d89d",
+        "revId": "4dd9c2c8-ff0d-4ff9-9892-db447e841bab",
         "won": true
       }
     },
@@ -352,7 +352,7 @@
       "result": "PASS",
       "observed": {
         "kind": "REVISED",
-        "revId": "c3aac092-c714-407b-87fd-19045f1fda88"
+        "revId": "49fa56de-e569-4673-a99d-f35aa9147196"
       }
     },
     {
@@ -370,7 +370,7 @@
       "result": "PASS",
       "observed": {
         "matches": 1,
-        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((representation_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (representation_version = 1)) / Filter: ((bank_id = 'a2fa9e02-3343-449d-a886-ccf7f8ad73c6'::uuid) AND (r.id = revision_id))"
+        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((representation_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (representation_version = 1)) / Filter: ((bank_id = '839fd086-cd72-4cdc-a474-f2ff0b9ed938'::uuid) AND (r.id = revision_id))"
       }
     },
     {
@@ -418,6 +418,194 @@
       "claim": "TypeORM orIgnore() emits a target-less ON CONFLICT DO NOTHING",
       "result": "PASS",
       "observed": "INSERT INTO \"question_identity_registry\"(\"bank_id\") VALUES (:orm_param_0) ON CONFLICT DO NOTHING"
+    },
+    {
+      "id": "K01",
+      "claim": "registry PK is (bank_id, representation_version, prompt_fingerprint) in that order; no policy_version column; no unique index on content, solution or probe hashes",
+      "result": "PASS",
+      "observed": {
+        "pk": [
+          "bank_id",
+          "representation_version",
+          "prompt_fingerprint"
+        ],
+        "policyVersionColumns": 0,
+        "uniqueOnNonPromptHashes": 0
+      }
+    },
+    {
+      "id": "X01",
+      "claim": "F-10: B loses the arbiter, the winner edits its prompt away before B reads, B finds no winner; one retry is CREATED",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "bWon": false,
+        "winnerMoved": "REVISED",
+        "bReadsWinner": null,
+        "retryWon": true
+      }
+    },
+    {
+      "id": "X02",
+      "claim": "archive commits while an editor waits on the entry lock: the editor re-reads status and returns ENTRY_ARCHIVED; no revision written",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "editor": "ENTRY_ARCHIVED",
+        "revisions": 1
+      }
+    },
+    {
+      "id": "X03",
+      "claim": "archive waits for an in-flight answer correction, then archives the corrected revision",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "archived": 1,
+        "final": {
+          "status": "ARCHIVED",
+          "revision_no": 2
+        }
+      }
+    },
+    {
+      "id": "X04",
+      "claim": "two concurrent restores: the second waits, then updates 0 rows (WRONG_STATE); the registry row never moved",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "first": 1,
+        "second": 0
+      }
+    },
+    {
+      "id": "X05",
+      "claim": "edit freeing X rolls back while an admission of X waits: the admission loses (MATCHED) and the entry still owns X",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "admissionWon": false
+      }
+    },
+    {
+      "id": "X06",
+      "claim": "admission waits on an in-flight answer correction of the same prompt, loses, and is classified against the corrected revision (DUPLICATE, not ANSWER_CONFLICT)",
+      "result": "PASS",
+      "observed": {
+        "waited": true,
+        "admissionWon": false,
+        "winnerRevision": 2
+      }
+    },
+    {
+      "id": "X07",
+      "claim": "swap edits can deadlock: one side gets 40P01, which LLD §5.1 does not map (only 23505 and 57014); keys never change hands",
+      "result": "PASS",
+      "observed": {
+        "outcomes": {
+          "23505+40P01": 1
+        },
+        "ownersIntact": true
+      }
+    },
+    {
+      "id": "X08",
+      "claim": "concurrent UNSPECIFIED-order permutations are both CREATED (probe is advisory); the next probe from either side finds the other",
+      "result": "PASS",
+      "observed": {
+        "probeBefore": 0,
+        "bothCreated": true,
+        "probeAfter": 1
+      }
+    },
+    {
+      "id": "X09",
+      "claim": "the schema accepts a forked parent chain (revision 3 whose parent is revision 1, not the current revision 2): parent = current is a service rule",
+      "result": "PASS",
+      "observed": {
+        "second": "REVISED",
+        "fork": {
+          "code": "OK"
+        }
+      }
+    },
+    {
+      "id": "X10",
+      "claim": "ANSWER_CORRECTED with a changed prompt: accepted if the registry update moves the fingerprint; rejected 23503 identity_fk if the correction path updates revision_id only",
+      "result": "PASS",
+      "observed": {
+        "fullUpdate": "REVISED",
+        "revisionOnlyUpdate": {
+          "kind": "REGISTRY_ERROR",
+          "code": "23503",
+          "constraint": "question_identity_registry_identity_fk"
+        }
+      }
+    },
+    {
+      "id": "X11",
+      "claim": "qe_app can move current_revision_id back to revision 1; every later edit then fails 23505 revision_no_uq (mapped STALE_REVISION, forever)",
+      "result": "PASS",
+      "observed": {
+        "pointerMovedBack": "OK",
+        "nextEdit": {
+          "code": "23505",
+          "constraint": "question_revision_no_uq"
+        }
+      }
+    },
+    {
+      "id": "X12",
+      "claim": "under REPEATABLE READ a losing ON CONFLICT DO NOTHING raises 40001 instead of returning 0 rows: the adapter must pin READ COMMITTED",
+      "result": "PASS",
+      "observed": {
+        "code": "40001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "X13",
+      "claim": "a revision id resolves only inside its bank scope; the order probe never returns another bank's entries",
+      "result": "PASS",
+      "observed": {
+        "inScope": 1,
+        "outOfScope": 0,
+        "probeOtherBank": 0
+      }
+    },
+    {
+      "id": "X14",
+      "claim": "a future FK to question_entry(id) waits for an in-flight edit (FOR UPDATE vs FOR KEY SHARE); an FK to question_revision(id) does not",
+      "result": "PASS",
+      "observed": {
+        "revisionRefImmediate": "OK",
+        "entryRefWaited": true,
+        "entryRef": "OK"
+      }
+    },
+    {
+      "id": "X15",
+      "claim": "20 concurrent admissions of one prompt: exactly one CREATED, 19 MATCHED, one entry and identity survive",
+      "result": "PASS",
+      "observed": {
+        "created": 1,
+        "matched": 19,
+        "identities": 1
+      }
+    },
+    {
+      "id": "X16",
+      "claim": "an editor waiting on the entry lock beyond statement_timeout gets 57014 (BUSY); connection reusable",
+      "result": "PASS",
+      "observed": {
+        "wait": {
+          "code": "57014",
+          "constraint": null
+        },
+        "reuse": {
+          "code": "OK"
+        }
+      }
     }
   ]
 }
