@@ -3226,13 +3226,24 @@
       "action": "REVIEW"
     },
     "rationale": "Supported math syntax not decided.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "DISPUTED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Reviewed against QE-029: ½ and 1/2 denote the same value in different syntax, so math representation (1.3) may equate them; 10² and 102 are different values, so QE-029 stays DISTINCT."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling on OD16."
       }
+    ],
+    "dispute": "UNRESOLVED needs a detector that recognises the same value in different math syntax, which is the math equivalence v1 forbids. Under c_1 this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT (merge-safe); a later version may make it CANONICAL_EQUIVALENT.",
+    "policyRefs": [
+      "D04",
+      "D08",
+      "OD16"
     ]
   },
   {
@@ -4660,16 +4671,18 @@
       }
     },
     "expected": {
-      "prompt": "UNRESOLVED",
+      "prompt": "DISTINCT",
       "solution": "NOT_COMPARABLE",
       "semantic": "EQUIVALENT",
-      "action": "REVIEW"
+      "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Same expression with different spacing; like QE-056, math syntax is pending 1.3, so no merge and no silent split.",
+    "rationale": "Inserting spaces is not a v1 transformation, so c_1 differs (D08); a later math representation version may equate them.",
     "reviewStatus": "PROPOSED",
     "policyRefs": [
       "D04",
-      "D12"
+      "D08",
+      "D12",
+      "OD16"
     ],
     "history": [
       {
@@ -4681,6 +4694,16 @@
           "action": "DISTINCT_PROMPT"
         },
         "previousRationale": "Inserting spaces is not collapsing spaces; no math-aware spacing in v1."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Reverted to DISTINCT: deciding that two strings are the same expression needs math parsing, which v1 forbids, so UNRESOLVED cannot be computed.",
+        "previousExpected": {
+          "prompt": "UNRESOLVED",
+          "action": "REVIEW"
+        },
+        "previousRationale": "Same expression with different spacing; like QE-056, math syntax is pending 1.3, so no merge and no silent split."
       }
     ]
   },
