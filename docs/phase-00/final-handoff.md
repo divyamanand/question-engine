@@ -4,21 +4,23 @@
 | --- | --- |
 | Project | Question Intelligence Engine |
 | Phase | 00.1 — Backend Foundation |
-| Status | **COMPLETE**, pending merge and the v0.0.1 tag |
-| Branch | `feat/00-1-backend-foundation` |
+| Status | **COMPLETE**: merged and deployed to staging; the v0.0.1 tag needs the owner's approval |
+| Branch | `main` (implemented on `feat/00-1-backend-foundation`; closure on `feat/00-1-release-closure`) |
 | Baseline SHA | 23e1700d5e6f0acf99ba947cad230c5c9dfef282 |
+| Merge commit | 0cfa4fd04ed7bae7461c0202a96c70f987e93dce, merged 2026-12-17T18:42:29Z |
 | Latest verified code SHA | 731828061a6ff2cf5de2b527e04ce938f870caa8; later commits change documentation only |
-| Pull request | [#1](https://github.com/divyamanand/question-engine/pull/1) |
+| Release candidate | 0cfa4fd04ed7bae7461c0202a96c70f987e93dce ([release notes](release-notes-v0.0.1.md)) |
+| Pull request | [#1](https://github.com/divyamanand/question-engine/pull/1), merged |
 
 ## Release state
 
 | Gate | State |
 | --- | --- |
 | Implementation | Complete |
-| CI | Passed on 7318280 |
-| Independent review | ACCEPT on 0de7268. The later deployment workflow and revision header were not part of it |
-| Staging | [Live and verified](https://question-engine-staging.onrender.com/health/ready) |
-| Merge | Approved by the owner; triggers the first automatic deployment |
+| CI | Passed on 7318280 and on the merge commit 0cfa4fd |
+| Independent review | ACCEPT on 0de7268. The deployment workflow and revision header added after it were reviewed separately during closure: ACCEPT_WITH_CHANGES, nothing blocking ([findings](00.1.9-release-review.md#closure-review-of-the-deployment-workflow)) |
+| Staging | [Live](https://question-engine-staging.onrender.com/health/ready), serving 0cfa4fd; deployed automatically by CI |
+| Merge | Done; the first automatic deployment passed |
 | Tag v0.0.1 | Needs the owner's approval |
 
 ## Milestones
@@ -33,7 +35,7 @@
 | 00.1.6 Containers | Complete | [record](00.1.6-containerization.md), b7cdae4 |
 | 00.1.7 CI | Complete | [record](00.1.7-continuous-integration.md), cd147af |
 | 00.1.8 Staging | Complete | [record](00.1.8-staging.md), 6cf687d |
-| 00.1.9 Review | Complete; release pending | [record](00.1.9-release-review.md), 0de7268 |
+| 00.1.9 Review | Complete | [record](00.1.9-release-review.md), 0de7268 |
 
 Architecture and dependency decisions, including rejected alternatives, are in the milestone records.
 
@@ -61,7 +63,14 @@ macOS 26.5.2 arm64, Node 24.22.2, npm 11.19.1, Docker 29.5.2 on Colima, Compose 
 
 RED runs are recorded in the documents rather than as failing commits.
 
-Not yet executed: the automatic deployment workflow, which can only run on `main`.
+Release closure:
+
+| Item | Result |
+| --- | --- |
+| CI on 0cfa4fd (merge) | [Run 50129262122](https://github.com/divyamanand/question-engine/actions/runs/50129262122): static checks and tests, production-only install, Docker and Compose, and Staging (migrate, deploy, verify) all passed |
+| Staging, 2026-12-19 05:10 UTC | `scripts/smoke-staging.sh` with the merge SHA: `X-Revision` matched 0cfa4fd; live and ready returned 200 in 0.13 s and 0.14 s; ready body `{"status":"ok","database":"up"}` |
+| Closure, local on 0cfa4fd | Format, lint, typecheck and build passed; `npm test` exit 0 with 241 tests (120/82/16/23); `smoke-production.sh` and `smoke-compose.sh` passed (Testcontainers pointed at Colima as in the README); `pairs.json` unchanged since 23e1700 (sha256 `51d84ee8…`) |
+| zod 4.6.7 trial | Run in a scratch worktree and discarded: typecheck failed in the fixture schema and the database configuration defaults, and one unit test failed. See the [dependency audit](00.1.9-release-review.md#dependency-audit) |
 
 ## Security and limitations
 
@@ -73,10 +82,15 @@ Not yet executed: the automatic deployment workflow, which can only run on `main
 
 ## Owner's actions
 
-1. Add `RENDER_DEPLOY_HOOK_URL` to the GitHub `staging` environment, if not already done.
-2. Approve the v0.0.1 tag.
+1. Approve the v0.0.1 tag on 0cfa4fd: `git tag -a v0.0.1 0cfa4fd04ed7bae7461c0202a96c70f987e93dce -m "v0.0.1: Backend Foundation"`, then `git push origin v0.0.1`.
+
+`RENDER_DEPLOY_HOOK_URL` is set: the Staging job deployed with it.
+
+Rollback: Actions → Deploy staging → Run workflow with an earlier full SHA on `main` ([runbook](00.1.8-staging.md#rollback)). It redeploys code only; the database is not rolled back. Staging deployments are limited to `main` by the environment's branch policy.
 
 The three CI jobs are required for merging into `main`.
+
+Before the next release: close closure-review findings 1 and 2 (a manual deploy can skip CI).
 
 ## Next task
 
