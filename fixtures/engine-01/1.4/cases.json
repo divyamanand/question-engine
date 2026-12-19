@@ -1,0 +1,1902 @@
+{
+  "formatVersion": 1,
+  "status": "PROPOSED",
+  "baseRecords": {
+    "BASE-1": {
+      "bankId": "bank-1",
+      "contentSchemaVersion": 1,
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which number is prime?",
+        "bodyKind": "PROSE",
+        "selectionMode": "SINGLE",
+        "optionOrder": "IMMATERIAL",
+        "options": [
+          {
+            "id": "a",
+            "body": "2"
+          },
+          {
+            "id": "b",
+            "body": "4"
+          }
+        ]
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "PC-001",
+      "description": "Valid SINGLE",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Exactly one valid key.",
+      "policyRefs": [
+        "D11",
+        "OD14"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-002",
+      "description": "MULTIPLE allows one correct option",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/selectionMode",
+          "MULTIPLE"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Any non-empty subset, including one.",
+      "policyRefs": [
+        "OD22"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-003",
+      "description": "MULTIPLE allows all choices",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/selectionMode",
+          "MULTIPLE"
+        ],
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "All options can be correct.",
+      "policyRefs": [
+        "OD22"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-004",
+      "description": "No options",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options",
+          []
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "NO_OPTIONS"
+      },
+      "reasoning": "Empty list is not an MCQ.",
+      "policyRefs": [
+        "OD14"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-005",
+      "description": "One option",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "remove",
+          "/prompt/options/1"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "TOO_FEW_OPTIONS"
+      },
+      "reasoning": "At least two options required.",
+      "policyRefs": [
+        "OD14"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-006",
+      "description": "Duplicate IDs",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/id",
+          "a"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "DUPLICATE_OPTION_ID"
+      },
+      "reasoning": "Local IDs must be unique.",
+      "policyRefs": [
+        "D18"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-007",
+      "description": "Duplicate normalized option text",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "2\r\n"
+        ],
+        [
+          "set",
+          "/prompt/options/0/body",
+          "2\n"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "DUPLICATE_OPTION_CONTENT"
+      },
+      "reasoning": "T2 normalizes CRLF to LF.",
+      "policyRefs": [
+        "D18",
+        "D12"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-008",
+      "description": "Case-distinct options",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/0/body",
+          "US"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "us"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "No case folding.",
+      "policyRefs": [
+        "D04",
+        "D18"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-009",
+      "description": "Unknown solution",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution",
+          null
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "solutionState": "UNKNOWN"
+      },
+      "reasoning": "Null means unknown.",
+      "policyRefs": [
+        "D02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-010",
+      "description": "Missing solution",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "remove",
+          "/solution"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "INVALID_FIELD_TYPE"
+      },
+      "reasoning": "Required field; omission is not unknown.",
+      "policyRefs": [
+        "D02",
+        "PD01"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-011",
+      "description": "Empty solution object",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution",
+          {}
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "EMPTY_SOLUTION"
+      },
+      "reasoning": "Empty object is not unknown.",
+      "policyRefs": [
+        "D02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-012",
+      "description": "Empty solution string",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution",
+          ""
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "EMPTY_SOLUTION"
+      },
+      "reasoning": "Empty string is not unknown.",
+      "policyRefs": [
+        "D02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-013",
+      "description": "Empty key",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution/correctOptionIds",
+          []
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "EMPTY_KEY"
+      },
+      "reasoning": "Known key must not be empty.",
+      "policyRefs": [
+        "D02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-014",
+      "description": "Dangling key",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "c"
+          ]
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "DANGLING_KEY"
+      },
+      "reasoning": "Key references local options.",
+      "policyRefs": [
+        "D05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-015",
+      "description": "Duplicate key",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/selectionMode",
+          "MULTIPLE"
+        ],
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "a",
+            "a"
+          ]
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "DUPLICATE_KEY"
+      },
+      "reasoning": "Duplicate references are invalid, before treating key as a set.",
+      "policyRefs": [
+        "OD23",
+        "D05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-016",
+      "description": "SINGLE with two distinct keys",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "KEY_CARDINALITY"
+      },
+      "reasoning": "SINGLE requires exactly one.",
+      "policyRefs": [
+        "D11"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-017",
+      "description": "Meaningful order retained",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/optionOrder",
+          "MEANINGFUL"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "DISTINCT"
+      },
+      "reasoning": "A permutation changes meaningful presentation.",
+      "policyRefs": [
+        "D05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": [
+        [
+          "set",
+          "/prompt/optionOrder",
+          "MEANINGFUL"
+        ],
+        [
+          "set",
+          "/prompt/options",
+          [
+            {
+              "id": "b",
+              "body": "4"
+            },
+            {
+              "id": "a",
+              "body": "2"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "PC-018",
+      "description": "Immaterial order and local IDs",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "CANONICAL_EQUIVALENT",
+        "solution": "SAME"
+      },
+      "reasoning": "Reorder and ID remapping preserve key.",
+      "policyRefs": [
+        "D05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": [
+        [
+          "set",
+          "/prompt/options",
+          [
+            {
+              "id": "x",
+              "body": "4"
+            },
+            {
+              "id": "y",
+              "body": "2"
+            }
+          ]
+        ],
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "y"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "PC-019",
+      "description": "Unspecified permutation",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/optionOrder",
+          "UNSPECIFIED"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "UNRESOLVED",
+        "action": "REVIEW"
+      },
+      "reasoning": "Permutation with unspecified order is unresolved.",
+      "policyRefs": [
+        "D05",
+        "OD11"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": [
+        [
+          "set",
+          "/prompt/optionOrder",
+          "UNSPECIFIED"
+        ],
+        [
+          "set",
+          "/prompt/options",
+          [
+            {
+              "id": "b",
+              "body": "4"
+            },
+            {
+              "id": "a",
+              "body": "2"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "PC-020",
+      "description": "Contradictory order declarations",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "UNRESOLVED",
+        "action": "REVIEW"
+      },
+      "reasoning": "Contradictory order declarations require review.",
+      "policyRefs": [
+        "OD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": [
+        [
+          "set",
+          "/prompt/optionOrder",
+          "MEANINGFUL"
+        ]
+      ]
+    },
+    {
+      "id": "PC-021",
+      "description": "Positional all above with match",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "All of the above"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1A"
+        ],
+        "pairwise": "UNRESOLVED",
+        "action": "REVIEW"
+      },
+      "reasoning": "PL-1 finding on relevant match blocks auto-merge.",
+      "policyRefs": [
+        "OD06",
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "All of the above"
+        ]
+      ]
+    },
+    {
+      "id": "PC-022",
+      "description": "Lone candidate positional",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "None of the above."
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1A"
+        ],
+        "action": "NO_PAIRWISE_ACTION"
+      },
+      "reasoning": "U15 proposed match-only routing.",
+      "policyRefs": [
+        "OD06",
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-023",
+      "description": "Both A and B",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "Both A and B"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1C"
+        ]
+      },
+      "reasoning": "Closed ASCII positional pattern.",
+      "policyRefs": [
+        "OD06",
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-024",
+      "description": "Near miss not classified",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "All the preceding answers"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": []
+      },
+      "reasoning": "Paraphrases are outside PL-1.",
+      "policyRefs": [
+        "OD06",
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-025",
+      "description": "Meaningful order does not invoke lint",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/optionOrder",
+          "MEANINGFUL"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "All of the above"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": []
+      },
+      "reasoning": "OD06 applies under IMMATERIAL.",
+      "policyRefs": [
+        "OD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-026",
+      "description": "Literal false positive",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/body",
+          "Which phrase is a prepositional phrase?"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "All of the above"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1A"
+        ]
+      },
+      "reasoning": "Pattern flags literal phrases too; review can resolve.",
+      "policyRefs": [
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-027",
+      "description": "Incorrect field type",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/selectionMode",
+          7
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "INVALID_FIELD_TYPE"
+      },
+      "reasoning": "No coercion.",
+      "policyRefs": [
+        "PD01"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-028",
+      "description": "Unsupported type",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/type",
+          "SHORT_ANSWER"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "UNSUPPORTED_QUESTION_TYPE"
+      },
+      "reasoning": "Recognized schema only supports MCQ.",
+      "policyRefs": [
+        "OD01",
+        "PD04"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-029",
+      "description": "Unsupported content schema",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/contentSchemaVersion",
+          2
+        ]
+      ],
+      "expected": {
+        "validation": "REVIEW",
+        "reason": "UNSUPPORTED_CONTENT_SCHEMA"
+      },
+      "reasoning": "Unknown shape is not parsed as version 1.",
+      "policyRefs": [
+        "PD04"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-030",
+      "description": "Zero representation version",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          0
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "INVALID_VERSION"
+      },
+      "reasoning": "Version must be a positive safe integer.",
+      "policyRefs": [
+        "D08"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-031",
+      "description": "Future representation version",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          3
+        ]
+      ],
+      "expected": {
+        "validation": "REVIEW",
+        "reason": "UNSUPPORTED_REPRESENTATION_VERSION"
+      },
+      "reasoning": "Positive but unsupported is review.",
+      "policyRefs": [
+        "OD09"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-032",
+      "description": "Inactive c2",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          2
+        ]
+      ],
+      "expected": {
+        "validation": "REVIEW",
+        "reason": "UNSUPPORTED_REPRESENTATION_VERSION"
+      },
+      "reasoning": "Future c2 is not activated.",
+      "policyRefs": [
+        "MD01"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-033",
+      "description": "NFC duplicate options",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/0/body",
+          "\u00e9"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "e\u0301"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "DUPLICATE_OPTION_CONTENT"
+      },
+      "reasoning": "NFC makes strings equal.",
+      "policyRefs": [
+        "D04",
+        "D18"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-034",
+      "description": "NBSP remains distinct",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/0/body",
+          "a b"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "a\u00a0b"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "NBSP is not folded.",
+      "policyRefs": [
+        "OD08"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-035",
+      "description": "Math under c1 is literal",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/0/body",
+          "2+3"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "2 + 3"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "c1 does not normalize math notation.",
+      "policyRefs": [
+        "OD16"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-036",
+      "description": "Declared math duplicate under future c2",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          2
+        ],
+        [
+          "set",
+          "/prompt/mathMarkup",
+          "LATEX_INLINE"
+        ],
+        [
+          "set",
+          "/prompt/options/0/body",
+          "\\(2+3\\)"
+        ],
+        [
+          "set",
+          "/prompt/options/1/body",
+          "\\(2 + 3\\)"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "DUPLICATE_OPTION_CONTENT",
+        "precondition": "c2 enabled for test only"
+      },
+      "reasoning": "N1 makes the option contents equal.",
+      "policyRefs": [
+        "MD06",
+        "D18"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": true
+    },
+    {
+      "id": "PC-037",
+      "description": "Malformed math under future c2",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          2
+        ],
+        [
+          "set",
+          "/prompt/mathMarkup",
+          "LATEX_INLINE"
+        ],
+        [
+          "set",
+          "/prompt/body",
+          "Solve \\(x^\\)"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "MALFORMED_MATH",
+        "precondition": "c2 enabled for test only"
+      },
+      "reasoning": "Missing script argument under proposed MD14.",
+      "policyRefs": [
+        "MD14"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": true
+    },
+    {
+      "id": "PC-038",
+      "description": "Math markup requires prose under future c2",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          2
+        ],
+        [
+          "set",
+          "/prompt/mathMarkup",
+          "LATEX_INLINE"
+        ],
+        [
+          "set",
+          "/prompt/bodyKind",
+          "CODE"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "MATH_MARKUP_NOT_PROSE",
+        "precondition": "c2 enabled for test only"
+      },
+      "reasoning": "MD15 requires prose.",
+      "policyRefs": [
+        "MD15"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": true
+    },
+    {
+      "id": "PC-039",
+      "description": "Unknown nested field",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/minChoices",
+          2
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "UNSUPPORTED_FIELD"
+      },
+      "reasoning": "Do not accept bounds contrary to OD22.",
+      "policyRefs": [
+        "OD22",
+        "PD01"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-040",
+      "description": "Blank stem",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/body",
+          " \t\n"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "BLANK_STEM"
+      },
+      "reasoning": "Blank check is separate from canonicalization.",
+      "policyRefs": [
+        "D12"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-041",
+      "description": "Blank option",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "  "
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "BLANK_OPTION"
+      },
+      "reasoning": "Proposed nonblank option rule.",
+      "policyRefs": [
+        "PD03"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-042",
+      "description": "Assessment constraint",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/assessmentConstraints",
+          {
+            "timeLimitSeconds": 60
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "DISTINCT"
+      },
+      "reasoning": "Time limit affects prompt.",
+      "policyRefs": [
+        "D03",
+        "PD02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": []
+    },
+    {
+      "id": "PC-043",
+      "description": "Explanation and metadata excluded",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/explanation",
+          {
+            "body": "2 is prime."
+          }
+        ],
+        [
+          "set",
+          "/metadata",
+          {
+            "topics": [
+              "number theory"
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "EXACT",
+        "solution": "SAME"
+      },
+      "reasoning": "Non-assessable information is excluded.",
+      "policyRefs": [
+        "D02",
+        "D03"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": []
+    },
+    {
+      "id": "PC-044",
+      "description": "Conflicting answer same prompt",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "b"
+          ]
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "EXACT",
+        "solution": "DIFFERENT"
+      },
+      "reasoning": "Key changes solution, not prompt.",
+      "policyRefs": [
+        "D01",
+        "D02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": []
+    },
+    {
+      "id": "PC-045",
+      "description": "Metadata has unsupported field",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/metadata",
+          {
+            "custom": {
+              "unbounded": true
+            }
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "UNSUPPORTED_FIELD"
+      },
+      "reasoning": "No arbitrary nested metadata.",
+      "policyRefs": [
+        "PD01",
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-046",
+      "description": "Both B and C case insensitive",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "both option B and option C."
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1C"
+        ]
+      },
+      "reasoning": "ASCII case and optional final period.",
+      "policyRefs": [
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-047",
+      "description": "Ordinal option",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "The first option"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1E"
+        ]
+      },
+      "reasoning": "Closed ordinal pattern.",
+      "policyRefs": [
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-048",
+      "description": "Numbered option reference",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "Option 2 above"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1D"
+        ]
+      },
+      "reasoning": "Closed numbered reference.",
+      "policyRefs": [
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-049",
+      "description": "All below",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/options/1/body",
+          "All of the below"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "lint": [
+          "PL-1B"
+        ]
+      },
+      "reasoning": "Closed below pattern.",
+      "policyRefs": [
+        "PD06"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-050",
+      "description": "Ill formed UTF-16",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/body",
+          "\ud800"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "ILL_FORMED_TEXT"
+      },
+      "reasoning": "Reject lone surrogates before normalization and UTF-8 counting.",
+      "policyRefs": [
+        "OD24"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-051",
+      "description": "Empty constraint object",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/assessmentConstraints",
+          {}
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "INVALID_CONSTRAINT"
+      },
+      "reasoning": "Present constraints must be meaningful.",
+      "policyRefs": [
+        "PD02",
+        "PD03"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-052",
+      "description": "Scoring explicitly assessable",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution/scoring",
+          {
+            "kind": "EXACT_MATCH"
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Explicit scoring belongs to solution.",
+      "policyRefs": [
+        "D15",
+        "PD03"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-053",
+      "description": "Content boundary /prompt/body at",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Inclusive UTF-8 byte cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/body",
+        "unit": "x",
+        "count": 32768
+      }
+    },
+    {
+      "id": "PC-054",
+      "description": "Content boundary /prompt/body above",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "Inclusive UTF-8 byte cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/body",
+        "unit": "x",
+        "count": 32769
+      }
+    },
+    {
+      "id": "PC-055",
+      "description": "Content boundary /prompt/options/0/body at",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Inclusive UTF-8 byte cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/options/0/body",
+        "unit": "x",
+        "count": 8192
+      }
+    },
+    {
+      "id": "PC-056",
+      "description": "Content boundary /prompt/options/0/body above",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "Inclusive UTF-8 byte cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/options/0/body",
+        "unit": "x",
+        "count": 8193
+      }
+    },
+    {
+      "id": "PC-057",
+      "description": "Content boundary /explanation/body at",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/explanation",
+          {
+            "body": ""
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Inclusive UTF-8 byte cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/explanation/body",
+        "unit": "x",
+        "count": 65536
+      }
+    },
+    {
+      "id": "PC-058",
+      "description": "Content boundary /explanation/body above",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/explanation",
+          {
+            "body": ""
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "Inclusive UTF-8 byte cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/explanation/body",
+        "unit": "x",
+        "count": 65537
+      }
+    },
+    {
+      "id": "PC-059",
+      "description": "Option count at limit",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "32 options allowed, all unique.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "options",
+        "count": 32,
+        "idPattern": "o{index}",
+        "bodyPattern": "Choice {index}",
+        "key": [
+          "o0"
+        ]
+      }
+    },
+    {
+      "id": "PC-060",
+      "description": "Option count above limit",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "33 options exceed cap.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "options",
+        "count": 33,
+        "idPattern": "o{index}",
+        "bodyPattern": "Choice {index}",
+        "key": [
+          "o0"
+        ]
+      }
+    },
+    {
+      "id": "PC-061",
+      "description": "Multibyte stem at limit",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "16384 two-byte characters occupy 32768 UTF-8 bytes.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/body",
+        "unit": "\u00e9",
+        "count": 16384
+      }
+    },
+    {
+      "id": "PC-062",
+      "description": "Multibyte stem above limit",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "16385 two-byte characters exceed 32768 bytes.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/body",
+        "unit": "\u00e9",
+        "count": 16385
+      }
+    },
+    {
+      "id": "PC-063",
+      "description": "Solution size over bound",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "One 8193-byte key exceeds the solution cap and ID cap; assert this issue is present, not exclusive.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "oversize-solution",
+        "idCharacter": "x",
+        "idCount": 8193
+      }
+    },
+    {
+      "id": "PC-064",
+      "description": "Metadata total over bound",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "Metadata compact total exceeds 8192 while each string is at most 1024 bytes.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "metadata-over-limit",
+        "fields": [
+          "sourceRef",
+          "displayLabel",
+          "externalDifficulty",
+          "topics"
+        ],
+        "stringBytes": 1024,
+        "topicCount": 6
+      }
+    },
+    {
+      "id": "PC-065",
+      "description": "c2 unsupported math remains opaque",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          2
+        ],
+        [
+          "set",
+          "/prompt/mathMarkup",
+          "LATEX_INLINE"
+        ],
+        [
+          "set",
+          "/prompt/body",
+          "Evaluate \\(\\int x\\)"
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "diagnostic": "OPAQUE_MATH",
+        "precondition": "c2 enabled for test only"
+      },
+      "reasoning": "Unknown command remains opaque, not invalid.",
+      "policyRefs": [
+        "MD08",
+        "MD14"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": true
+    },
+    {
+      "id": "PC-066",
+      "description": "Version mismatch is pairwise review",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "UNRESOLVED",
+        "action": "REVIEW",
+        "precondition": "c2 enabled for test only"
+      },
+      "reasoning": "Never compare representations silently.",
+      "policyRefs": [
+        "D08",
+        "OD09"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": true,
+      "peerChanges": [
+        [
+          "set",
+          "/representationVersion",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "PC-067",
+      "description": "Metadata boundary at cap",
+      "base": "BASE-1",
+      "changes": [],
+      "expected": {
+        "validation": "VALID"
+      },
+      "reasoning": "Compact metadata JSON is exactly 8192 bytes and all individual strings respect 1024 bytes.",
+      "policyRefs": [
+        "PD05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "metadata-exact-limit",
+        "compactUtf8Bytes": 8192
+      }
+    },
+    {
+      "id": "PC-068",
+      "description": "Math shares option byte limit",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/mathMarkup",
+          "LATEX_INLINE"
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "CONTENT_LIMIT_EXCEEDED"
+      },
+      "reasoning": "Declared mathematical source is counted inside its option, even before c2 is active.",
+      "policyRefs": [
+        "PD05",
+        "MD02"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "generator": {
+        "op": "repeat-set",
+        "path": "/prompt/options/0/body",
+        "unit": "x",
+        "count": 8193
+      }
+    },
+    {
+      "id": "PC-069",
+      "description": "Non-integral representation version",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/representationVersion",
+          1.5
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "INVALID_VERSION"
+      },
+      "reasoning": "Representation selectors are positive safe integers.",
+      "policyRefs": [
+        "D08"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-070",
+      "description": "Empty solution array",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution",
+          []
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "INVALID_FIELD_TYPE"
+      },
+      "reasoning": "An array is not an unknown or known solution object.",
+      "policyRefs": [
+        "D02",
+        "PD01"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    },
+    {
+      "id": "PC-071",
+      "description": "Solution key order is not significant",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/prompt/selectionMode",
+          "MULTIPLE"
+        ],
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "expected": {
+        "validation": "VALID",
+        "pairwise": "EXACT",
+        "solution": "SAME"
+      },
+      "reasoning": "The answer references form a set.",
+      "policyRefs": [
+        "D05"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false,
+      "peerChanges": [
+        [
+          "set",
+          "/prompt/selectionMode",
+          "MULTIPLE"
+        ],
+        [
+          "set",
+          "/solution/correctOptionIds",
+          [
+            "b",
+            "a"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "PC-072",
+      "description": "Unsupported custom scoring",
+      "base": "BASE-1",
+      "changes": [
+        [
+          "set",
+          "/solution/scoring",
+          {
+            "kind": "PARTIAL_CREDIT"
+          }
+        ]
+      ],
+      "expected": {
+        "validation": "INVALID",
+        "reason": "UNSUPPORTED_FIELD"
+      },
+      "reasoning": "Unspecified grading must not be silently dropped.",
+      "policyRefs": [
+        "D15",
+        "PD03"
+      ],
+      "approvalStatus": "PROPOSED",
+      "dependsOn13": false
+    }
+  ]
+}
