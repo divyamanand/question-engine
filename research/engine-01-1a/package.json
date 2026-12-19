@@ -13,15 +13,18 @@
     "exp:d": "node experiments/d-jcs-hashing.mjs",
     "exp:e": "vitest run --config vitest.config.mjs",
     "exp:perf": "node experiments/perf.mjs",
-    "all": "npm run exp:a && npm run exp:b && npm run exp:c && npm run exp:d && npm run exp:e && npm run exp:perf"
+    "all": "npm run exp:a && npm run exp:b && npm run exp:c && npm run exp:c2 && npm run exp:d && npm run exp:e && npm run exp:perf",
+    "exp:c2": "node experiments/c2-math-alternatives.mjs"
   },
   "dependencies": {
     "@cortex-js/compute-engine": "0.173.0",
     "@longsightgroup/qti3-core": "0.13.4",
+    "@unified-latex/unified-latex-util-parse": "1.8.4",
     "canonicalize": "5.1.0",
     "ce-latest": "npm:@cortex-js/compute-engine@0.228.0",
     "fast-check": "5.0.1",
-    "json-canonicalize": "3.0.1"
+    "json-canonicalize": "3.0.1",
+    "mathjs": "15.3.0"
   },
   "devDependencies": {
     "@fast-check/vitest": "0.6.2",

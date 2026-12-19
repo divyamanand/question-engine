@@ -483,6 +483,6 @@
   "throughput": {
     "record": "QE-031.left",
     "iterations": 50000,
-    "meanMicrosPerCanonicalizeAndSha256": 2.89
+    "meanMicrosPerCanonicalizeAndSha256": 2.96
   }
 }

@@ -3,7 +3,7 @@ import { byId, codepoints, environment, writeResult } from './lib.mjs';
 
 // Pairs whose prompts differ only in `body` (plus bodyKind for code). Expected labels come from pairs.json.
 const IDS = [
-  'QE-012', 'QE-013', 'QE-014', 'QE-015', 'QE-016', 'QE-018', 'QE-019', 'QE-020', 'QE-021', 'QE-022',
+  'QE-012', 'QE-013', 'QE-014', 'QE-015', 'QE-016', 'QE-017', 'QE-018', 'QE-019', 'QE-020', 'QE-021', 'QE-022',
   'QE-023', 'QE-024', 'QE-025', 'QE-026', 'QE-027', 'QE-028', 'QE-029', 'QE-030', 'QE-056', 'QE-058',
 ];
 

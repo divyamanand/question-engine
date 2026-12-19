@@ -19,12 +19,12 @@
     {
       "label": "NFC of 1088-code-unit NFD prose",
       "iterations": 20000,
-      "meanMicros": 1.54
+      "meanMicros": 1.59
     },
     {
       "label": "qti3 parseQtiXml + validateAssessmentItem (3-option MCQ)",
       "iterations": 5000,
-      "meanMicros": 31.33
+      "meanMicros": 32.8
     }
   ]
 }

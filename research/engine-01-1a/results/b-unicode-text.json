@@ -359,6 +359,79 @@
       ]
     },
     {
+      "id": "QE-017",
+      "category": "objective",
+      "bodyKind": [
+        null,
+        null
+      ],
+      "expected": "DISTINCT",
+      "results": {
+        "raw": "DISTINCT",
+        "nfc": "DISTINCT",
+        "nfkc": "DISTINCT",
+        "nfc+ws(all)": "DISTINCT",
+        "nfkc+ws(all)": "DISTINCT",
+        "nfc+ws(prose only)": "DISTINCT"
+      },
+      "agreement": {
+        "raw": true,
+        "nfc": true,
+        "nfkc": true,
+        "nfc+ws(all)": true,
+        "nfkc+ws(all)": true,
+        "nfc+ws(prose only)": true
+      },
+      "leftCodepoints": [
+        "U+0044",
+        "U+0065",
+        "U+0066",
+        "U+0069",
+        "U+006E",
+        "U+0065",
+        "U+0020",
+        "U+0064",
+        "U+0065",
+        "U+0061",
+        "U+0064",
+        "U+006C",
+        "U+006F",
+        "U+0063",
+        "U+006B",
+        "U+002E"
+      ],
+      "rightCodepoints": [
+        "U+0045",
+        "U+0078",
+        "U+0070",
+        "U+006C",
+        "U+0061",
+        "U+0069",
+        "U+006E",
+        "U+0020",
+        "U+0064",
+        "U+0065",
+        "U+0061",
+        "U+0064",
+        "U+006C",
+        "U+006F",
+        "U+0063",
+        "U+006B",
+        "U+0020",
+        "U+0070",
+        "U+0072",
+        "U+0065",
+        "U+0076",
+        "U+0065",
+        "U+006E",
+        "U+0074",
+        "U+0069",
+        "U+006F",
+        "U+006E",
+        "U+002E"
+      ]
+    },
+    {
       "id": "QE-018",
       "category": "negation",
       "bodyKind": [
@@ -1311,12 +1384,12 @@
     }
   ],
   "summary": {
-    "raw": "16/20",
-    "nfc": "17/20",
-    "nfkc": "16/20",
-    "nfc+ws(all)": "18/20",
-    "nfkc+ws(all)": "17/20",
-    "nfc+ws(prose only)": "20/20"
+    "raw": "17/21",
+    "nfc": "18/21",
+    "nfkc": "17/21",
+    "nfc+ws(all)": "19/21",
+    "nfkc+ws(all)": "18/21",
+    "nfc+ws(prose only)": "21/21"
   },
   "probes": {
     "QE-013 NFD->NFC": {
