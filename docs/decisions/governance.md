@@ -47,3 +47,15 @@
 | Depends on | DG-003; 00.1.9 closure review findings 1–2 |
 | Status | APPROVED 2026-12-19 |
 | Owner | Project owner, in the integration session |
+
+### DG-005 — Hold the integration merge until workstream heads are final
+
+| Field | Content |
+| --- | --- |
+| Problem | After pull request #3 was built, `research/01-1a-open-source-feasibility` moved to 375718c and `review/01-question-database` (654982c) appeared. 1.1A cites OD24, which the pushed 1.1 branch does not contain. |
+| Decision | Pull request #3 is not merged yet. When the 1.1, 1.1A and database-review sessions have pushed their final heads, fold them in using the DG-003 order, with the database review after the design branch. Re-run the gates and CI, then ask the owner for merge approval. |
+| Why | Merging now would need follow-up pull requests, and each one triggers another staging migration run. Both new heads already fold in without conflicts. |
+| Alternatives rejected | Fold in the two new heads now (1.1 would still be missing OD17+); merge the four verified heads as they are (the newer work would need later merges). |
+| Depends on | DG-003 |
+| Status | APPROVED 2026-12-19 |
+| Owner | Project owner, in the integration session |
