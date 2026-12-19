@@ -4660,16 +4660,28 @@
       }
     },
     "expected": {
-      "prompt": "DISTINCT",
+      "prompt": "UNRESOLVED",
       "solution": "NOT_COMPARABLE",
       "semantic": "EQUIVALENT",
-      "action": "DISTINCT_PROMPT"
+      "action": "REVIEW"
     },
-    "rationale": "Inserting spaces is not collapsing spaces; no math-aware spacing in v1.",
+    "rationale": "Same expression with different spacing; like QE-056, math syntax is pending 1.3, so no merge and no silent split.",
     "reviewStatus": "PROPOSED",
     "policyRefs": [
       "D04",
       "D12"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Aligned with QE-056: same expression in different syntax is UNRESOLVED until 1.3.",
+        "previousExpected": {
+          "prompt": "DISTINCT",
+          "action": "DISTINCT_PROMPT"
+        },
+        "previousRationale": "Inserting spaces is not collapsing spaces; no math-aware spacing in v1."
+      }
     ]
   },
   {
