@@ -38,6 +38,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | DG-004 | Closure-review findings 1–2 do not block the architecture-freeze merge | APPROVED 2026-12-19 |
 | DG-005 | Hold the integration merge until workstream heads are final | APPROVED 2026-12-19 |
 | DG-006 | Phase 00.1 release closure merges separately, before the integration pull request | APPROVED 2026-12-19 |
+| DG-007 | Milestone 1.2 starts from the architecture-freeze head before PR #3 merges | APPROVED 2026-12-19 |
 | E1-DB-001 | Stable question entry with immutable revisions | PROPOSED 2026-12-19 |
 | E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | PROPOSED 2026-12-19 |
 | E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | PROPOSED 2026-12-19 |

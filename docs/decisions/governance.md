@@ -71,3 +71,15 @@
 | Depends on | DG-003, DG-004 |
 | Status | APPROVED 2026-12-19 |
 | Owner | Project owner, in the architecture-freeze session |
+
+### DG-007 — Milestone 1.2 starts from the architecture-freeze head before PR #3 merges
+
+| Field | Content |
+| --- | --- |
+| Problem | The 1.2 brief requires branching from PR #3's merge commit on `main`, but on 2026-12-19 PR #3 was still open (`main` at `014ab14`). |
+| Decision | `feat/01-2-text-normalization` branches from the verified freeze head `c1806b112afbf8d646ff283c1f39140522e4aaca`. Its draft pull request targets `integration/architecture-freeze` (stacked). After PR #3 merges, the branch is retargeted to `main`; a rebase is needed only if the freeze head moves. |
+| Why | Owner ruling in the 1.2 session. The freeze head holds every 1.2 input (policy, frozen dataset, OD17/OD19/OD24), and PR #3 changes no runtime code relative to `main`. |
+| Alternatives rejected | Wait for PR #3 to merge (delays 1.2); target `main` directly (the diff would include all of PR #3). |
+| Depends on | DG-005, DG-006 |
+| Status | APPROVED 2026-12-19 |
+| Owner | Divyam Anand (project owner), in the 1.2 session |
