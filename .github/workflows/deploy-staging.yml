@@ -19,8 +19,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Runs outside the staging environment, so a rejected commit never reaches its secrets.
+  preflight:
+    name: Check the commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require a first-parent commit with passing CI
+        id: release
+        env:
+          REQUESTED: ${{ inputs.commit || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/check-release.sh "$REQUESTED" "$GITHUB_SHA"
+          echo "sha=$REQUESTED" >> "$GITHUB_OUTPUT"
+
   deploy:
     name: Migrate, deploy and verify
+    needs: preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
@@ -35,12 +60,10 @@ jobs:
       - name: Select the commit
         id: release
         env:
-          REQUESTED: ${{ inputs.commit || github.sha }}
+          SHA: ${{ needs.preflight.outputs.sha }}
         run: |
-          if ! [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]; then echo '::error::Use a full 40-character SHA'; exit 1; fi
-          if ! git merge-base --is-ancestor "$REQUESTED" "$GITHUB_SHA"; then echo '::error::The commit is not on this branch'; exit 1; fi
-          git worktree add --detach release "$REQUESTED"
-          echo "sha=$REQUESTED" >> "$GITHUB_OUTPUT"
+          git worktree add --detach release "$SHA"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: release/.nvmrc
