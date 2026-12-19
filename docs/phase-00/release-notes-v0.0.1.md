@@ -1,6 +1,6 @@
 # v0.0.1 — Backend Foundation (Phase 00.1)
 
-Release candidate: the merge commit of `feat/00-1-release-closure` into `main`, once CI and the Staging job pass on it. It contains [PR #1](https://github.com/divyamanand/question-engine/pull/1) (merged as 0cfa4fd) and the release closure.
+Release: `v0.0.1`, tagged 2026-12-19 on `014ab144d53ea44707ad0e477f5ed058004f0acc`, the merge commit of `feat/00-1-release-closure` (PR #5) into `main`, after CI and the Staging job passed on it. It contains [PR #1](https://github.com/divyamanand/question-engine/pull/1) (merged as 0cfa4fd) and the release closure.
 
 ## What it contains
 
@@ -20,8 +20,8 @@ Release candidate: the merge commit of `feat/00-1-release-closure` into `main`, 
 
 | Item | Evidence |
 | --- | --- |
-| CI on the candidate | To be recorded after the merge: four jobs, including the Staging job |
-| Staging | To be recorded after the merge: `X-Revision` equals the candidate, `/health/live` and `/health/ready` return 200 |
+| CI on the candidate | [run 50458419339](https://github.com/divyamanand/question-engine/actions/runs/50458419339): static checks and tests, production-only dependencies, Docker image and Compose, Staging / Check the commit, Staging / Migrate, deploy and verify: all success |
+| Staging | `scripts/smoke-staging.sh` at 2026-12-19T07:14:54Z: `X-Revision` = 014ab144d53ea44707ad0e477f5ed058004f0acc; `/health/live` 200, `/health/ready` 200 |
 | Previous deployment | 0cfa4fd: [Run 50129262122](https://github.com/divyamanand/question-engine/actions/runs/50129262122), four jobs passed; staging served it with both health checks at 200 |
 | Local | See the [final handoff](final-handoff.md#evidence) |
 

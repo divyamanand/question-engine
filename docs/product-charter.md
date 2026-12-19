@@ -55,4 +55,13 @@ North star (future, empirical): improvement in delayed recall/transfer per unit 
 One atomic subproblem at a time; understand first principles -> requirements and decision records -> failing tests for behavior -> learner implements core -> review/refactor -> verify -> commit and report. Mentor prepares scaffolding/tests, reviews architecture/code and pushes agreed changes; learner runs local tests and owns core implementation unless explicitly delegated. Never claim tests executed without evidence. For each milestone report engine/subproblem, decisions, acceptance criteria, test evidence, commit, unresolved risks, next action. No unrelated scope expansion or changes to Memon. Scope and sequencing changes require explicit decision records, not silent drift.
 
 ## Current status
-Prior implementation baseline: 12c6c56bab00d442dc855c116267e20c9611be69 (draft policy, 59 proposed pairs, fixture-validation harness). No runtime implementation or verified test execution established. The next action is 1.1 policy and fixture review, then the feasibility checkpoint before progressing to 1.2. See docs/engine-01/1.1-equivalence-policy.md. This charter does not replace that detailed policy or resolve its open decisions.
+Updated 2026-12-19 by the architecture freeze (see [freeze report](architecture/integration-freeze-report.md)).
+
+| Workstream | Head | State |
+| --- | --- | --- |
+| Phase 00.1 backend foundation | 014ab14 (main, tag `v0.0.1`) | Released: release closure (PR #5) merged, CI and staging passed |
+| 1.1 Equivalence policy | 325adcb (PR #2) | **APPROVED** by the owner: D01–D19, OD01–OD24, all 97 pairs, frozen (sha256 `10a199a9…26ab`) |
+| 1.1A Open-source feasibility | 3733010 (PR #6) | Complete; adopt/adapt/reject decisions ruled by OD17–OD24. Dependencies are added only in their milestones (1.2, 1.7) |
+| Engine 01 database design | 31a0f09 + review 654982c (PR #4) + freeze reconciliation | Reconciled with the approved policy; E1-DB-001..021 PROPOSED, awaiting owner review before 1.8 |
+
+Next action: milestone 1.2 (text normalization), starting from the `main` merge commit of the architecture freeze (PR #3). The E1-DB review must be approved before 1.8 persistence. This charter does not replace the detailed policy.
