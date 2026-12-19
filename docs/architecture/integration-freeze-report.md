@@ -43,7 +43,9 @@ Node 24.22.2, Docker 29.5.2 on Colima, at the merge of all four branches.
 | 1.1A experiments A–D | Refuse to run, as designed: pinned to the 59-pair `pairs.json` (`51d84ee8…`); combined is `82b13765…`. Re-run after the 1.1 labels are frozen with `FIXTURES_SHA256=<hash>`. Not run in place, because they overwrite `results/*.json` |
 | `git diff --check` | PASS except the vendored Apache LICENSE in `research/engine-01-1a/vectors/rfc8785/`, kept byte-identical to upstream (CRLF) |
 
-Local gates are not CI evidence. CI runs on a pull request to `main` and on push to `main`.
+CI on pull request #3 at `4f146a2` ([run 50455508976](https://github.com/divyamanand/question-engine/actions/runs/50455508976)): static checks and tests, production-only dependencies, Docker image and Compose all passed; Staging skipped, as designed for pull requests.
+
+Staging baseline before merge, 2026-12-19T06:41:40Z: `scripts/smoke-staging.sh` confirmed `X-Revision` 0cfa4fd; live 200, ready 200, `{"status":"ok","database":"up"}`.
 
 ## 4. Deployment readiness
 
@@ -107,7 +109,9 @@ No document marks a proposed item APPROVED. Only DG-001 and DG-002 are approved.
 6. Review E1-DB-001..014 and the 1.1A recommendations against those rulings.
 7. Freeze the approved labels. The `main` commit that contains them is the 1.2 starting commit.
 
-## 7. After merge (to fill in)
+## 7. After merge
+
+Merge with a merge commit (not squash or rebase), so the four branch heads stay reachable from `main`. Post-merge evidence is recorded on pull request #3 rather than in a further commit to `main`, which would trigger another staging migration run.
 
 | Item | Value |
 | --- | --- |
