@@ -171,7 +171,7 @@ The entry is inserted before its revision exists, and the deferred FK accepts th
 | --- | --- | --- |
 | Same prompt and key submitted again later | The preview read finds `(b-01, 1, p:3f1a…)` → e-01, ACTIVE, same `s:9b0e…` | `DUPLICATE` (row 10), pointing at e-01; nothing written |
 | Two users submit it at the same instant | Both insert their entry, revision and identity. Both try the registry row; the second **waits** on the first's uncommitted key. The first commits; the second's `DO NOTHING` returns no row, it reads e-01 in a new statement, rolls back and is classified | One `CREATED`, one `DUPLICATE` (C01). If the first rolls back instead, the second is `CREATED` (C02). 20 at once: one entry (X15) |
-| The client's response was lost and it retries | The retry meets its own committed entry | `DUPLICATE` with `entryId = e-01`, so the client can recognise its own question. No idempotency key is needed |
+| The client's response was lost and it retries | The retry meets its own committed entry | `DUPLICATE` pointing at e-01. The response looks the same whether this client or another one created e-01; whether the API needs an idempotency key is a 1.8 API question |
 | Same prompt, key "b" while the stored key is "a" (QE-008 pattern) | Same registry key, different solution fingerprint | `ANSWER_CONFLICT` (row 7), nothing written |
 | Same prompt, no key (QE-010 pattern) | Solution fingerprint NULL on one side | `INCOMPLETE` (row 8). NULL is never "equal" |
 | Same prompt in bank `b-02` | Different key `(b-02, 1, p:3f1a…)`, not looked up | `CREATED` (row 6, silent per OD03) |
@@ -222,7 +222,7 @@ Same as 3.3, with `CONTENT_CHANGED` and a new prompt `p:51d0…`. The registry u
 | Archive, restore | Yes: 1 update | Entry `FOR UPDATE` + a `WHERE status = …` guard | READ COMMITTED |
 | Policy upgrade | 1.9 (U13) | — | — |
 
-Errors: 23505 on the registry PK → `MATCHED`; 23505 on `question_revision_no_uq` → `STALE_REVISION`; 40P01, 40001 or 57014 → retry once, then `BUSY` (E1-DB-022); anything else is a defect.
+Errors: 23505 on the registry PK → `MATCHED`; 23505 on `question_revision_no_uq` → `STALE_REVISION`; 40P01 or 40001 → retry once, then `BUSY` (E1-DB-022); 57014 → `BUSY` at once; anything else is a defect.
 
 ## 5. Transaction sequences
 

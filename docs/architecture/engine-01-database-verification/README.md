@@ -31,7 +31,7 @@ Each race uses two separate `pg` clients. Transaction A does its write and stops
 
 PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5, the digest pinned in `docker-compose.yml`), Node 24.22.2, 2026-12-19: **61 PASS, 0 FAIL** (the original 44, reproduced unchanged first, plus 17 from the final review).
 
-X07 is a forced race on a microsecond window: both editors are released together, and the loop repeats (at most 300 times) until PostgreSQL reports a deadlock. A separate 300-attempt probe during the review deadlocked 41 times.
+X07 is a forced race on a microsecond window: both editors are released together, and the loop repeats (at most 300 times) until PostgreSQL reports a deadlock. The check proves the deadlock can happen; it does not measure how often.
 
 | Group | Checks | What they show |
 | --- | --- | --- |

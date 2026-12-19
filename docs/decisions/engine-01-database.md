@@ -10,7 +10,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Decision | `question_entry` holds the stable id, bank, status and current-revision pointer. `question_revision` rows are append-only, numbered densely per entry with `UNIQUE (entry_id, revision_no)`, and linked by `parent_revision_id`. |
 | Why | Same pattern in Moodle (`question_bank_entries` / `question_versions`), Open edX (`PublishableEntity` / `PublishableEntityVersion`) and MediaWiki (`page` / `revision`). Moodle had to add its unique version index years later to repair races. |
 | Alternatives rejected | Update in place with an audit log (history becomes a reconstruction); copy-per-edit without a stable entry (references break); computing "latest" from `MAX(revision_no)` (unchecked, slower). |
-| Depends on | Charter capability 1; 1.1 D01 |
+| Depends on | Charter capability 1; 1.1 D01. Refined by E1-DB-023 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -34,7 +34,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Decision | `question_identity_registry` with PK `(bank_id, representation_version, prompt_fingerprint)` (column named by E1-DB-021; was `policy_version`), one row per entry per policy, composite FKs tying it to the entry's current revision and that revision's computed fingerprint. The key is the prompt fingerprint, never the content fingerprint. |
 | Why | Plain non-deferrable unique key: a valid `ON CONFLICT` arbiter, no predicate-matching traps. History never competes. Keying on content would admit answer conflicts as separate entries. |
 | Alternatives rejected | Partial unique index `WHERE is_current` on identity rows (mutable flag on immutable rows); fingerprint columns on the entry (one column set per policy); exclusion or deferrable constraint (cannot be an arbiter); SERIALIZABLE check-then-insert; advisory locks. |
-| Depends on | E1-DB-001, E1-DB-021 (was E1-DB-004), E1-DB-005; 1.1 D08, D14; charter Engine 01 exit gate |
+| Depends on | E1-DB-001, E1-DB-021 (was E1-DB-004), E1-DB-005; 1.1 D08, D14; charter Engine 01 exit gate. Refined by E1-DB-023 (the correction path updates only `revision_id`) |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -204,6 +204,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Alternatives rejected | Keep E1-DB-008 as is (correct, harness G04 and R04, but premature); SERIALIZABLE; advisory locks for uniqueness; target-less `ON CONFLICT`. |
 | Depends on | E1-DB-003; 00.1.3 isolation decision |
 | Supersedes | E1-DB-008 |
+| Refined by | E1-DB-022 (explicit READ COMMITTED; 40P01 and 40001 retried once) |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -258,15 +259,16 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
-### E1-DB-022 — Adapter transaction contract: explicit READ COMMITTED; deadlock, serialization and timeout errors are BUSY
+### E1-DB-022 — Adapter transaction contract: explicit READ COMMITTED; deadlock and serialization failures retried once, then BUSY
 
 | Field | Content |
 | --- | --- |
-| Problem | E1-DB-017 relies on READ COMMITTED but only inherits it from the database default, and its error mapping treats everything except two named 23505s and 57014 as a defect. Under REPEATABLE READ a losing admission raises 40001 instead of returning no row (final review N-02, harness X12). Two editors swapping prompts can deadlock, and PostgreSQL aborts one with 40P01 (N-01, harness X07: 41 of 300 forced attempts in the probe run). Both would surface as 500s for legal concurrent requests. |
-| Decision | Every `QuestionIdentityStore` transaction requests `READ COMMITTED` explicitly. The adapter maps SQLSTATE `40P01`, `40001` and `57014` to a transient failure: it retries the whole transaction once, then returns `BUSY`. Named 23505s keep their E1-DB-017 meaning; any other error stays a defect. |
+| Problem | E1-DB-017 relies on READ COMMITTED but only inherits it from the database default, and its error mapping treats everything except two named 23505s and 57014 as a defect. Under REPEATABLE READ a losing admission raises 40001 instead of returning no row (final review N-02, harness X12). Two editors swapping prompts can deadlock, and PostgreSQL aborts one with 40P01 (N-01, harness X07 forces it; the harness does not measure how often it happens). Both would surface as 500s for legal concurrent requests. |
+| Decision | Every `QuestionIdentityStore` transaction requests `READ COMMITTED` explicitly. On SQLSTATE `40P01` or `40001` the adapter retries the whole transaction once, then returns `BUSY`. `57014` (statement timeout) stays an immediate `BUSY`, as in E1-DB-017: a retry after a 2 s lock wait would likely wait again and hold a pool connection twice as long. Named 23505s keep their E1-DB-017 meaning; any other error stays a defect. |
 | Why | Makes the isolation the design depends on part of the code, not an environment default. A swap deadlock cannot be prevented by lock ordering, because each editor must move its own row into a key the other still holds; a retry resolves it, since the survivor's outcome (MATCHED) is already correct. |
 | Alternatives rejected | SERIALIZABLE everywhere (retry loops on every write, E1-DB-017); pre-locking the target key with an advisory lock (reintroduces advisory locks for uniqueness); mapping 40P01 to `MATCHED` (the victim's key owner is not yet known). |
 | Depends on | E1-DB-017; 00.1.3 isolation decision |
+| Refines | E1-DB-017 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -279,5 +281,6 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session;
 | Why | Turns one service rule into a database guard at no cost and makes the remaining two observable. A declarative "pointer is the maximum" needs a trigger or a denormalized column, which E1-DB-009 and E1-DB-011 avoid. |
 | Alternatives rejected | Trigger enforcing monotonic pointers (procedural code the design avoids, and `qe_owner` bypasses it); computing the next number from `MAX(revision_no)` (hides the corrupt pointer instead of exposing it); revoking `UPDATE (current_revision_id)` (every edit needs it). |
 | Depends on | E1-DB-001, E1-DB-003, E1-DB-009 |
+| Refines | E1-DB-001, E1-DB-003 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |

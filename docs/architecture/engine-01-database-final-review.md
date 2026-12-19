@@ -34,7 +34,7 @@ The rest are naming and governance corrections, made in place. The table SQL is 
 | Read | Every mandatory document, and the harness source |
 | Reproduce | Ran the unchanged harness on a fresh `postgres:18.7-bookworm@sha256:d619…d3d` container bound to `127.0.0.1`: 44 PASS, 0 FAIL |
 | Challenge | Wrote down the failure modes of every write path (concurrency, lifecycle, isolation, chain integrity, scope) and checked each against PostgreSQL behaviour |
-| Prove | Turned every suspected gap into a forced check (K01, X01–X16), using the existing rule that a race counts only if `pg_stat_activity` showed the lock wait. Probed two uncertain behaviours first in a scratch script: swap edits (41 deadlocks in 300 attempts) and REPEATABLE READ (40001) |
+| Prove | Turned every suspected gap into a forced check (K01, X01–X16), using the existing rule that a race counts only if `pg_stat_activity` showed the lock wait. Probed two uncertain behaviours first in an uncommitted local script: swap edits (deadlocks occurred) and REPEATABLE READ (40001) |
 | Fix | Updated the LLD prose and tests, and the Decision Graph. Added E1-DB-022 and E1-DB-023 as PROPOSED. Corrected naming drift. `schema.sql` and the LLD SQL are untouched |
 
 ## 3. Decision-by-decision review
@@ -269,13 +269,13 @@ The following superseded nodes are not up for approval: E1-DB-004 (by 021), E1-D
 | Aspect | Review |
 | --- | --- |
 | Problem | N-01 (swap deadlock, 40P01) and N-02 (REPEATABLE READ gives 40001) would surface as 500s |
-| Solution | Every adapter transaction requests READ COMMITTED explicitly. Errors 40P01, 40001 and 57014 get one retry of the whole transaction, then `BUSY` |
+| Solution | Every adapter transaction requests READ COMMITTED explicitly. 40P01 and 40001 get one retry of the whole transaction, then `BUSY`; 57014 stays an immediate `BUSY` |
 | Alternatives | SERIALIZABLE; advisory pre-locks on the target key; mapping a deadlock to `MATCHED` |
-| Production trade-offs | One retry adds latency only on rare races; a retry is safe because every write path is one atomic transaction that computes its inputs before `BEGIN` |
+| Production trade-offs | One retry adds latency only on rare races; a retry is safe because every write path is one atomic transaction that computes its inputs before `BEGIN`. Timeouts are not retried, so a contended key never holds a pool connection for two full timeouts |
 | Depends on | E1-DB-017 |
 | Failure scenarios | A repeated deadlock: `BUSY`, so the client retries |
 | Evidence | X07, X12, C07, X16 |
-| Recommendation | **Approve** |
+| Recommendation | **Approve.** It refines E1-DB-017 (linked both ways) |
 
 ### E1-DB-023 — Revision-chain invariants (new)
 
@@ -288,7 +288,7 @@ The following superseded nodes are not up for approval: E1-DB-004 (by 021), E1-D
 | Depends on | E1-DB-001, E1-DB-003, E1-DB-009 |
 | Failure scenarios | X09, X10, X11 |
 | Evidence | X09, X10, X11 |
-| Recommendation | **Approve** |
+| Recommendation | **Approve.** It refines E1-DB-001 and E1-DB-003 (linked both ways) |
 
 ## 4. Focus areas
 
@@ -316,7 +316,7 @@ Severity follows the first review: **High** means a policy outcome or invariant 
 
 | ID | Sev. | Finding | Proof | Resolution | Regression test |
 | --- | --- | --- | --- | --- | --- |
-| N-01 | Medium | Two editors swapping prompts (E1 X→Y, E2 Y→X) can deadlock. Each update holds its old key and waits for the other's. PostgreSQL aborts one with 40P01, which LLD §5.1 classed as a defect, so a legal concurrent request would return 500 | X07 (harness: 40P01 on the first iteration). The review probe hit 41 deadlocks in 300 attempts; the other 259 ended 23505 + 23505, and both keys stayed with their owners | E1-DB-022: retry the transaction once, then `BUSY`. LLD §5.1 error mapping updated | DB-C12 |
+| N-01 | Medium | Two editors swapping prompts (E1 X→Y, E2 Y→X) can deadlock. Each update holds its old key and waits for the other's. PostgreSQL aborts one with 40P01, which LLD §5.1 classed as a defect, so a legal concurrent request would return 500 | X07 forces it: the harness releases both editors together and repeats until PostgreSQL reports 40P01, and checks that both keys stay with their owners. It does not measure how often it happens. Without a deadlock, both sides get 23505 (`MATCHED`) | E1-DB-022: retry the transaction once, then `BUSY`. LLD §5.1 error mapping updated | DB-C12 |
 | N-02 | Low | The design depends on READ COMMITTED but only inherits it. Under REPEATABLE READ a losing `ON CONFLICT DO NOTHING` raises 40001 instead of returning no row | X12 | E1-DB-022: request READ COMMITTED explicitly; 40001 is transient | DB-C17 |
 | N-03 | Low | The schema accepts a backward move of `current_revision_id`, and a revision whose parent is not the previous current one. After a backward move, every later edit collides on `question_revision_no_uq` and reports `STALE_REVISION` forever | X09, X11 | E1-DB-023: the pointer only moves to the revision just inserted; invariant query DB-I01. LLD §2.1 and §9 updated | DB-I01 |
 | N-04 | Low | LLD §9 called "ANSWER_CORRECTED keeps the prompt" a service-only rule. If the correction path updates only the registry's `revision_id`, the identity FK rejects a changed prompt with 23503 | X10 | E1-DB-023; LLD §5.5 states it | DB-B08 plus X10 as a test |
@@ -411,7 +411,7 @@ Tick one choice per row, or write your own. Nothing here is marked APPROVED unti
 | E1-DB-019 | Upgrade guarantees; procedure is U13 at 1.9 | ★ approve the guarantees, procedure deferred · revise · reject |
 | E1-DB-020 | Bank scope on every port; bank key per owner | ★ approve · revise · reject |
 | E1-DB-021 | Representation version is the key (restates the version split) | ★ approve · revise · reject |
-| E1-DB-022 | Explicit READ COMMITTED; 40P01, 40001 and 57014 are BUSY after one retry (new) | ★ approve · revise · reject |
+| E1-DB-022 | Explicit READ COMMITTED; 40P01 and 40001 retried once, then BUSY; 57014 BUSY at once (new) | ★ approve · revise · reject |
 | E1-DB-023 | Forward-only pointer; revision-only correction update; DB-I01 (new) | ★ approve · revise · reject |
 | U3 | No report table in 1.8 | ★ confirm the default · decide now |
 | U9 | `owner_ref` stays opaque text; banks created by operator or seed | ★ confirm the default · decide now |

@@ -59,7 +59,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED 2026-12-19 |
 | E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED 2026-12-19 |
 | E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED 2026-12-19 |
-| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock, serialization and timeout errors are BUSY | PROPOSED 2026-12-19 |
+| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock and serialization failures retried once, then BUSY | PROPOSED 2026-12-19 |
 | E1-DB-023 | Revision-chain invariants: pointer only moves forward, corrections cannot move the key | PROPOSED 2026-12-19 |
 | E1-EQ-001 | D01: What is prompt content? | APPROVED 2026-12-19 |
 | E1-EQ-002 | D02: What is solution identity? | APPROVED 2026-12-19 |

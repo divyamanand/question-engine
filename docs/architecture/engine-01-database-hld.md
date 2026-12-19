@@ -169,7 +169,7 @@ How the registry meets the requirements:
 
 ## 9. Transaction boundaries (topic 7)
 
-All write paths run at READ COMMITTED (00.1.3) and do validation, canonicalization and hashing before `BEGIN`. 1.8 builds a single-policy store (E1-DB-017); the second-policy paths are 1.9. Details and sequence diagrams: LLD §5. Every behaviour in this table was checked against PostgreSQL 18.7 ([harness](engine-01-database-verification/README.md)).
+All write paths run at READ COMMITTED (00.1.3), requested explicitly by the adapter (E1-DB-022), and do validation, canonicalization and hashing before `BEGIN`. 1.8 builds a single-policy store (E1-DB-017); the second-policy paths are 1.9. Details and sequence diagrams: LLD §5. Every behaviour in this table was checked against PostgreSQL 18.7 ([harness](engine-01-database-verification/README.md)).
 
 | Operation | Atomic unit | Concurrency control | Writes |
 | --- | --- | --- | --- |
@@ -248,5 +248,5 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED |
 | E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED |
 | E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED |
-| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock, serialization and timeout errors are BUSY | PROPOSED |
+| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock and serialization failures retried once, then BUSY | PROPOSED |
 | E1-DB-023 | Revision-chain invariants: pointer only moves forward, corrections cannot move the key | PROPOSED |
