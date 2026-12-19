@@ -532,7 +532,20 @@
       "action": "DUPLICATE"
     },
     "rationale": "Outer prose spaces are presentation only.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "No bodyKind is declared, yet D04 limits trimming to explicitly plain prose. Under the recommended rule (D12) this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT.",
+    "policyRefs": [
+      "D04",
+      "D12",
+      "OD02"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-015",
@@ -570,7 +583,20 @@
       "action": "DUPLICATE"
     },
     "rationale": "Repeated inline spaces in explicitly plain prose.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "No bodyKind is declared, yet D04 limits whitespace collapse to explicitly plain prose. Under the recommended rule (D12) this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT.",
+    "policyRefs": [
+      "D04",
+      "D12",
+      "OD02"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-016",
@@ -684,7 +710,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Negation changes assessment.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Weak fixture: a SHORT_ANSWER refers to statements it never shows. Label kept; QE-060 covers negation with a complete MCQ."
+      }
+    ]
   },
   {
     "id": "QE-019",
@@ -798,7 +831,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Grouping changes result.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "Semantic DISTINCT is arguable: both items practise operator precedence with the same operands; RELATED fits the proposed definition better.",
+    "policyRefs": [
+      "OD10"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-022",
@@ -874,7 +918,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Units are meaningful.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "Semantic NUMERICAL_VARIANT is arguable: the unit changes the conversion task, not just a numeric parameter; RELATED is the alternative.",
+    "policyRefs": [
+      "OD10"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-024",
@@ -914,7 +969,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Identifier case matters.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Weak fixture: bodyKind CODE wraps prose containing an inline code span. Label kept; inline code inside prose is an open representation question for 1.2."
+      }
+    ]
   },
   {
     "id": "QE-025",
@@ -1032,7 +1094,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "No blanket lowercasing.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Weak fixture: wording differs beyond case. Label kept; QE-061 isolates case."
+      }
+    ]
   },
   {
     "id": "QE-028",
@@ -1159,6 +1228,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1189,6 +1259,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1218,7 +1289,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Same MCQ and answer.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-032",
@@ -1231,6 +1309,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1261,6 +1340,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "c",
@@ -1290,7 +1370,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Unordered options can be permuted.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-033",
@@ -1303,6 +1390,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1333,6 +1421,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "x",
@@ -1362,7 +1451,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Option IDs are local references.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-034",
@@ -1375,6 +1471,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1405,6 +1502,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "y",
@@ -1434,7 +1532,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Remap key after unordered option permutation.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-035",
@@ -1447,6 +1552,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1477,6 +1583,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1506,7 +1613,14 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Different correct option for same stem/options.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-036",
@@ -1519,6 +1633,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1549,6 +1664,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "y",
@@ -1578,7 +1694,14 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Remapping exposes conflicting answer.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-037",
@@ -1591,6 +1714,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1621,6 +1745,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1646,7 +1771,14 @@
       "action": "INCOMPLETE"
     },
     "rationale": "Unanswered MCQ.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-038",
@@ -1659,6 +1791,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1689,6 +1822,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1718,7 +1852,23 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Distractor changes assessment.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ],
+    "dispute": "Semantic RELATED is arguable: one distractor change keeps the task and key; EQUIVALENT or FORMAT_VARIANT are alternatives.",
+    "policyRefs": [
+      "OD10"
+    ]
   },
   {
     "id": "QE-039",
@@ -1731,6 +1881,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Which option is immediately after A?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1761,6 +1912,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Which option is immediately after A?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1790,7 +1942,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Positional reference makes order meaningful.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-040",
@@ -1803,6 +1962,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the correct statement.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1833,6 +1993,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the correct statement.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "c",
@@ -1862,7 +2023,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Above is positional.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-041",
@@ -1875,6 +2043,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1917,7 +2086,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Recall vs recognition are different representations.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-042",
@@ -1930,6 +2106,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
         "options": [
           {
             "id": "a",
@@ -1961,6 +2138,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
         "options": [
           {
             "id": "a",
@@ -1985,13 +2163,28 @@
       }
     },
     "expected": {
-      "prompt": "CANONICAL_EQUIVALENT",
+      "prompt": "EXACT",
       "solution": "SAME",
       "semantic": "EQUIVALENT",
       "action": "DUPLICATE"
     },
     "rationale": "Accepted answer set order is immaterial.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Relabelled prompt CANONICAL_EQUIVALENT -> EXACT: both prompts are identical; only key order differs, which is a solution-set property.",
+        "previousExpected": {
+          "prompt": "CANONICAL_EQUIVALENT"
+        }
+      }
+    ]
   },
   {
     "id": "QE-043",
@@ -2004,6 +2197,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2034,6 +2228,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2059,7 +2254,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Duplicate option IDs.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason DUPLICATE_OPTION_ID."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DUPLICATE_OPTION_ID"
+    }
   },
   {
     "id": "QE-044",
@@ -2072,6 +2283,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2102,6 +2314,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2127,7 +2340,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Dangling correct option ID.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason DANGLING_KEY."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DANGLING_KEY"
+    }
   },
   {
     "id": "QE-045",
@@ -2140,6 +2369,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2170,6 +2400,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2193,7 +2424,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Empty known correct set; absent solution must be null.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason EMPTY_KEY."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "EMPTY_KEY"
+    }
   },
   {
     "id": "QE-046",
@@ -2206,6 +2453,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2236,6 +2484,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [],
         "optionOrder": "IMMATERIAL"
       },
@@ -2252,7 +2501,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "MCQ requires options.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason NO_OPTIONS."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "NO_OPTIONS"
+    }
   },
   {
     "id": "QE-047",
@@ -2265,6 +2530,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2295,6 +2561,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "   ",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2324,7 +2591,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Blank stem.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason BLANK_STEM."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "BLANK_STEM"
+    }
   },
   {
     "id": "QE-048",
@@ -2337,6 +2620,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2367,6 +2651,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2392,7 +2677,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Indistinguishable duplicate option text proposed invalid.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason DUPLICATE_OPTION_CONTENT."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DUPLICATE_OPTION_CONTENT"
+    }
   },
   {
     "id": "QE-049",
@@ -2405,6 +2706,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2435,6 +2737,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2464,7 +2767,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Explicit nonempty bank scope required.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason MISSING_BANK."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "MISSING_BANK"
+    }
   },
   {
     "id": "QE-050",
@@ -2477,6 +2796,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2507,6 +2827,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2536,7 +2857,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Version must be positive.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason INVALID_VERSION."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "INVALID_VERSION"
+    }
   },
   {
     "id": "QE-051",
@@ -2592,7 +2929,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Stimulus contributes to identity.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "The stem does not use the stimulus, so the stimulus change does not change the task; semantic DISTINCT is doubtful. QE-094 is a cleaner replacement.",
+    "policyRefs": [
+      "OD10"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-052",
@@ -2695,8 +3043,19 @@
       "semantic": "DISTINCT",
       "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Meaningful child order preserved.",
-    "reviewStatus": "PROPOSED"
+    "rationale": "Child order is significant in v1 representation (D17); the decision does not depend on reading the words \"in sequence\".",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D17"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Rationale rewritten so the label follows from a deterministic rule.",
+        "previousRationale": "Meaningful child order preserved."
+      }
+    ]
   },
   {
     "id": "QE-054",
@@ -2769,6 +3128,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2795,6 +3155,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "b",
@@ -2820,7 +3181,14 @@
       "action": "REVIEW"
     },
     "rationale": "Unknown order semantics; no automatic merge.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-056",
@@ -2858,7 +3226,25 @@
       "action": "REVIEW"
     },
     "rationale": "Supported math syntax not decided.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Reviewed against QE-029: ½ and 1/2 denote the same value in different syntax, so math representation (1.3) may equate them; 10² and 102 are different values, so QE-029 stays DISTINCT."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling on OD16."
+      }
+    ],
+    "dispute": "UNRESOLVED needs a detector that recognises the same value in different math syntax, which is the math equivalence v1 forbids. Under c_1 this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT (merge-safe); a later version may make it CANONICAL_EQUIVALENT.",
+    "policyRefs": [
+      "D04",
+      "D08",
+      "OD16"
+    ]
   },
   {
     "id": "QE-057",
@@ -2947,6 +3333,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2977,6 +3364,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -3010,6 +3398,2422 @@
       "action": "DUPLICATE"
     },
     "rationale": "Topic tags do not affect MCQ identity.",
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
+  },
+  {
+    "id": "QE-060",
+    "category": "negation",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which statement is true?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 + 2 = 4"
+          },
+          {
+            "id": "b",
+            "text": "2 + 2 = 5"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which statement is not true?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 + 2 = 4"
+          },
+          {
+            "id": "b",
+            "text": "2 + 2 = 5"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "DISTINCT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Negation reverses the task over identical options; the key flips.",
     "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "QE-061",
+    "category": "case",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What does US stand for?"
+      },
+      "solution": {
+        "answer": "United States"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What does us stand for?"
+      },
+      "solution": {
+        "answer": "Not an acronym"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "DISTINCT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Only letter case differs; no case folding (D04).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D04"
+    ]
+  },
+  {
+    "id": "QE-062",
+    "category": "selection",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the prime.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the prime.",
+        "selectionMode": "MULTIPLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "FORMAT_VARIANT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Selection mode is a prompt constraint the student sees; it is never inferred from the key (D11).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D11"
+    ]
+  },
+  {
+    "id": "QE-063",
+    "category": "selection",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the primes.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "SINGLE selection with two correct options contradicts itself.",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "KEY_CARDINALITY"
+    },
+    "policyRefs": [
+      "D11"
+    ]
+  },
+  {
+    "id": "QE-064",
+    "category": "selection",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "DIFFERENT",
+      "semantic": "EQUIVALENT",
+      "action": "ANSWER_CONFLICT"
+    },
+    "rationale": "Same MULTIPLE prompt; a subset key is a different key, not a partial match.",
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "QE-065",
+    "category": "solution",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {}
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "An empty solution object is neither a key nor an absent solution; absence must be null.",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "EMPTY_SOLUTION"
+    }
+  },
+  {
+    "id": "QE-066",
+    "category": "solution",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": ""
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "An empty known answer is invalid; absence must be null.",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "EMPTY_SOLUTION"
+    }
+  },
+  {
+    "id": "QE-067",
+    "category": "rubric",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "scoring": "ALL_OR_NOTHING"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "scoring": "PARTIAL"
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "DIFFERENT",
+      "semantic": "EQUIVALENT",
+      "action": "ANSWER_CONFLICT"
+    },
+    "rationale": "The scoring rule is assessable, so it belongs to solution identity, unlike an explanation (D15).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D15",
+      "OD07"
+    ]
+  },
+  {
+    "id": "QE-068",
+    "category": "rubric",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "acceptedAnswers": [
+          "5",
+          "five"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "acceptedAnswers": [
+          "5"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "DIFFERENT",
+      "semantic": "EQUIVALENT",
+      "action": "ANSWER_CONFLICT"
+    },
+    "rationale": "Different accepted-answer sets grade students differently (D15).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D15"
+    ]
+  },
+  {
+    "id": "QE-069",
+    "category": "option-reference",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which are mammals?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "Whale"
+          },
+          {
+            "id": "b",
+            "text": "Bat"
+          },
+          {
+            "id": "c",
+            "text": "Both A and B"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which are mammals?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "c",
+            "text": "Both A and B"
+          },
+          {
+            "id": "a",
+            "text": "Whale"
+          },
+          {
+            "id": "b",
+            "text": "Bat"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Under D05 the author-declared IMMATERIAL order is trusted, so the reorder merges even though \"A and B\" is positional.",
+    "reviewStatus": "DISPUTED",
+    "dispute": "Following D05 merges an item whose option text refers to display letters. Options: trust the author declaration (this label), or flag positional wording at import for REVIEW (a lint, not a classifier).",
+    "policyRefs": [
+      "D05",
+      "OD06"
+    ]
+  },
+  {
+    "id": "QE-070",
+    "category": "mcq",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          }
+        ],
+        "optionOrder": "UNSPECIFIED"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          }
+        ],
+        "optionOrder": "UNSPECIFIED"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Unknown order semantics block only reorder merges; an identical item is still a duplicate.",
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "QE-071",
+    "category": "mcq",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          }
+        ],
+        "optionOrder": "UNSPECIFIED"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "x",
+            "text": "1"
+          },
+          {
+            "id": "y",
+            "text": "2"
+          }
+        ],
+        "optionOrder": "UNSPECIFIED"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "x"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Renaming local option IDs keeps the order, so it is safe even when order semantics are unknown (D05).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D05"
+    ]
+  },
+  {
+    "id": "QE-072",
+    "category": "mcq",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "MEANINGFUL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "UNRESOLVED",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "REVIEW"
+    },
+    "rationale": "Same presented item with contradictory order declarations; neither merge nor silent split.",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "OD05"
+    ]
+  },
+  {
+    "id": "QE-073",
+    "category": "mcq",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which option is immediately after A?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "MEANINGFUL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which option is immediately after A?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "p",
+            "text": "2"
+          },
+          {
+            "id": "q",
+            "text": "3"
+          },
+          {
+            "id": "r",
+            "text": "4"
+          }
+        ],
+        "optionOrder": "MEANINGFUL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "q"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Meaningful order is preserved; local IDs still remap (D05).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D05"
+    ]
+  },
+  {
+    "id": "QE-074",
+    "category": "invalid",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Define café.",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "A coffee shop"
+          },
+          {
+            "id": "b",
+            "text": "A bakery"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which word is French?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "café"
+          },
+          {
+            "id": "b",
+            "text": "café"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "The two options are NFC-identical, so duplicate option detection runs after canonicalization (D18).",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DUPLICATE_OPTION_CONTENT"
+    },
+    "policyRefs": [
+      "D18"
+    ]
+  },
+  {
+    "id": "QE-075",
+    "category": "invalid",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "A single-option MCQ does not assess recognition (proposed minimum: two options).",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "TOO_FEW_OPTIONS"
+    },
+    "policyRefs": [
+      "D18",
+      "OD14"
+    ]
+  },
+  {
+    "id": "QE-076",
+    "category": "whitespace",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Convert 10 km to m.",
+        "bodyKind": "PROSE"
+      },
+      "solution": {
+        "answer": "10000"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Convert 10 km to m.",
+        "bodyKind": "PROSE"
+      },
+      "solution": {
+        "answer": "10000"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "NBSP is not in the v1 whitespace set, so it is not folded (D12).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D12",
+      "OD08"
+    ]
+  },
+  {
+    "id": "QE-077",
+    "category": "whitespace",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Define dead​lock.",
+        "bodyKind": "PROSE"
+      },
+      "solution": {
+        "answer": "Circular wait"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Define deadlock.",
+        "bodyKind": "PROSE"
+      },
+      "solution": {
+        "answer": "Circular wait"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Zero-width space is preserved in v1; stripping or rejecting it is undecided (D12).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D12",
+      "OD08"
+    ]
+  },
+  {
+    "id": "QE-078",
+    "category": "code",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "if x:\r\n    print(1)",
+        "bodyKind": "CODE"
+      },
+      "solution": {
+        "answer": "conditional"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "if x:\n    print(1)",
+        "bodyKind": "CODE"
+      },
+      "solution": {
+        "answer": "conditional"
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Line endings normalize for every text kind, code included; indentation and inner spaces do not (D12).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D12"
+    ]
+  },
+  {
+    "id": "QE-079",
+    "category": "math",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2+3?",
+        "bodyKind": "PROSE"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?",
+        "bodyKind": "PROSE"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Inserting spaces is not a v1 transformation, so c_1 differs (D08); a later math representation version may equate them.",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D04",
+      "D08",
+      "D12",
+      "OD16"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Aligned with QE-056: same expression in different syntax is UNRESOLVED until 1.3.",
+        "previousExpected": {
+          "prompt": "DISTINCT",
+          "action": "DISTINCT_PROMPT"
+        },
+        "previousRationale": "Inserting spaces is not collapsing spaces; no math-aware spacing in v1."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Reverted to DISTINCT: deciding that two strings are the same expression needs math parsing, which v1 forbids, so UNRESOLVED cannot be computed.",
+        "previousExpected": {
+          "prompt": "UNRESOLVED",
+          "action": "REVIEW"
+        },
+        "previousRationale": "Same expression with different spacing; like QE-056, math syntax is pending 1.3, so no merge and no silent split."
+      }
+    ]
+  },
+  {
+    "id": "QE-080",
+    "category": "math",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 3 + 2?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "No algebraic equivalence such as commutativity (D04).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D04"
+    ]
+  },
+  {
+    "id": "QE-081",
+    "category": "lifecycle",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ARCHIVED",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": null
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "UNKNOWN",
+      "semantic": "EQUIVALENT",
+      "action": "INCOMPLETE"
+    },
+    "rationale": "Incomplete outranks archive restore (D07).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D07",
+      "OD04"
+    ]
+  },
+  {
+    "id": "QE-082",
+    "category": "scope",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-b",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "6"
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "DIFFERENT",
+      "semantic": "EQUIVALENT",
+      "action": "SEPARATE_BANK"
+    },
+    "rationale": "Bank is the persistence scope; a conflicting key in another bank is not a conflict in this one (D14).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D14",
+      "OD03"
+    ]
+  },
+  {
+    "id": "QE-083",
+    "category": "scope",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ARCHIVED",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-b",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "SEPARATE_BANK"
+    },
+    "rationale": "Restore is offered only within the same bank (D14).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D14"
+    ]
+  },
+  {
+    "id": "QE-084",
+    "category": "invalid",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "   ",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REVIEW"
+    },
+    "rationale": "A corrupt stored record is an integrity problem; the valid candidate is not rejected for it (D14).",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "LEFT",
+      "reason": "BLANK_STEM"
+    },
+    "policyRefs": [
+      "D14"
+    ]
+  },
+  {
+    "id": "QE-085",
+    "category": "invalid",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "a",
+            "text": "6"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 4?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "6"
+          },
+          {
+            "id": "a",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "Both records are invalid; reject the candidate and flag the stored record.",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "BOTH",
+      "reason": "DUPLICATE_OPTION_ID"
+    }
+  },
+  {
+    "id": "QE-086",
+    "category": "stimulus",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Name the shape.",
+        "stimulus": {
+          "kind": "diagram",
+          "ref": "asset-7",
+          "digest": "sha256:aaaa"
+        }
+      },
+      "solution": {
+        "answer": "triangle"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Name the shape.",
+        "stimulus": {
+          "kind": "diagram",
+          "ref": "asset-7",
+          "digest": "sha256:bbbb"
+        }
+      },
+      "solution": {
+        "answer": "square"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "DISTINCT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Same locator, different content: identity follows content, not the reference name (D16). Digests are illustrative.",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D16"
+    ]
+  },
+  {
+    "id": "QE-087",
+    "category": "stimulus",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Name the shape.",
+        "stimulus": {
+          "kind": "diagram",
+          "ref": "asset-7",
+          "digest": "sha256:aaaa"
+        }
+      },
+      "solution": {
+        "answer": "triangle"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Name the shape.",
+        "stimulus": {
+          "kind": "diagram",
+          "ref": "asset-9",
+          "digest": "sha256:aaaa"
+        }
+      },
+      "solution": {
+        "answer": "triangle"
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Locators are local like option IDs; equal content digests make equal stimuli (D16). Out of MCQ-first scope.",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D16",
+      "OD01"
+    ]
+  },
+  {
+    "id": "QE-088",
+    "category": "transitivity",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "c",
+            "text": "7"
+          },
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "y",
+            "text": "6"
+          },
+          {
+            "id": "z",
+            "text": "7"
+          },
+          {
+            "id": "x",
+            "text": "5"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "x"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Closes the QE-032/QE-034 triangle: canonical equivalence is transitive.",
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "QE-089",
+    "category": "tree",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Answer both.",
+        "children": [
+          {
+            "type": "SHORT_ANSWER",
+            "body": "Define process."
+          },
+          {
+            "type": "SHORT_ANSWER",
+            "body": "Define thread."
+          }
+        ]
+      },
+      "solution": {
+        "answer": "process; thread"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Answer both.",
+        "children": [
+          {
+            "type": "SHORT_ANSWER",
+            "body": "Define thread."
+          },
+          {
+            "type": "SHORT_ANSWER",
+            "body": "Define process."
+          }
+        ]
+      },
+      "solution": {
+        "answer": "thread; process"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Child order is significant in v1 even when the wording suggests it is not (D17).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D17",
+      "OD11"
+    ]
+  },
+  {
+    "id": "QE-090",
+    "category": "solution",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": null
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "What is 2 + 3?"
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "UNKNOWN",
+      "semantic": "EQUIVALENT",
+      "action": "INCOMPLETE"
+    },
+    "rationale": "The stored record lacks a key and the candidate supplies one; still incomplete, never a silent key fill.",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "OD12"
+    ]
+  },
+  {
+    "id": "QE-091",
+    "category": "solution",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Add the numbers."
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Count on from 2."
+      }
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Non-assessable explanations are excluded from MCQ solution identity (D02).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D02"
+    ]
+  },
+  {
+    "id": "QE-092",
+    "category": "unicode",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which word is French?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "café"
+          },
+          {
+            "id": "b",
+            "text": "cake"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "Which word is French?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "café"
+          },
+          {
+            "id": "b",
+            "text": "cake"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "NFC applies to option text as well as the stem (D04).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D04"
+    ]
+  },
+  {
+    "id": "QE-093",
+    "category": "whitespace",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 "
+          },
+          {
+            "id": "b",
+            "text": "6"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "EQUIVALENT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "Option text declares no text kind, so it is not trimmed under the recommended rule (D12).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D12",
+      "OD02"
+    ]
+  },
+  {
+    "id": "QE-094",
+    "category": "stimulus",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Add the two numbers in the table.",
+        "stimulus": {
+          "kind": "table",
+          "rows": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      },
+      "solution": {
+        "answer": "5"
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "SHORT_ANSWER",
+        "body": "Add the two numbers in the table.",
+        "stimulus": {
+          "kind": "table",
+          "rows": [
+            [
+              4,
+              3
+            ]
+          ]
+        }
+      },
+      "solution": {
+        "answer": "7"
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "NUMERICAL_VARIANT",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "The stem depends on the stimulus, so changing the table changes the task; cleaner version of QE-051.",
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "QE-095",
+    "category": "solution",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a",
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "INVALID",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "UNKNOWN",
+      "action": "REJECT_INVALID"
+    },
+    "rationale": "A repeated ID in the key is contradictory input, not a set.",
+    "reviewStatus": "PROPOSED",
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DUPLICATE_KEY"
+    }
+  },
+  {
+    "id": "QE-096",
+    "category": "metadata",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      "objectiveIds": [
+        "OBJ-ADD-1"
+      ]
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL"
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      "objectiveIds": [
+        "OBJ-ADD-2"
+      ]
+    },
+    "expected": {
+      "prompt": "EXACT",
+      "solution": "SAME",
+      "semantic": "EQUIVALENT",
+      "action": "DUPLICATE"
+    },
+    "rationale": "Curriculum mapping is metadata; conflicting mappings are an Engine 03 concern, not an identity split (D03).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D03"
+    ]
+  },
+  {
+    "id": "QE-097",
+    "category": "mcq",
+    "left": {
+      "bankId": "bank-a",
+      "recordId": "q-1",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL",
+        "timeLimitSeconds": 30
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "right": {
+      "bankId": "bank-a",
+      "recordId": "q-2",
+      "status": "ACTIVE",
+      "representationVersion": 1,
+      "prompt": {
+        "type": "MCQ",
+        "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "optionOrder": "IMMATERIAL",
+        "timeLimitSeconds": 120
+      },
+      "solution": {
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
+      "semantic": "RELATED",
+      "action": "DISTINCT_PROMPT"
+    },
+    "rationale": "A required assessment constraint is part of the prompt, unlike an external difficulty tag (D01, D03).",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D01",
+      "D03"
+    ]
   }
 ]
