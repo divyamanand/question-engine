@@ -27,7 +27,7 @@ const boundedInteger = (min: number, max: number, initial: number) =>
     .regex(/^[1-9][0-9]{0,6}$/)
     .transform(Number)
     .pipe(z.number().min(min).max(max))
-    .default(String(initial));
+    .prefault(String(initial));
 
 const databaseSchema = z.object({
   DATABASE_URL: z.string().transform((value, context) => {

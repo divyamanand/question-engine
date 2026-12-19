@@ -63,5 +63,9 @@ jobs:
     name: Staging
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [verify, production-install, compose]
+    # A called workflow cannot raise the caller's permissions.
+    permissions:
+      contents: read
+      checks: read
     uses: ./.github/workflows/deploy-staging.yml
     secrets: inherit
