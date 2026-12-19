@@ -10,7 +10,7 @@
 | Merge commit | 0cfa4fd04ed7bae7461c0202a96c70f987e93dce, merged 2026-12-17T18:42:29Z |
 | Latest verified code SHA | fb19671 on `feat/00-1-release-closure`; on `main`, 0cfa4fd04ed7bae7461c0202a96c70f987e93dce |
 | Release candidate | The merge commit of `feat/00-1-release-closure` into `main`, once CI and the Staging job pass on it ([release notes](release-notes-v0.0.1.md)). Approved by the owner on 2026-12-19 in place of 0cfa4fd |
-| Pull requests | [#1](https://github.com/divyamanand/question-engine/pull/1), merged; release closure in review |
+| Pull requests | [#1](https://github.com/divyamanand/question-engine/pull/1), merged; [#5](https://github.com/divyamanand/question-engine/pull/5) release closure, in review. PR CI on 7684a00: [run 50456289475](https://github.com/divyamanand/question-engine/actions/runs/50456289475), three jobs passed |
 
 ## Release state
 
