@@ -7,7 +7,7 @@ Status: **research report, 2026-12-19; re-run against the revised dataset the sa
 | Starting commit | `0cfa4fd04ed7bae7461c0202a96c70f987e93dce` |
 | Branch | `research/01-1a-open-source-feasibility` |
 | Inputs read | `docs/product-charter.md`, `docs/engine-01/1.1-equivalence-policy.md`, `fixtures/engine-01/1.1/*` at `0cfa4fd` (59 PROPOSED pairs, read-only; `pairs.json` sha256 `51d84ee8…72b5`, enforced by `experiments/lib.mjs`) |
-| Re-run | Against the revised 97-pair dataset of PR #2: commit `bf6e16d0e60e24308acd3911a2d64ad34b02741a`, `pairs.json` sha256 `82b13765…66b3`. Outputs in `results/dataset-bf6e16d/`. Results and every changed conclusion are in §2.2. Owner decisions are now tracked as OD01–OD23 in `docs/engine-01/1.1-owner-approval.md`; §11 maps this report's items onto them |
+| Re-run | Against the revised 97-pair dataset of PR #2: commit `bf6e16d0e60e24308acd3911a2d64ad34b02741a`, `pairs.json` sha256 `82b13765…66b3`. Outputs in `results/dataset-bf6e16d/`. Results and every changed conclusion are in §2.2. Owner decisions are now tracked as OD01–OD24 in `docs/engine-01/1.1-owner-approval.md`; §11 maps this report's items onto them |
 | Experiment workspace | `research/engine-01-1a/` (own `package.json` and lockfile; not covered by root `tsconfig`, Vitest projects, ESLint or Prettier globs) |
 | Runtime for every experiment | Node 24.22.2 (V8 13.6.233.17, Unicode 17.0, ICU 78.3), darwin-arm64 (from `results/*.json → environment`). Matches `.nvmrc` = 24 |
 | Raw outputs | `research/engine-01-1a/results/*.json` (inputs, outputs, versions; timings vary per run) |
@@ -154,7 +154,7 @@ Key: ✔ verified by experiment; ◐ partial (the gap is stated); ✘ verified a
 | NFC canonical equivalence (1.2) | ✔ B: QE-013 | — | — | — | — | — | — | — |
 | No NFKC / confusable folding (1.2) | ✔ B: QE-029/030 stay distinct with NFC | — | — | — | — | — | — | — |
 | Prose vs code whitespace (1.2) | ◐ primitives only; the body-kind rule is ours | — | — | — | — | — | — | — |
-| Reject ill-formed UTF-16 (1.2) | ✔ `isWellFormed` | ✔ throws | — | — | — | — | — | — |
+| Reject ill-formed UTF-16 (1.2; no policy rule yet, OD24) | ✔ `isWellFormed` | ✔ throws | — | — | — | — | — | — |
 | Math notation structure (1.3) | ✘ | — | — | — | ◐ MathML passthrough | ◐ C: `canonical:false` only | — | reference (STACK ladder) |
 | MCQ option identity and remap (1.4) | — | — | — | — | ◐ A: identifiers parsed; remapping is ours | — | ✘ no option IDs | reference |
 | Order semantics IMMATERIAL / MEANINGFUL / UNSPECIFIED (1.4) | — | — | — | — | ◐ A: boolean `shuffle` only; UNSPECIFIED not representable | — | ✘ no order field | ◐ boolean flag (Moodle, Numbas) |
