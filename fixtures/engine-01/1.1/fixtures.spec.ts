@@ -5,7 +5,8 @@ import pairs from './pairs.json';
 
 const requiredCategories = [
   'mcq', 'metadata', 'scope', 'solution', 'prose', 'code', 'math', 'unicode', 'semantic', 'format', 'tree',
-  'stimulus', 'invalid', 'uncertain', 'lifecycle',
+  'stimulus', 'invalid', 'uncertain', 'lifecycle', 'selection', 'rubric', 'option-reference', 'whitespace',
+  'negation', 'case', 'transitivity',
 ];
 
 describe('1.1 annotation dataset (not a classifier)', () => {

@@ -18,7 +18,7 @@ const expected = z.object({
 
 export const invalidReasons = [
   'DUPLICATE_OPTION_ID', 'DANGLING_KEY', 'EMPTY_KEY', 'NO_OPTIONS', 'TOO_FEW_OPTIONS', 'BLANK_STEM',
-  'DUPLICATE_OPTION_CONTENT', 'MISSING_BANK', 'INVALID_VERSION', 'KEY_CARDINALITY', 'EMPTY_SOLUTION',
+  'DUPLICATE_OPTION_CONTENT', 'MISSING_BANK', 'INVALID_VERSION', 'KEY_CARDINALITY', 'DUPLICATE_KEY', 'EMPTY_SOLUTION',
 ] as const;
 
 // This validates the annotation envelope, not the question domain payload.
