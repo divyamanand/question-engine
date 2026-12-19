@@ -532,7 +532,20 @@
       "action": "DUPLICATE"
     },
     "rationale": "Outer prose spaces are presentation only.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "No bodyKind is declared, yet D04 limits trimming to explicitly plain prose. Under the recommended rule (D12) this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT.",
+    "policyRefs": [
+      "D04",
+      "D12",
+      "OD02"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-015",
@@ -570,7 +583,20 @@
       "action": "DUPLICATE"
     },
     "rationale": "Repeated inline spaces in explicitly plain prose.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "No bodyKind is declared, yet D04 limits whitespace collapse to explicitly plain prose. Under the recommended rule (D12) this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT.",
+    "policyRefs": [
+      "D04",
+      "D12",
+      "OD02"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-016",
@@ -684,7 +710,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Negation changes assessment.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Weak fixture: a SHORT_ANSWER refers to statements it never shows. Label kept; QE-060 covers negation with a complete MCQ."
+      }
+    ]
   },
   {
     "id": "QE-019",
@@ -798,7 +831,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Grouping changes result.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "Semantic DISTINCT is arguable: both items practise operator precedence with the same operands; RELATED fits the proposed definition better.",
+    "policyRefs": [
+      "OD10"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-022",
@@ -874,7 +918,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Units are meaningful.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "Semantic NUMERICAL_VARIANT is arguable: the unit changes the conversion task, not just a numeric parameter; RELATED is the alternative.",
+    "policyRefs": [
+      "OD10"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-024",
@@ -914,7 +969,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Identifier case matters.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Weak fixture: bodyKind CODE wraps prose containing an inline code span. Label kept; inline code inside prose is an open representation question for 1.2."
+      }
+    ]
   },
   {
     "id": "QE-025",
@@ -1032,7 +1094,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "No blanket lowercasing.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Weak fixture: wording differs beyond case. Label kept; QE-061 isolates case."
+      }
+    ]
   },
   {
     "id": "QE-028",
@@ -1159,6 +1228,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1189,6 +1259,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1218,7 +1289,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Same MCQ and answer.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-032",
@@ -1231,6 +1309,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1261,6 +1340,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "c",
@@ -1290,7 +1370,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Unordered options can be permuted.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-033",
@@ -1303,6 +1390,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1333,6 +1421,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "x",
@@ -1362,7 +1451,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Option IDs are local references.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-034",
@@ -1375,6 +1471,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1405,6 +1502,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "y",
@@ -1434,7 +1532,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Remap key after unordered option permutation.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-035",
@@ -1447,6 +1552,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1477,6 +1583,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1506,7 +1613,14 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Different correct option for same stem/options.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-036",
@@ -1519,6 +1633,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1549,6 +1664,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "y",
@@ -1578,7 +1694,14 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Remapping exposes conflicting answer.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-037",
@@ -1591,6 +1714,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1621,6 +1745,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1646,7 +1771,14 @@
       "action": "INCOMPLETE"
     },
     "rationale": "Unanswered MCQ.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-038",
@@ -1659,6 +1791,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1689,6 +1822,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1718,7 +1852,23 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Distractor changes assessment.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ],
+    "dispute": "Semantic RELATED is arguable: one distractor change keeps the task and key; EQUIVALENT or FORMAT_VARIANT are alternatives.",
+    "policyRefs": [
+      "OD10"
+    ]
   },
   {
     "id": "QE-039",
@@ -1731,6 +1881,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Which option is immediately after A?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1761,6 +1912,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Which option is immediately after A?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1790,7 +1942,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Positional reference makes order meaningful.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-040",
@@ -1803,6 +1962,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the correct statement.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1833,6 +1993,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the correct statement.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "c",
@@ -1862,7 +2023,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Above is positional.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-041",
@@ -1875,6 +2043,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -1917,7 +2086,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Recall vs recognition are different representations.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-042",
@@ -1930,6 +2106,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
         "options": [
           {
             "id": "a",
@@ -1961,6 +2138,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Choose the primes.",
+        "selectionMode": "MULTIPLE",
         "options": [
           {
             "id": "a",
@@ -1985,13 +2163,28 @@
       }
     },
     "expected": {
-      "prompt": "CANONICAL_EQUIVALENT",
+      "prompt": "EXACT",
       "solution": "SAME",
       "semantic": "EQUIVALENT",
       "action": "DUPLICATE"
     },
     "rationale": "Accepted answer set order is immaterial.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Relabelled prompt CANONICAL_EQUIVALENT -> EXACT: both prompts are identical; only key order differs, which is a solution-set property.",
+        "previousExpected": {
+          "prompt": "CANONICAL_EQUIVALENT"
+        }
+      }
+    ]
   },
   {
     "id": "QE-043",
@@ -2004,6 +2197,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2034,6 +2228,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2059,7 +2254,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Duplicate option IDs.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason DUPLICATE_OPTION_ID."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DUPLICATE_OPTION_ID"
+    }
   },
   {
     "id": "QE-044",
@@ -2072,6 +2283,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2102,6 +2314,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2127,7 +2340,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Dangling correct option ID.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason DANGLING_KEY."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DANGLING_KEY"
+    }
   },
   {
     "id": "QE-045",
@@ -2140,6 +2369,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2170,6 +2400,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2193,7 +2424,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Empty known correct set; absent solution must be null.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason EMPTY_KEY."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "EMPTY_KEY"
+    }
   },
   {
     "id": "QE-046",
@@ -2206,6 +2453,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2236,6 +2484,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [],
         "optionOrder": "IMMATERIAL"
       },
@@ -2252,7 +2501,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "MCQ requires options.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason NO_OPTIONS."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "NO_OPTIONS"
+    }
   },
   {
     "id": "QE-047",
@@ -2265,6 +2530,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2295,6 +2561,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "   ",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2324,7 +2591,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Blank stem.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason BLANK_STEM."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "BLANK_STEM"
+    }
   },
   {
     "id": "QE-048",
@@ -2337,6 +2620,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2367,6 +2651,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2392,7 +2677,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Indistinguishable duplicate option text proposed invalid.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason DUPLICATE_OPTION_CONTENT."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "DUPLICATE_OPTION_CONTENT"
+    }
   },
   {
     "id": "QE-049",
@@ -2405,6 +2706,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2435,6 +2737,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2464,7 +2767,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Explicit nonempty bank scope required.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason MISSING_BANK."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "MISSING_BANK"
+    }
   },
   {
     "id": "QE-050",
@@ -2477,6 +2796,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2507,6 +2827,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2536,7 +2857,23 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Version must be positive.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Annotated invalid side RIGHT, reason INVALID_VERSION."
+      }
+    ],
+    "invalid": {
+      "side": "RIGHT",
+      "reason": "INVALID_VERSION"
+    }
   },
   {
     "id": "QE-051",
@@ -2592,7 +2929,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Stimulus contributes to identity.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "DISPUTED",
+    "dispute": "The stem does not use the stimulus, so the stimulus change does not change the task; semantic DISTINCT is doubtful. QE-094 is a cleaner replacement.",
+    "policyRefs": [
+      "OD10"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      }
+    ]
   },
   {
     "id": "QE-052",
@@ -2695,8 +3043,19 @@
       "semantic": "DISTINCT",
       "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Meaningful child order preserved.",
-    "reviewStatus": "PROPOSED"
+    "rationale": "Child order is significant in v1 representation (D17); the decision does not depend on reading the words \"in sequence\".",
+    "reviewStatus": "PROPOSED",
+    "policyRefs": [
+      "D17"
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Rationale rewritten so the label follows from a deterministic rule.",
+        "previousRationale": "Meaningful child order preserved."
+      }
+    ]
   },
   {
     "id": "QE-054",
@@ -2769,6 +3128,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2795,6 +3155,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "Select a valid answer.",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "b",
@@ -2820,7 +3181,14 @@
       "action": "REVIEW"
     },
     "rationale": "Unknown order semantics; no automatic merge.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   },
   {
     "id": "QE-056",
@@ -2858,7 +3226,14 @@
       "action": "REVIEW"
     },
     "rationale": "Supported math syntax not decided.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Reviewed against QE-029: ½ and 1/2 denote the same value in different syntax, so math representation (1.3) may equate them; 10² and 102 are different values, so QE-029 stays DISTINCT."
+      }
+    ]
   },
   {
     "id": "QE-057",
@@ -2947,6 +3322,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -2977,6 +3353,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
+        "selectionMode": "SINGLE",
         "options": [
           {
             "id": "a",
@@ -3010,6 +3387,13 @@
       "action": "DUPLICATE"
     },
     "rationale": "Topic tags do not affect MCQ identity.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "AI review (claude-opus-5-5), not human-approved",
+        "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
+      }
+    ]
   }
 ]
