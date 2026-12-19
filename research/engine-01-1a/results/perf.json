@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "node": "24.22.2",
+    "v8": "13.6.233.17-node.63",
+    "unicode": "17.0",
+    "icu": "78.3",
+    "platform": "darwin-arm64",
+    "fixtures": {
+      "path": "fixtures/engine-01/1.1/pairs.json",
+      "commit": "0cfa4fd",
+      "count": 59,
+      "sha256": "51d84ee827802d968cc89c25c2246535401a71af12bd469ecbcd3ca777e472b5"
+    },
+    "packages": {
+      "@longsightgroup/qti3-core": "0.13.4"
+    }
+  },
+  "rows": [
+    {
+      "label": "NFC of 1088-code-unit NFD prose",
+      "iterations": 20000,
+      "meanMicros": 1.54
+    },
+    {
+      "label": "qti3 parseQtiXml + validateAssessmentItem (3-option MCQ)",
+      "iterations": 5000,
+      "meanMicros": 31.33
+    }
+  ]
+}

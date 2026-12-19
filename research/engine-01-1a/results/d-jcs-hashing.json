@@ -1,0 +1,488 @@
+{
+  "environment": {
+    "node": "24.22.2",
+    "v8": "13.6.233.17-node.63",
+    "unicode": "17.0",
+    "icu": "78.3",
+    "platform": "darwin-arm64",
+    "fixtures": {
+      "path": "fixtures/engine-01/1.1/pairs.json",
+      "commit": "0cfa4fd",
+      "count": 59,
+      "sha256": "51d84ee827802d968cc89c25c2246535401a71af12bd469ecbcd3ca777e472b5"
+    },
+    "packages": {
+      "canonicalize": "5.1.0",
+      "json-canonicalize": "3.0.1"
+    }
+  },
+  "vectorSource": "https://github.com/cyberphone/json-canonicalization/tree/32a48195b9b20fe67b1795e39e4509f14d860b45/testdata (Apache-2.0)",
+  "vectors": [
+    {
+      "file": "arrays.json",
+      "canonicalize": true,
+      "json-canonicalize": true
+    },
+    {
+      "file": "french.json",
+      "canonicalize": true,
+      "json-canonicalize": true
+    },
+    {
+      "file": "structures.json",
+      "canonicalize": true,
+      "json-canonicalize": true
+    },
+    {
+      "file": "unicode.json",
+      "canonicalize": true,
+      "json-canonicalize": true
+    },
+    {
+      "file": "values.json",
+      "canonicalize": true,
+      "json-canonicalize": true
+    },
+    {
+      "file": "weird.json",
+      "canonicalize": true,
+      "json-canonicalize": true
+    }
+  ],
+  "appendixB": [
+    {
+      "hex": "0000000000000000",
+      "expected": "0",
+      "canonicalize": {
+        "pass": true,
+        "got": "0"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "0"
+      }
+    },
+    {
+      "hex": "8000000000000000",
+      "expected": "0",
+      "canonicalize": {
+        "pass": true,
+        "got": "0"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "0"
+      }
+    },
+    {
+      "hex": "0000000000000001",
+      "expected": "5e-324",
+      "canonicalize": {
+        "pass": true,
+        "got": "5e-324"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "5e-324"
+      }
+    },
+    {
+      "hex": "8000000000000001",
+      "expected": "-5e-324",
+      "canonicalize": {
+        "pass": true,
+        "got": "-5e-324"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "-5e-324"
+      }
+    },
+    {
+      "hex": "7fefffffffffffff",
+      "expected": "1.7976931348623157e+308",
+      "canonicalize": {
+        "pass": true,
+        "got": "1.7976931348623157e+308"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "1.7976931348623157e+308"
+      }
+    },
+    {
+      "hex": "ffefffffffffffff",
+      "expected": "-1.7976931348623157e+308",
+      "canonicalize": {
+        "pass": true,
+        "got": "-1.7976931348623157e+308"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "-1.7976931348623157e+308"
+      }
+    },
+    {
+      "hex": "4340000000000000",
+      "expected": "9007199254740992",
+      "canonicalize": {
+        "pass": true,
+        "got": "9007199254740992"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "9007199254740992"
+      }
+    },
+    {
+      "hex": "c340000000000000",
+      "expected": "-9007199254740992",
+      "canonicalize": {
+        "pass": true,
+        "got": "-9007199254740992"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "-9007199254740992"
+      }
+    },
+    {
+      "hex": "4430000000000000",
+      "expected": "295147905179352830000",
+      "canonicalize": {
+        "pass": true,
+        "got": "295147905179352830000"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "295147905179352830000"
+      }
+    },
+    {
+      "hex": "7fffffffffffffff",
+      "expected": null,
+      "canonicalize": {
+        "pass": true,
+        "got": "throws: NaN is not allowed"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "throws: Non-finite number (NaN) is not permitted in JSON (RFC 8785 §3.2.2.3)"
+      }
+    },
+    {
+      "hex": "7ff0000000000000",
+      "expected": null,
+      "canonicalize": {
+        "pass": true,
+        "got": "throws: Infinity is not allowed"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "throws: Non-finite number (Infinity) is not permitted in JSON (RFC 8785 §3.2.2.3)"
+      }
+    },
+    {
+      "hex": "44b52d02c7e14af5",
+      "expected": "9.999999999999997e+22",
+      "canonicalize": {
+        "pass": true,
+        "got": "9.999999999999997e+22"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "9.999999999999997e+22"
+      }
+    },
+    {
+      "hex": "44b52d02c7e14af6",
+      "expected": "1e+23",
+      "canonicalize": {
+        "pass": true,
+        "got": "1e+23"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "1e+23"
+      }
+    },
+    {
+      "hex": "44b52d02c7e14af7",
+      "expected": "1.0000000000000001e+23",
+      "canonicalize": {
+        "pass": true,
+        "got": "1.0000000000000001e+23"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "1.0000000000000001e+23"
+      }
+    },
+    {
+      "hex": "444b1ae4d6e2ef4e",
+      "expected": "999999999999999700000",
+      "canonicalize": {
+        "pass": true,
+        "got": "999999999999999700000"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "999999999999999700000"
+      }
+    },
+    {
+      "hex": "444b1ae4d6e2ef4f",
+      "expected": "999999999999999900000",
+      "canonicalize": {
+        "pass": true,
+        "got": "999999999999999900000"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "999999999999999900000"
+      }
+    },
+    {
+      "hex": "444b1ae4d6e2ef50",
+      "expected": "1e+21",
+      "canonicalize": {
+        "pass": true,
+        "got": "1e+21"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "1e+21"
+      }
+    },
+    {
+      "hex": "3eb0c6f7a0b5ed8c",
+      "expected": "9.999999999999997e-7",
+      "canonicalize": {
+        "pass": true,
+        "got": "9.999999999999997e-7"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "9.999999999999997e-7"
+      }
+    },
+    {
+      "hex": "3eb0c6f7a0b5ed8d",
+      "expected": "0.000001",
+      "canonicalize": {
+        "pass": true,
+        "got": "0.000001"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "0.000001"
+      }
+    },
+    {
+      "hex": "41b3de4355555553",
+      "expected": "333333333.3333332",
+      "canonicalize": {
+        "pass": true,
+        "got": "333333333.3333332"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "333333333.3333332"
+      }
+    },
+    {
+      "hex": "41b3de4355555554",
+      "expected": "333333333.33333325",
+      "canonicalize": {
+        "pass": true,
+        "got": "333333333.33333325"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "333333333.33333325"
+      }
+    },
+    {
+      "hex": "41b3de4355555555",
+      "expected": "333333333.3333333",
+      "canonicalize": {
+        "pass": true,
+        "got": "333333333.3333333"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "333333333.3333333"
+      }
+    },
+    {
+      "hex": "41b3de4355555556",
+      "expected": "333333333.3333334",
+      "canonicalize": {
+        "pass": true,
+        "got": "333333333.3333334"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "333333333.3333334"
+      }
+    },
+    {
+      "hex": "41b3de4355555557",
+      "expected": "333333333.33333343",
+      "canonicalize": {
+        "pass": true,
+        "got": "333333333.33333343"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "333333333.33333343"
+      }
+    },
+    {
+      "hex": "becbf647612f3696",
+      "expected": "-0.0000033333333333333333",
+      "canonicalize": {
+        "pass": true,
+        "got": "-0.0000033333333333333333"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "-0.0000033333333333333333"
+      }
+    },
+    {
+      "hex": "43143ff3c1cb0959",
+      "expected": "1424953923781206.2",
+      "canonicalize": {
+        "pass": true,
+        "got": "1424953923781206.2"
+      },
+      "json-canonicalize": {
+        "pass": true,
+        "got": "1424953923781206.2"
+      }
+    }
+  ],
+  "appendixBSummary": {
+    "canonicalize": "26/26",
+    "json-canonicalize": "26/26"
+  },
+  "edges": {
+    "undefined object member": {
+      "canonicalize": "{\"a\":1}",
+      "json-canonicalize": "{\"a\":1}"
+    },
+    "undefined array element": {
+      "canonicalize": "[1,null]",
+      "json-canonicalize": "[1,null]"
+    },
+    "lone surrogate string": {
+      "canonicalize": "throws: Lone surrogate is not allowed",
+      "json-canonicalize": "{\"s\":\"a\\ud800\"}"
+    },
+    "lone surrogate key": {
+      "canonicalize": "throws: Lone surrogate is not allowed",
+      "json-canonicalize": "{\"\\udc00\":1}"
+    },
+    "BigInt": {
+      "canonicalize": "throws: Do not know how to serialize a BigInt",
+      "json-canonicalize": "throws: Do not know how to serialize a BigInt"
+    },
+    "Date (toJSON)": {
+      "canonicalize": "{\"d\":\"1970-01-01T00:00:00.000Z\"}",
+      "json-canonicalize": "{\"d\":\"1970-01-01T00:00:00.000Z\"}"
+    },
+    "Map (no enumerable keys)": {
+      "canonicalize": "{\"m\":{}}",
+      "json-canonicalize": "{\"m\":{}}"
+    },
+    "NFD vs NFC strings stay distinct": {
+      "canonicalize": "[\"café\",\"café\"]",
+      "json-canonicalize": "[\"café\",\"café\"]"
+    },
+    "UTF-16 key order (emoji before U+FB33)": {
+      "canonicalize": "{\"😂\":2,\"דּ\":1}",
+      "json-canonicalize": "{\"😂\":2,\"דּ\":1}"
+    }
+  },
+  "fixtureHashes": [
+    {
+      "id": "QE-001",
+      "expectedPrompt": "EXACT",
+      "raw": {
+        "leftCanonical": "{\"body\":\"What is 2 + 3?\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "18583a712fe007fcaca08d1678d1b671d498a6fb3a1b295a0ea97bba967c1991",
+        "rightSha256": "18583a712fe007fcaca08d1678d1b671d498a6fb3a1b295a0ea97bba967c1991",
+        "equal": true
+      },
+      "nfc": {
+        "leftCanonical": "{\"body\":\"What is 2 + 3?\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "18583a712fe007fcaca08d1678d1b671d498a6fb3a1b295a0ea97bba967c1991",
+        "rightSha256": "18583a712fe007fcaca08d1678d1b671d498a6fb3a1b295a0ea97bba967c1991",
+        "equal": true
+      }
+    },
+    {
+      "id": "QE-013",
+      "expectedPrompt": "CANONICAL_EQUIVALENT",
+      "raw": {
+        "leftCanonical": "{\"body\":\"Define café.\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "bfbec06bf89b15383f0028bef67a85c43f954a46b275b85b067e495e576c7ae5",
+        "rightSha256": "6085655ed2390ee129941eff15afbd68f47b88867007d4e5d47597991e96b0eb",
+        "equal": false
+      },
+      "nfc": {
+        "leftCanonical": "{\"body\":\"Define café.\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "bfbec06bf89b15383f0028bef67a85c43f954a46b275b85b067e495e576c7ae5",
+        "rightSha256": "bfbec06bf89b15383f0028bef67a85c43f954a46b275b85b067e495e576c7ae5",
+        "equal": true
+      }
+    },
+    {
+      "id": "QE-029",
+      "expectedPrompt": "DISTINCT",
+      "raw": {
+        "leftCanonical": "{\"body\":\"What is 10²?\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "a7e33d22f5d54c80acd2390a9023641a9428fb0fdb934dd1057a41b6030f4fbe",
+        "rightSha256": "b279d2c869832cdce2c7001eae3a0a75d2f89eca6ce56231d93f6cdb58cde63c",
+        "equal": false
+      },
+      "nfc": {
+        "leftCanonical": "{\"body\":\"What is 10²?\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "a7e33d22f5d54c80acd2390a9023641a9428fb0fdb934dd1057a41b6030f4fbe",
+        "rightSha256": "b279d2c869832cdce2c7001eae3a0a75d2f89eca6ce56231d93f6cdb58cde63c",
+        "equal": false
+      }
+    },
+    {
+      "id": "QE-030",
+      "expectedPrompt": "DISTINCT",
+      "raw": {
+        "leftCanonical": "{\"body\":\"Identify variable a.\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "82912ee37405bfa0c605ff4f86c9a5e9e65ec84ee0f306630092f2f1e35b5c34",
+        "rightSha256": "1e104beef78d3d0d4c872713ad01a4aa3f6ea3368a1ece23e56a8975ce1bd0b8",
+        "equal": false
+      },
+      "nfc": {
+        "leftCanonical": "{\"body\":\"Identify variable a.\",\"type\":\"SHORT_ANSWER\"}",
+        "leftSha256": "82912ee37405bfa0c605ff4f86c9a5e9e65ec84ee0f306630092f2f1e35b5c34",
+        "rightSha256": "1e104beef78d3d0d4c872713ad01a4aa3f6ea3368a1ece23e56a8975ce1bd0b8",
+        "equal": false
+      }
+    }
+  ],
+  "keyOrder": {
+    "canonical": "{\"body\":\"What is 2 + 3?\",\"type\":\"SHORT_ANSWER\"}",
+    "sameAcrossKeyOrder": true,
+    "nodeCryptoSha256": "18583a712fe007fcaca08d1678d1b671d498a6fb3a1b295a0ea97bba967c1991",
+    "webCryptoSha256": "18583a712fe007fcaca08d1678d1b671d498a6fb3a1b295a0ea97bba967c1991",
+    "digestsAgree": true,
+    "shellCheck": "printf '%s' '{\"body\":\"What is 2 + 3?\",\"type\":\"SHORT_ANSWER\"}' | shasum -a 256"
+  },
+  "differentialFixtureMismatches": [],
+  "throughput": {
+    "record": "QE-031.left",
+    "iterations": 50000,
+    "meanMicrosPerCanonicalizeAndSha256": 2.89
+  }
+}
