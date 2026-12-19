@@ -15,7 +15,7 @@ Date: 2026-12-19. Branch: `integration/architecture-freeze`, based on `main` at 
 
 The local branch `feat/01-1-equivalence-policy` (`c16a61d`) and `backup/mixed-1.1-db-design` are superseded and were not used.
 
-## 2. Merge sequence (DG-003, proposed)
+## 2. Merge sequence (DG-003, approved 2026-12-19)
 
 | Order | Branch | Result |
 | --- | --- | --- |
@@ -53,7 +53,8 @@ Local gates are not CI evidence. CI runs on a pull request to `main` and on push
 | Migrations added | None |
 | Production build and image | Build passes; production and Compose smokes pass |
 | Staging effect of a merge | CI on `main` calls `deploy-staging.yml`, which runs `migration:run` against the staging database, then deploys. Expected no-op, but it is a database write step and needs the owner's explicit consent |
-| Open closure findings 1–2 (manual deploy can skip CI; ancestry check not first-parent) | Recorded as "before the next release". The owner decides whether this merge counts as a release |
+| Open closure findings 1–2 (manual deploy can skip CI; ancestry check not first-parent) | Not blocking this merge (DG-004); close before the next runtime-code merge |
+| Owner rulings, 2026-12-19 | One integration pull request (DG-003); draft pull request allowed; consent given to the staging `migration:run` triggered by the approved merge. The merge itself still needs approval |
 
 ## 5. Cross-workstream conflicts
 

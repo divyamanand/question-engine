@@ -33,5 +33,17 @@
 | Why | The branches touch disjoint files and merged without conflicts. One pull request means one CI run and one staging migrate-and-deploy instead of four. Combined state passed format, lint, typecheck, build, 348 tests and both smoke scripts locally. |
 | Alternatives rejected | Four separate pull requests (four staging migration runs and deploys for documentation-only changes); merging before the 1.1 rulings (allowed, because nothing is marked frozen, but 1.2 must not start until the labels are approved). |
 | Depends on | DG-001, DG-002, 1.1 OD13 |
-| Status | PROPOSED 2026-12-19 |
-| Owner | pending review |
+| Status | APPROVED 2026-12-19 |
+| Owner | Project owner, in the integration session |
+
+### DG-004 — Closure-review findings 1–2 do not block the architecture-freeze merge
+
+| Field | Content |
+| --- | --- |
+| Problem | The 00.1 closure review left findings 1 (a manual deploy can skip CI) and 2 (the ancestry check is not first-parent) open "before the next release". The integration merge (DG-003) is the next merge to `main`. |
+| Decision | The integration merge proceeds with both findings open. They must be closed before the next merge that changes runtime code. |
+| Why | The integration changes documentation, fixtures and tests only; `src/` is unchanged. Fixing the workflow now would itself trigger a staging migrate-and-deploy. |
+| Alternatives rejected | Fixing the deploy workflow first (an extra staging run with no benefit to a documentation-only release). |
+| Depends on | DG-003; 00.1.9 closure review findings 1–2 |
+| Status | APPROVED 2026-12-19 |
+| Owner | Project owner, in the integration session |
