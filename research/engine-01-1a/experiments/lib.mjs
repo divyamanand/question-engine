@@ -5,19 +5,21 @@ import { execFileSync } from 'node:child_process';
 const FIXTURES_PATH = 'fixtures/engine-01/1.1/pairs.json';
 const BASELINE = { rev: '0cfa4fd', sha256: '51d84ee827802d968cc89c25c2246535401a71af12bd469ecbcd3ca777e472b5' };
 
-// FIXTURES_REV=<commit> reads the dataset from git (any revision the clone has fetched) instead of the working tree.
-// Either way the bytes must match FIXTURES_SHA256 (default: the 59-pair baseline at 0cfa4fd).
-const FIXTURES_REV = process.env.FIXTURES_REV ?? null;
-const fixturesText = FIXTURES_REV
-  ? execFileSync('git', ['show', `${FIXTURES_REV}:${FIXTURES_PATH}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  : readFileSync(new URL(`../../../${FIXTURES_PATH}`, import.meta.url), 'utf8');
+// The dataset is read from git at FIXTURES_REV (default: the 59-pair baseline at 0cfa4fd), so the harness does not depend
+// on which pairs.json the checkout holds. It needs a clone with that commit (not a shallow one). FIXTURES_FILE reads a
+// file instead. Either way the bytes must match FIXTURES_SHA256 (default: the baseline hash).
+const FIXTURES_FILE = process.env.FIXTURES_FILE ?? null;
+const FIXTURES_REV = FIXTURES_FILE ? null : (process.env.FIXTURES_REV ?? BASELINE.rev);
+const fixturesText = FIXTURES_FILE
+  ? readFileSync(FIXTURES_FILE, 'utf8')
+  : execFileSync('git', ['show', `${FIXTURES_REV}:${FIXTURES_PATH}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 export const pairs = JSON.parse(fixturesText);
 export const FIXTURES_SHA256 = createHash('sha256').update(fixturesText).digest('hex');
 const EXPECTED_FIXTURES_SHA256 = process.env.FIXTURES_SHA256 ?? BASELINE.sha256;
 if (FIXTURES_SHA256 !== EXPECTED_FIXTURES_SHA256) {
   throw new Error(`pairs.json sha256 ${FIXTURES_SHA256} differs from the expected ${EXPECTED_FIXTURES_SHA256}; set FIXTURES_SHA256`);
 }
-const datasetRev = FIXTURES_REV ?? (FIXTURES_SHA256 === BASELINE.sha256 ? BASELINE.rev : 'working-tree');
+const datasetRev = FIXTURES_REV ?? 'file';
 export const RESULTS_DIR = new URL(`../${process.env.RESULTS_DIR ?? 'results'}/`, import.meta.url);
 export const byId = (id) => {
   const pair = pairs.find((p) => p.id === id);

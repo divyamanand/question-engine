@@ -8,7 +8,7 @@ npm ci            # EBADENGINE warnings for ce-latest (Cortex 0.228.0, which wan
 npm run all       # A, B, C, C2, D, E plus timings; rewrites results/*.json
 ```
 
-To run against another fixture revision without checking it out (the clone must have fetched the commit):
+The harness reads the dataset with `git show <commit>:fixtures/engine-01/1.1/pairs.json` (default commit `0cfa4fd`), so it needs a full clone, not a shallow one. To run against another revision:
 
 ```sh
 FIXTURES_REV=<commit> FIXTURES_SHA256=<sha256 of that pairs.json> RESULTS_DIR=results/dataset-<short-commit> npm run all
@@ -18,7 +18,7 @@ FIXTURES_REV=<commit> FIXTURES_SHA256=<sha256 of that pairs.json> RESULTS_DIR=re
 
 | Path | Content |
 | --- | --- |
-| `experiments/lib.mjs` | Fixture loader. It reads `fixtures/engine-01/1.1/pairs.json` (or `git show $FIXTURES_REV:…`) and refuses to run unless the bytes match `FIXTURES_SHA256` (default: the `0cfa4fd` baseline). `RESULTS_DIR` redirects output |
+| `experiments/lib.mjs` | Fixture loader. It reads `pairs.json` from git at `FIXTURES_REV` (default `0cfa4fd`), or from `FIXTURES_FILE`, and refuses to run unless the bytes match `FIXTURES_SHA256` (default: the baseline hash). `RESULTS_DIR` redirects output |
 | `experiments/a-…` to `d-…`, `c2-…`, `e/`, `perf.mjs` | Experiments A–E, math-parser alternatives (C2) and timings |
 | `results/` | Recorded outputs. Timings vary from run to run; everything else is deterministic |
 | `vectors/rfc8785/` | Upstream RFC 8785 test vectors (Apache-2.0, attributed) |
