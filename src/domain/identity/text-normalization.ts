@@ -18,6 +18,21 @@ export type TextNormalizationResult =
   | { readonly ok: false; readonly reason: typeof ILL_FORMED_TEXT };
 
 export function normalizeText(input: TextInput): TextNormalizationResult {
-  void input;
-  throw new Error('normalizeText: not implemented (1.2 RED)');
+  if (input.representationVersion !== REPRESENTATION_VERSION) {
+    throw new RangeError(`Unsupported representation version: ${input.representationVersion}`);
+  }
+  if (input.kind !== 'PROSE' && input.kind !== 'CODE' && input.kind !== 'UNDECLARED') {
+    throw new TypeError(`Unknown text kind: ${String(input.kind)}`);
+  }
+  if (!input.text.isWellFormed()) {
+    return Object.freeze({ ok: false, reason: ILL_FORMED_TEXT });
+  }
+  let text = input.text.normalize('NFC').replace(/\r\n?/g, '\n');
+  if (input.kind === 'PROSE') {
+    text = text
+      .replace(/[ \t]+/g, ' ')
+      .replace(/^ /, '')
+      .replace(/ $/, '');
+  }
+  return Object.freeze({ ok: true, text });
 }
