@@ -1,0 +1,4465 @@
+[
+  {
+    "id": "MN-001",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Solve x > 3."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Solve x < 3."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-019"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-019 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-002",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 2 + 3?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 4 + 5?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-020"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-020 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-003",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Evaluate 2*(3+4)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Evaluate 2*3+4."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-021"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-021 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-004",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Evaluate 2-3."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Evaluate 2+3."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-022"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-022 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-005",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Print `foo`.",
+        "bodyKind": "CODE"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Print `Foo`.",
+        "bodyKind": "CODE"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-024"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-024 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-006",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 10²?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 102?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-029"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-029 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-007",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Evaluate ½ + ½."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "Evaluate 1/2 + 1/2."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-056"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-056 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-008",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 2+3?",
+        "bodyKind": "PROSE"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 2 + 3?",
+        "bodyKind": "PROSE"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-079"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-079 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-009",
+    "category": "c1-compatibility",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 2 + 3?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "body": "What is 3 + 2?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "FROZEN",
+      "ref": "QE-080"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No mathMarkup, so the c_2 text form equals the c_1 form (R-2) and the frozen QE-080 label carries over unchanged.",
+    "decisionRefs": [
+      "MD01",
+      "MD02"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-010",
+    "category": "baseline",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "EXACT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "EXACT"
+    },
+    "rationale": "Identical declared records.",
+    "decisionRefs": [
+      "MD03"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-011",
+    "category": "baseline",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is two plus three?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is two  plus three?"
+      }
+    },
+    "c1": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Declared text with no span is one PROSE segment; T3 collapses the run.",
+    "decisionRefs": [
+      "MD03",
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-012",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2 + 3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Whitespace between tokens inside a span is removed; token boundaries are unchanged (N1). The declared counterpart of QE-079.",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED",
+    "relatedFrozen": [
+      "QE-079"
+    ]
+  },
+  {
+    "id": "MN-013",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(3+2\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Commutative reordering is never canonical (MD06). The declared counterpart of QE-080.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED",
+    "relatedFrozen": [
+      "QE-080"
+    ]
+  },
+  {
+    "id": "MN-014",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2+3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(5\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Evaluation is never canonical: \"evaluate 2+3\" and \"evaluate 5\" are different tasks.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-015",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2 \\times 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2 × 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\times` and U+00D7 are enumerated spellings of `times` (N3).",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-016",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2 \\times 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2 * 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "`*` is its own symbol, not a spelling of `times`; different glyphs are not unified (MD06).",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-017",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2\\times3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2\\cdot3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "`times` and `cdot` are different symbols; for vectors they are different operations.",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-018",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(8 \\div 2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(8 ÷ 2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\div` and U+00F7 are spellings of `div` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-019",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(8 \\div 2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(8/2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Division sign and slash are different symbols.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-020",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(3 - 1\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(3 − 1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Hyphen-minus and U+2212 MINUS SIGN are spellings of `minus` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-021",
+    "category": "arithmetic",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(0.5\\) as a fraction."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(.5\\) as a fraction."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Numeral formats are not rewritten: `.5` is SYM `.` then NUM `5`.",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-022",
+    "category": "algebra",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(x + x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(2x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Algebraic equivalence is never canonical; the left side is the task of collecting like terms.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-023",
+    "category": "algebra",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(2x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(2 x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "NUM 2 and LETTER x are separate tokens with or without the space (N1); no operator is inserted.",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-024",
+    "category": "algebra",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(2x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(2 \\cdot x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Implicit multiplication is never rewritten to an explicit operator (MD06).",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-025",
+    "category": "algebra",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(a(b+c)\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(ab+ac\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Distribution is algebraic equivalence.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-026",
+    "category": "algebra",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(x+0\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Identity-element simplification erases the task (1.1A Exp. C).",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-027",
+    "category": "algebra",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(-(-x)\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Double negation is simplification.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-028",
+    "category": "fractions",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}+\\frac{1}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac {1} {2} + \\frac {1} {4}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Whitespace between a command and its brace groups is removed (N1).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-029",
+    "category": "fractions",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}+\\frac{1}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(1/2+1/4\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Stacked fraction and slash are different notations (`1/2x` is ambiguous); not unified.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-030",
+    "category": "fractions",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\frac{2}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Reducing a fraction is the task itself.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-031",
+    "category": "fractions",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(½ + ½\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\frac{1}{2}+\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "`½` is not in MN-1 (vulgar fractions deferred), so the left span is OPAQUE. The declared counterpart of QE-056.",
+    "decisionRefs": [
+      "MD06",
+      "MD08"
+    ],
+    "reviewStatus": "PROPOSED",
+    "relatedFrozen": [
+      "QE-056"
+    ]
+  },
+  {
+    "id": "MN-032",
+    "category": "fractions",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_COMMAND_ARGUMENT"
+        }
+      ]
+    },
+    "rationale": "`\\frac12` is valid LaTeX outside the MN-1 grammar, so the left span is OPAQUE (MD14 stage 4).",
+    "decisionRefs": [
+      "MD13",
+      "MD14",
+      "MD08"
+    ],
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "LEFT",
+            "reason": "MALFORMED_MATH",
+            "code": "MISSING_COMMAND_ARGUMENT"
+          }
+        },
+        "previousRationale": "Every token is supported, so the grammar applies: `\\frac` needs two brace groups (MD14 stage 3)."
+      }
+    ]
+  },
+  {
+    "id": "MN-033",
+    "category": "fractions",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\dfrac{1}{2}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "`\\dfrac` is not in MN-1, so the left span is OPAQUE; no alias to `\\frac`.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-034",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{2}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Braces around a single-token exponent are redundant (N2).",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-035",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(e^{\\pi}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(e^\\pi\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "A symbol command is a single-token exponent (N2).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-036",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(x^{12}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(x^12\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_MULTI_DIGIT_SCRIPT"
+        }
+      ]
+    },
+    "rationale": "`x^12` is valid LaTeX (read as x¹ then 2) outside the MN-1 grammar, so the right span is OPAQUE rather than guessed.",
+    "decisionRefs": [
+      "MD13",
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "RIGHT",
+            "reason": "MALFORMED_MATH",
+            "code": "AMBIGUOUS_SCRIPT_ARGUMENT"
+          }
+        },
+        "previousRationale": "An unbraced multi-digit exponent is ambiguous (LaTeX reads x¹2); rejected rather than guessed."
+      }
+    ]
+  },
+  {
+    "id": "MN-037",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x²\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "Unicode superscripts are deferred (MD06), so the right span is OPAQUE.",
+    "decisionRefs": [
+      "MD06",
+      "MD08"
+    ],
+    "reviewStatus": "PROPOSED",
+    "relatedFrozen": [
+      "QE-029"
+    ]
+  },
+  {
+    "id": "MN-038",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find \\(x_{1}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find \\(x_1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Brace removal is approved for exponents only; subscript braces are kept.",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-039",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(x^{2+1}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(x^{3}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "No evaluation inside exponents.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-040",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(x^{-1}\\) as a fraction."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(x^-1\\) as a fraction."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNSUPPORTED_SCRIPT_ARGUMENT"
+        }
+      ]
+    },
+    "rationale": "`x^-1` is valid LaTeX but `-` is not an MN-1 script argument, so the right span is OPAQUE.",
+    "decisionRefs": [
+      "MD13",
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "RIGHT",
+            "reason": "MALFORMED_MATH",
+            "code": "MISSING_SCRIPT_ARGUMENT"
+          }
+        },
+        "previousRationale": "`-` is not a script argument; braces are required."
+      }
+    ]
+  },
+  {
+    "id": "MN-041",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Read \\(x_1^2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Read \\(x^2_1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Script order is kept; not in MN-1.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-042",
+    "category": "exponents",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{{2}}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "N2 removes only the script's own braces; an inner group stays.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-043",
+    "category": "precedence",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2\\times(3+4)\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2\\times3+4\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Grouping changes the result. The declared counterpart of QE-021.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED",
+    "relatedFrozen": [
+      "QE-021"
+    ]
+  },
+  {
+    "id": "MN-044",
+    "category": "precedence",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\((2+3)+4\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2+3+4\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Associative regrouping is never canonical; visible parentheses may be the point.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-045",
+    "category": "precedence",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\((2)+3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2+3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Redundant parentheses are not removed.",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-046",
+    "category": "precedence",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(( 2 + 3 ) \\times 4\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\((2+3)\\times4\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Only whitespace differs (N1).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-047",
+    "category": "precedence",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(-2^2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\((-2)^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Precedence of unary minus and power changes the value.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-048",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x > 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(3 < x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Rewriting an inequality is not notation (1.1A Exp. C).",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-049",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x \\le 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x \\leq 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\le` and `\\leq` are spellings of `le` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-050",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x ≤ 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x \\le 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "U+2264 is a spelling of `le` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-051",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x <= 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x \\le 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "`<=` is two SYM tokens; ASCII digraphs are not mapped.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-052",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x = 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(3 = x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Sides of an equation are not swapped.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-053",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(2x+1=7\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(2x + 1 = 7\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Only whitespace differs (N1).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-054",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x \\ne 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x ≠ 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\ne` and U+2260 are spellings of `ne` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-055",
+    "category": "equations",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x > 3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x < 3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Relational operator must survive. The declared counterpart of QE-019.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED",
+    "relatedFrozen": [
+      "QE-019"
+    ]
+  },
+  {
+    "id": "MN-056",
+    "category": "symbols",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find the area \\(\\pi r^2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find the area \\(π r^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\pi` and U+03C0 are spellings of `pi` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-057",
+    "category": "symbols",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Define \\(\\mu\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Define \\(µ\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "U+00B5 MICRO SIGN is not U+03BC; NFC keeps them apart and µ is not in MN-1, so the right span is OPAQUE.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-058",
+    "category": "symbols",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x = \\pm 2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(x = ± 2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "U+00B1 is a spelling of `pm` (N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-059",
+    "category": "symbols",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Define \\(\\epsilon\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Define \\(ε\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "`\\epsilon` has no Unicode spelling in MN-1 (ϵ vs ε are confusable), so the right span is OPAQUE.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-060",
+    "category": "symbols",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2·3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(2\\cdot3\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "U+00B7 MIDDLE DOT is not in MN-1 (only U+22C5), so the left span is OPAQUE.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-061",
+    "category": "symbols",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Graph \\((0, \\infty)\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Graph \\((0,∞)\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "U+221E is a spelling of `infty`; whitespace removed (N1, N3).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-062",
+    "category": "latex",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\sqrt{8}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(2\\sqrt{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Surd simplification is the task (1.1A Exp. C).",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-063",
+    "category": "latex",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt[3]{8}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt[3] {8}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Whitespace only (N1); `\\sqrt` with an index is supported.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-064",
+    "category": "latex",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\(\\left(x\\right)=1\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Solve \\((x)=1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "`\\left` and `\\right` are not in MN-1, so the left span is OPAQUE.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-065",
+    "category": "latex",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(1\\,000\\) in words."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(1000\\) in words."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CONTROL_SYMBOL"
+        }
+      ]
+    },
+    "rationale": "Spacing commands are not in MN-1, so the left span is OPAQUE.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-066",
+    "category": "latex",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\alpha b\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\alphab\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "The space ends the control word; `\\alphab` is an unknown command, so the right span is OPAQUE (N1 keeps token boundaries).",
+    "decisionRefs": [
+      "MD12",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-067",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\) ?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Prose next to a span is not trimmed per fragment (MD10).",
+    "decisionRefs": [
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-068",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What  is \\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "T3 collapses runs inside a prose segment.",
+    "decisionRefs": [
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-069",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "  What is \\(2+3\\)?  "
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "T3 trims the two ends of the whole text.",
+    "decisionRefs": [
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-070",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is\\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "A missing space before a span is meaningful prose.",
+    "decisionRefs": [
+      "MD10",
+      "MD11"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-071",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "EXACT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "`mathMarkup` is part of prompt identity (R-4): the right side is plain text with backslashes.",
+    "decisionRefs": [
+      "MD03"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-072",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "The ticket costs $5 and \\(x+1\\) people go."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "The ticket costs $5 and \\(x + 1\\) people go."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`$` is ordinary prose; only the span is normalized.",
+    "decisionRefs": [
+      "MD03",
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-073",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "If \\(a=1\\) and \\(b=2\\), find \\(a+b\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "If \\(a = 1\\) and \\(b = 2\\), find \\(a + b\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Each span is normalized independently.",
+    "decisionRefs": [
+      "MD10",
+      "MD11"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-074",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compare \\(x\\) and \\(\\int f\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compare \\(x \\) and \\(\\int f\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "The supported span is normalized; the identical OPAQUE span is unchanged.",
+    "decisionRefs": [
+      "MD08",
+      "MD11"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-075",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+\r\n3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "T2 turns CRLF into LF, then LF is whitespace inside the span (N1).",
+    "decisionRefs": [
+      "MD10",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-076",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Define \\(é\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Define \\(é\\)."
+      }
+    },
+    "c1": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "T1 (NFC) runs before segmentation; both spans become the same OPAQUE source (é is not in MN-1).",
+    "decisionRefs": [
+      "MD08",
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-077",
+    "category": "escaping",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Use the path C:\\\\temp and \\(x+1\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Use the path C:\\\\temp and \\(x + 1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\\\` is a literal backslash in prose; the span is normalized.",
+    "decisionRefs": [
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-078",
+    "category": "escaping",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Use the path C:\\temp and \\(x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Use the path C:\\\\temp and \\(x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "INVALID_ESCAPE"
+      }
+    },
+    "rationale": "A backslash in declared prose must be `\\\\` or `\\(`.",
+    "decisionRefs": [
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-079",
+    "category": "escaping",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Type \\\\( literally, then solve \\(x=1\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Type \\\\( literally, then solve \\(x = 1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "`\\\\(` is a literal backslash followed by `(`, not a span.",
+    "decisionRefs": [
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-080",
+    "category": "escaping",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Display \\[x\\] here."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Display \\(x\\) here."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "INVALID_ESCAPE"
+      }
+    },
+    "rationale": "Display math is not supported; `\\[` is an invalid escape rather than silent text.",
+    "decisionRefs": [
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-081",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "UNTERMINATED_SPAN"
+      }
+    },
+    "rationale": "Span opened and never closed.",
+    "decisionRefs": [
+      "MD07",
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-082",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is 2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "UNMATCHED_CLOSE"
+      }
+    },
+    "rationale": "Close delimiter with no open span.",
+    "decisionRefs": [
+      "MD07",
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-083",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Is \\(a \\(b\\) c\\) true?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Is \\(a b c\\) true?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "NESTED_SPAN"
+      }
+    },
+    "rationale": "Spans do not nest.",
+    "decisionRefs": [
+      "MD07",
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-084",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\( \\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "BOTH",
+        "reason": "MALFORMED_MATH",
+        "code": "EMPTY_SPAN"
+      }
+    },
+    "rationale": "Empty and whitespace-only spans are both malformed.",
+    "decisionRefs": [
+      "MD07",
+      "MD12"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-085",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "UNBALANCED_BRACE"
+      }
+    },
+    "rationale": "The span closes inside an open group (MD14 stage 1).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-086",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_SCRIPT_ARGUMENT"
+      }
+    },
+    "rationale": "Supported construct with no argument.",
+    "decisionRefs": [
+      "MD07",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-087",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2^3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^{2^3}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "DOUBLE_SCRIPT"
+      }
+    },
+    "rationale": "LaTeX rejects a double superscript; so does MN-1.",
+    "decisionRefs": [
+      "MD07",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-088",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(^2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "MISSING_SCRIPT_BASE"
+        }
+      ]
+    },
+    "rationale": "A script with no base is valid LaTeX outside the MN-1 grammar, so the left span is OPAQUE.",
+    "decisionRefs": [
+      "MD13",
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "LEFT",
+            "reason": "MALFORMED_MATH",
+            "code": "MISSING_SCRIPT_BASE"
+          }
+        },
+        "previousRationale": "A script needs a preceding atom."
+      }
+    ]
+  },
+  {
+    "id": "MN-089",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({}+1\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "EMPTY_GROUP"
+        }
+      ]
+    },
+    "rationale": "An empty group is valid LaTeX outside the MN-1 grammar, so the left span is OPAQUE.",
+    "decisionRefs": [
+      "MD13",
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "LEFT",
+            "reason": "MALFORMED_MATH",
+            "code": "EMPTY_GROUP"
+          }
+        },
+        "previousRationale": "Empty groups are not in MN-1 grammar."
+      }
+    ]
+  },
+  {
+    "id": "MN-090",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^\\)."
+      }
+    },
+    "c1": {
+      "prompt": "EXACT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "BOTH",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_SCRIPT_ARGUMENT"
+      }
+    },
+    "rationale": "Identical but invalid records are never compared (policy §5).",
+    "decisionRefs": [
+      "MD07"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-091",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\int x^\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\int x^{}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "Both spans contain `\\int`, so the lexicon stage makes them OPAQUE before the grammar runs (MD14); their sources differ.",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-092",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\int x \\, dx\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\int x\\,dx\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "OPAQUE spans are verbatim: no partial whitespace normalization.",
+    "decisionRefs": [
+      "MD08"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-093",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\int_0^1 x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\int_0^1 x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "EXACT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "EXACT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "Identical OPAQUE spans.",
+    "decisionRefs": [
+      "MD08"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-094",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(50\\%\\) of 8?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(50%\\) of 8?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CONTROL_SYMBOL"
+        },
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
+    },
+    "rationale": "Both spans are OPAQUE (`\\%` and `%` are not in MN-1) and differ.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-095",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find \\(\\text{area} = 2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find \\(\\text{area}=2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "`\\text` is not in MN-1; OPAQUE spans are not partly normalized.",
+    "decisionRefs": [
+      "MD08"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-096",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sin x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(sin x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    "rationale": "`\\sin` is not in MN-1 (left OPAQUE); the right side is the letters s, i, n, x.",
+    "decisionRefs": [
+      "MD08",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-097",
+    "category": "ambiguous",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(1 2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Write \\(12\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Whitespace that separates two numbers is a token boundary (N1).",
+    "decisionRefs": [
+      "MD06",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-098",
+    "category": "ambiguous",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(1/2x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\frac{1}{2x}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "`1/2x` has no agreed precedence; slash is never unified with a fraction.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-099",
+    "category": "ambiguous",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(1/2x\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\frac{1}{2}x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "As above, for the other reading.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-100",
+    "category": "ambiguous",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Graph \\((0,1]\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Graph \\((0, 1]\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Parentheses and brackets are not balanced, so half-open intervals are valid; whitespace only (N1).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-101",
+    "category": "educational",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2^3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(8\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Same answer, different task.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-102",
+    "category": "educational",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\((x+1)^2\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Factor \\(x^2+2x+1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Inverse tasks on equal expressions.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-103",
+    "category": "educational",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt{16}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(2^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Both answers are 4; the skills differ.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-104",
+    "category": "educational",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\frac{6}{8}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Simplify \\(\\frac{3}{4}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "The right side is already simplified; a different task.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-105",
+    "category": "options",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which equals \\(6\\)?",
+        "options": [
+          "\\(2 \\times 3\\)",
+          "\\(3+4\\)"
+        ]
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which equals \\(6\\)?",
+        "options": [
+          "\\(2\\times3\\)",
+          "\\(3 + 4\\)"
+        ]
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Spans in option text are normalized under the prompt's declaration (MD04).",
+    "decisionRefs": [
+      "MD04",
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-106",
+    "category": "options",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which equals \\(6\\)?",
+        "options": [
+          "\\(2 \\times 3\\)",
+          "7"
+        ]
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which equals \\(6\\)?",
+        "options": [
+          "\\(2 * 3\\)",
+          "7"
+        ]
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "`*` is not `times`.",
+    "decisionRefs": [
+      "MD04",
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-107",
+    "category": "options",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which is nearest?",
+        "options": [
+          "about  \\(5\\)",
+          "7"
+        ]
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which is nearest?",
+        "options": [
+          "about \\(5\\)",
+          "7"
+        ]
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Option text has no kind (D12): prose outside spans gets T1 + T2 only.",
+    "decisionRefs": [
+      "MD04",
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-108",
+    "category": "options",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which equals \\(5\\)?",
+        "options": [
+          "\\(5",
+          "6"
+        ]
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Which equals \\(5\\)?",
+        "options": [
+          "\\(5\\)",
+          "6"
+        ]
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "UNTERMINATED_SPAN"
+      }
+    },
+    "rationale": "Option text is validated like the stem.",
+    "decisionRefs": [
+      "MD04",
+      "MD07"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-109",
+    "category": "code",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "CODE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "print(\"\\(x\\)\")"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "CODE",
+        "body": "print(\"\\(x\\)\")"
+      }
+    },
+    "c1": {
+      "prompt": "EXACT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MATH_MARKUP_NOT_PROSE"
+      }
+    },
+    "rationale": "Code is never read as math (MD15).",
+    "decisionRefs": [
+      "MD04",
+      "MD15"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-110",
+    "category": "code",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2 + 3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "BOTH",
+        "reason": "MATH_MARKUP_NOT_PROSE"
+      }
+    },
+    "rationale": "An undeclared stem may be code (OD17), so markup requires PROSE.",
+    "decisionRefs": [
+      "MD15"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-111",
+    "category": "code",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "CODE",
+        "body": "print(\"\\(x\\)\")"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "CODE",
+        "body": "print(\"\\( x \\)\")"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Without markup, code keeps T1 + T2 only, as under c_1.",
+    "decisionRefs": [
+      "MD01",
+      "MD15"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-112",
+    "category": "cross-version",
+    "left": {
+      "representationVersion": 1,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "body": "What is \\(2 + 3\\)?"
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "What is \\(2+3\\)?"
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "UNRESOLVED"
+    },
+    "rationale": "A stored c_1 record against a c_2 candidate is REVIEW (OD09) until the 1.9 upgrade, which is not authorized (MD01).",
+    "decisionRefs": [
+      "MD01"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-113",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "\\(x\\) is positive."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "\\(x\\)is positive."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "A text that starts with a span: the following prose keeps its leading space (MD10).",
+    "decisionRefs": [
+      "MD10",
+      "MD11"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-114",
+    "category": "mixed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find \\(x\\)  "
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Find \\(x\\)"
+      }
+    },
+    "c1": {
+      "prompt": "CANONICAL_EQUIVALENT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Trailing whitespace after a final span is the end of the text and is trimmed (MD10).",
+    "decisionRefs": [
+      "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-115",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_COMMAND_ARGUMENT"
+      }
+    },
+    "rationale": "`\\frac` reaches the end of the span after one argument: a genuinely incomplete supported construct (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-116",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\sqrt[3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\sqrt[3]{8}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_COMMAND_ARGUMENT"
+      }
+    },
+    "rationale": "An unclosed `\\sqrt` index counts as a missing argument (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-117",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({x_}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({x_1}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_SCRIPT_ARGUMENT"
+      }
+    },
+    "rationale": "`_` followed by `}` has no argument (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-118",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12 + x^\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12 + x^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_SCRIPT_ARGUMENT"
+      },
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_COMMAND_ARGUMENT"
+        }
+      ]
+    },
+    "rationale": "Stage 3 precedes stage 4: a genuine error is not hidden by the OPAQUE classification of `\\frac12`. The right span is OPAQUE.",
+    "decisionRefs": [
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-119",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2_1^3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2_1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "DOUBLE_SCRIPT"
+      }
+    },
+    "rationale": "Two superscripts on one base (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-120",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({{{{x}}}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({{{{x}}}}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "UNBALANCED_BRACE"
+      }
+    },
+    "rationale": "Deep nesting with one missing close brace (stage 1).",
+    "decisionRefs": [
+      "MD12",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-121",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt[]{x}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt{x}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "EMPTY_SQRT_INDEX"
+        }
+      ]
+    },
+    "rationale": "An empty index is valid LaTeX outside the MN-1 grammar: OPAQUE, not INVALID.",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-122",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(x^{}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "EMPTY_GROUP"
+        }
+      ]
+    },
+    "rationale": "An empty group is valid LaTeX outside the MN-1 grammar: OPAQUE.",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-123",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac 1 2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_COMMAND_ARGUMENT"
+        }
+      ]
+    },
+    "rationale": "Both spans are OPAQUE and compared verbatim; whitespace inside an OPAQUE span is not normalized (MD08).",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-124",
+    "category": "nesting",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{{{{{{{{2}}}}}}}}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{ { { { { { { {2} } } } } } } }\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Deeply nested groups: whitespace only (N1); N2 removes only the script's own braces.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-125",
+    "category": "nesting",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{\\frac{\\frac{1}{2}}{3}}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{ \\frac{ \\frac{1}{2} }{3} }{4}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Nested supported commands: whitespace only (N1).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-126",
+    "category": "nesting",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{\\frac{\\frac{1}{2}}{3}}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{\\frac{2}{\\frac{3}{4}}}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Nesting structure is preserved; no regrouping.",
+    "decisionRefs": [
+      "MD06"
+    ],
+    "reviewStatus": "PROPOSED"
+  }
+]
