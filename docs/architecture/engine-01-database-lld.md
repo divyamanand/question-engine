@@ -2,6 +2,8 @@
 
 Status: PROPOSED for master architecture review, 2026-12-19. Branch `design/01-question-database`, base `0cfa4fd`. This document specifies; it implements nothing. No table, entity or migration exists, and nothing here may be applied to any database before 1.8 is approved. The high-level design, research and trade-offs are in [engine-01-database-hld.md](engine-01-database-hld.md). Decisions are nodes `E1-DB-0xx` in [the Decision Graph](../decisions/engine-01-database.md).
 
+References such as `1.1 D07` cite the 1.1 policy and fixtures as of commit `0cfa4fd`. A revision of 1.1 is in progress; renumbered or changed rules must be re-mapped here before approval.
+
 Tags used below:
 
 | Tag | Meaning |
@@ -138,7 +140,7 @@ CREATE TABLE question_revision (
   revision_no             integer     NOT NULL CHECK (revision_no >= 1),
   parent_revision_id      uuid,
   change_kind             text        NOT NULL CHECK (change_kind IN ('CREATED','CONTENT_CHANGED','ANSWER_CORRECTED')),
-  question_type           text        NOT NULL CHECK (question_type IN ('MCQ')),        -- [1.1 MCQ-first]
+  question_type           text        NOT NULL CHECK (question_type ~ '^[A-Z][A-Z0-9_]{0,39}$'), -- admitted types: Zod [1.1 MCQ-first]
   content_schema_version  smallint    NOT NULL CHECK (content_schema_version > 0),
   prompt                  jsonb       NOT NULL CHECK (jsonb_typeof(prompt) = 'object'),
   solution                jsonb                CHECK (solution IS NULL OR jsonb_typeof(solution) = 'object'),
@@ -164,7 +166,7 @@ CREATE INDEX question_revision_copied_from_ix ON question_revision (copied_from_
   WHERE copied_from_revision_id IS NOT NULL;
 
 -- Closes the entry -> current revision cycle. Checked at commit, so an entry and its first revision
--- can be inserted in either order inside one transaction.
+-- can be inserted first, pointing at the revision id it is about to insert (revision.entry_id -> entry is immediate).
 ALTER TABLE question_entry
   ADD CONSTRAINT question_entry_current_fk FOREIGN KEY (id, current_revision_id)
   REFERENCES question_revision (entry_id, id) DEFERRABLE INITIALLY DEFERRED;
@@ -258,9 +260,10 @@ No GIN index on JSONB is proposed: Engine 01 never searches inside payloads. Ful
 
 ## 4. Privileges (immutability)
 
-00.1.8 grants `qe_app` `SELECT, INSERT, UPDATE, DELETE` on every table by default privileges. The 1.8 migration must narrow that per table (E1-DB-009):
+00.1.8 grants `qe_app` `SELECT, INSERT, UPDATE, DELETE` on every table by default privileges. The 1.8 migration must narrow that per table (E1-DB-009). `qe_app` exists on staging only; local Compose and the test containers do not create it, so the grants run in a guarded block, and the integration tests create `qe_app` before migrating so DB-S14 and DB-S15 exercise them. A CI check on staging (`has_table_privilege`) confirms the block did not silently skip.
 
 ```sql
+-- Inside: DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'qe_app') THEN ... END IF; END $$;
 REVOKE ALL ON question_bank, identity_policy, question_entry, question_revision,
               revision_identity, question_identity_registry FROM qe_app;
 
@@ -389,8 +392,11 @@ sequenceDiagram
   S->>DB: INSERT revision n+1 and its revision_identity rows
   S->>DB: UPDATE question_entry SET current_revision_id
   S->>DB: SAVEPOINT move
-  S->>DB: UPDATE registry SET prompt_fingerprint = new, revision_id = new WHERE entry_id, policy
-  alt 23505 on question_identity_registry_pk
+  S->>DB: UPDATE registry SET prompt_fingerprint = new, revision_id = new WHERE entry_id, ADMITTING policy
+  opt a BACKFILLING policy exists
+    S->>DB: same UPDATE for it if the entry has a row, else INSERT ... ON CONFLICT (pk) DO NOTHING
+  end
+  alt 23505 on question_identity_registry_pk (either policy)
     S->>DB: ROLLBACK TO SAVEPOINT move, ROLLBACK
     S->>DB: read the entry that owns the new fingerprint
     S-->>S: classify → DUPLICATE / ANSWER_CONFLICT / INCOMPLETE / OFFER_RESTORE (no revision written)
@@ -399,6 +405,8 @@ sequenceDiagram
     S-->>S: REVISED
   end
 ```
+
+A collision under the BACKFILLING policy alone also rejects the change, with outcome `REVIEW`. It cannot be logged and ignored: the entry's old row for that policy would still name the previous revision, and the deferred current-revision FK would fail at commit; `qe_app` has no `DELETE` to drop it. Such an edit is exactly the kind of collision the owner must resolve before cut-over anyway. If the entry had no row for that policy (it collided during backfill), the insert simply leaves it in the collision report.
 
 Rejecting the whole change on collision is the proposed default: the editor learns that the edited question now equals another entry. Merging two entries is out of scope `[OPEN U5]`.
 
@@ -433,6 +441,7 @@ sequenceDiagram
   O->>DB: exclusive policy gate, then UPDATE v2 SET state='BACKFILLING'
   Note over W,DB: from now on every write also computes v2 identity and v2 registry rows (dual write), v1 still decides outcomes
   loop batches of current revisions, each its own short transaction
+    O->>DB: SELECT batch entries FOR UPDATE (so no edit moves current_revision_id mid-batch)
     O->>DB: INSERT revision_identity (v2) ON CONFLICT (revision_id, policy_version) DO NOTHING
     O->>DB: INSERT registry (v2) ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING entry_id
     O->>O: entries with no row returned → collision report
@@ -446,7 +455,7 @@ sequenceDiagram
 
 The old policy's registry rows are deleted in the cut-over transaction, not later: the registry FK to the entry's current revision would otherwise block the next edit of every entry, because writers stop maintaining retired-policy rows. Old `revision_identity` rows stay.
 
-Two entries that were distinct under v1 can be equal under v2 (a wider canonicalization). The backfill reports them; it never merges, deletes or fails the migration. Cut-over is blocked until every collision is resolved by an owner decision (archive one, edit one, or keep v1) `[OPEN U6]`. A dual-write collision on v2 during backfill is logged and added to the report; it does not change the v1 outcome. Historical revisions get v2 identities only if a reader needs them; nothing requires it.
+Two entries that were distinct under v1 can be equal under v2 (a wider canonicalization). The backfill reports them; it never merges, deletes or fails the migration. Cut-over is blocked until every collision is resolved by an owner decision (archive one, edit one, or keep v1) `[OPEN U6]`. During backfill, a new admission whose v2 key is taken still gets its v1 outcome; its missing v2 row goes into the report. A content change that collides under v2 is rejected as `REVIEW` (§5.6). Historical revisions get v2 identities only if a reader needs them; nothing requires it.
 
 ## 6. TypeORM mapping
 
@@ -593,7 +602,9 @@ Each uses two separate connections (two `pg` clients, not one pool that could se
 | DB-P01 | Backfill v2 with no new collisions | Every entry has a v2 row; v1 rows unchanged; cut-over succeeds |
 | DB-P02 | Two entries distinct under v1, equal under v2 | Both stay; collision reported; cut-over refused |
 | DB-P03 | Backfill run twice | Idempotent |
-| DB-P04 | Write during `BACKFILLING` | Dual identity and registry rows; v1 decides the outcome |
+| DB-P04 | Admission during `BACKFILLING` | Dual identity and registry rows; v1 decides the outcome; a v2-only collision leaves no v2 row and appears in the report |
+| DB-P06 | Content change during `BACKFILLING` that collides only under v2 | `REVIEW`; no revision written; commit never reaches a 23503 |
+| DB-P07 | Edit racing a backfill batch on the same entry | Serialized by the entry lock; the batch identity matches the committed current revision |
 | DB-P05 | Invariant query after cut-over | Zero entries without a registry row for the admitting policy |
 
 ## 9. Known limits of this design
@@ -602,6 +613,7 @@ Each uses two separate connections (two `pg` clients, not one pool that could se
 | --- | --- | --- |
 | "Every entry has an admitting-policy registry row" is not declarative | A bug could create an entry outside the registry | Created in the same transaction; DB-P05 invariant query in tests and in the cut-over runbook |
 | `ANSWER_CORRECTED` keeping the prompt is a service rule | A bug could mislabel a content change | DB-B08; the registry FK still keeps uniqueness correct, only the label would be wrong |
+| Cut-over holds the exclusive policy gate while it deletes the old policy's registry rows | All writers wait, and return `BUSY` after `statement_timeout`, for that window | Run in a quiet period; the operator command raises `DB_QUERY_TIMEOUT_MS` for itself (00.1.3), not for the application |
 | Waiting writers hold a pool connection | Under a burst of equal prompts, waits consume the default pool of 5 | Short transactions; `BUSY` after `statement_timeout`; measure in DB-C09 before choosing limits |
 | JSONB shape is not checked by the database | A bad writer could store an invalid payload | Single adapter writes; Zod on write and read; `content_schema_version` |
 | No merge of two entries | Collisions after edits or policy upgrades need a human | Explicit report; merge is `[OPEN U5]` |

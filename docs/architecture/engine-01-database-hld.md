@@ -2,6 +2,8 @@
 
 Status: PROPOSED for master architecture review, 2026-12-19. Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
 
+References such as `1.1 D07` cite the 1.1 policy and fixtures as of commit `0cfa4fd`. A revision of 1.1 is in progress; renumbered or changed rules must be re-mapped here before approval.
+
 Inputs read: [product charter](../product-charter.md), [1.1 equivalence policy](../engine-01/1.1-equivalence-policy.md) and its 59 fixture pairs, [00.1.3 database](../phase-00/00.1.3-database.md), [00.1.8 staging roles](../phase-00/00.1.8-staging.md), `src/database/*`.
 
 ## 1. Goal and scope
@@ -22,7 +24,7 @@ All 59 fixture pairs and decisions D01–D10 are still PROPOSED. The design is s
 
 | ID | Assumption | Depends on | If it changes |
 | --- | --- | --- | --- |
-| A1 | MCQ is the only admitted `question_type` at first | 1.1 open decision (MCQ-first) | Widen a CHECK list and add Zod schemas |
+| A1 | MCQ is the only admitted `question_type` at first | 1.1 open decision (MCQ-first) | Zod schemas only; the column has a format check, not a type list |
 | A2 | Prompt identity covers type, body, assessment constraints, options, stimulus and tree structure; excludes the answer | 1.1 D01 | Canonicalization code only |
 | A3 | Solution identity is the answer key only; missing key is unknown | 1.1 D02, open "answer-key-only" | Canonicalization code; an assessable rubric moves into `solution` under a new `content_schema_version` |
 | A4 | Bank is scope, never content identity; cross-bank equal content stays separate | 1.1 D03, D07 | If cross-bank uniqueness were wanted, a second registry scope; not expected |

@@ -104,7 +104,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | --- | --- |
 | Problem | Revisions and identities must never be changed or deleted by the application. |
 | Decision | The migration revokes the 00.1.8 default grants and gives `qe_app` only `SELECT, INSERT` on revisions and identities, plus column-level `UPDATE` on entry lifecycle and pointer and on the registry fingerprint and revision. |
-| Why | Uses the existing `qe_owner` / `qe_app` split; enforced by PostgreSQL; visible in schema review. |
+| Why | Uses the existing `qe_owner` / `qe_app` split; enforced by PostgreSQL; visible in schema review. `qe_app` exists only on staging, so the grants run in a block guarded by `pg_roles`; tests create the role first, and a staging check confirms the grants applied. |
 | Alternatives rejected | `BEFORE UPDATE/DELETE` triggers (procedural code to maintain, bypassable by the owner anyway); convention only. |
 | Depends on | 00.1.8 roles |
 | Status | PROPOSED 2026-12-19 |
@@ -127,7 +127,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Field | Content |
 | --- | --- |
 | Problem | All 1.1 labels are PROPOSED; schema must not freeze disputed rules. |
-| Decision | Only the charter's exit gate (one authoritative registration per prompt in scope) is a database constraint. Option-order and duplicate-option rules (D05), outcome precedence (D07) and restore behaviour live in domain code over the winner snapshot returned by the store. |
+| Decision | Only the charter's exit gate (one authoritative registration per prompt in scope) is a database constraint. Admitted question types (MCQ-first), option-order and duplicate-option rules (D05), outcome precedence (D07) and restore behaviour live in domain code over the winner snapshot returned by the store. |
 | Why | Rule changes then touch code and tests, not table shape. |
 | Alternatives rejected | Encoding D05/D07 in CHECKs or triggers. |
 | Depends on | 1.1 D05, D07, D09 |
@@ -163,7 +163,7 @@ All nodes are PROPOSED on 2026-12-19 by the database design session and await ma
 | Field | Content |
 | --- | --- |
 | Problem | A new canonicalization can make two previously distinct entries equal. |
-| Decision | New policy goes `PROPOSED → BACKFILLING` (writers dual-write; backfill in batches with `ON CONFLICT DO NOTHING`; collisions reported) → `ADMITTING` in one cut-over transaction once every entry has a row and collisions are resolved by owner decision. The same cut-over transaction deletes the old policy's registry rows, because writers stop maintaining them and they would otherwise block edits through the current-revision FK. Old identities stay. |
+| Decision | New policy goes `PROPOSED → BACKFILLING` (writers dual-write; backfill in batches with `ON CONFLICT DO NOTHING`; collisions reported) → `ADMITTING` in one cut-over transaction once every entry has a row and collisions are resolved by owner decision. The same cut-over transaction deletes the old policy's registry rows, because writers stop maintaining them and they would otherwise block edits through the current-revision FK. Old identities stay. During backfill, a content change that collides under the new policy is rejected as `REVIEW`, and backfill batches lock their entries. |
 | Why | No silent merges, no failed migration, no silent cross-version comparison (1.1 D08, fixture QE-057). |
 | Alternatives rejected | Recomputing fingerprints in place (destroys history); big-bang migration that fails on the first collision. |
 | Depends on | E1-DB-003, E1-DB-004 |
