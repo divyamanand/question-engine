@@ -22,6 +22,8 @@ jobs:
   # Runs outside the staging environment, so a rejected commit never reaches its secrets.
   preflight:
     name: Check the commit
+    # The staging environment also admits only main; this stops a run from another branch earlier.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
