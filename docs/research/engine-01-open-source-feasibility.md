@@ -70,6 +70,10 @@ npm run all           # runs A, B, C, C2, D, E and the timings; rewrites results
 | E. fast-check | `npm run exp:e` (Vitest 4.1.12) | `results/e-fast-check.json` |
 | Timings | `npm run exp:perf` | `results/perf.json` |
 
+### 2.1 Reproduction check
+
+On 2026-12-19, the branch was cloned into an empty directory and `npm ci && npm run all` was run (Node 24.22.2). The run exited 0. `git diff` against the committed `results/` showed changes **only in timing fields**: `c-cortex-math.json → timing`, `d-jcs-hashing.json → throughput` and `perf.json`. Every label, MathJSON tree, canonical string and digest was byte-identical.
+
 `npm ci` prints `EBADENGINE` warnings for `ce-latest` and Cortex's dependency tree. `ce-latest` is an npm alias of Cortex 0.228.0, installed only to measure version drift. See §3.2.
 
 ## 3. Comparative capability matrix
