@@ -28,6 +28,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | `E1-DB-0xx` | Engine 01 database architecture | [engine-01-database.md](engine-01-database.md) |
 | `E1-EQ-0xx` | Engine 01 equivalence policy (1.1 D01–D19, OD01–OD24; ruling OD13) | [engine-01-equivalence.md](engine-01-equivalence.md) |
 | `E1-MN-0xx` | Engine 01 mathematical normalization (1.3 MD01–MD15; MD14 is E1-MN-016) | [engine-01-math.md](engine-01-math.md) |
+| `E1-TN-0xx` | Engine 01 text normalization (1.2) | [engine-01-text-normalization.md](engine-01-text-normalization.md) |
 
 ## Index
 
@@ -39,27 +40,33 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | DG-004 | Closure-review findings 1–2 do not block the architecture-freeze merge | APPROVED 2026-12-19 |
 | DG-005 | Hold the integration merge until workstream heads are final | APPROVED 2026-12-19 |
 | DG-006 | Phase 00.1 release closure merges separately, before the integration pull request | APPROVED 2026-12-19 |
-| E1-DB-001 | Stable question entry with immutable revisions | PROPOSED 2026-12-19 |
-| E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | PROPOSED 2026-12-19 |
-| E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | PROPOSED 2026-12-19 |
+| DG-007 | Engine 01 database design approved; implementation waits for milestone 1.8 | APPROVED 2026-12-19 |
+| DG-008 | Milestone 1.2 starts from the architecture-freeze head before PR #3 merges | APPROVED 2026-12-19; resolved by the merge of PR #3 |
+| E1-DB-001 | Stable question entry with immutable revisions | APPROVED 2026-12-19 |
+| E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | APPROVED 2026-12-19 |
+| E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | APPROVED 2026-12-19 |
 | E1-DB-004 | Separate revision, content-schema and identity-policy versions | SUPERSEDED by E1-DB-021, 2026-12-19 |
-| E1-DB-005 | SHA-256 `bytea` fingerprints plus stored canonical text | PROPOSED 2026-12-19 |
-| E1-DB-006 | Unknown solution means NULL solution and content fingerprints | PROPOSED 2026-12-19 |
-| E1-DB-007 | Hybrid relational and validated JSONB storage | PROPOSED 2026-12-19 |
+| E1-DB-005 | SHA-256 `bytea` fingerprints plus stored canonical text | APPROVED 2026-12-19 |
+| E1-DB-006 | Unknown solution means NULL solution and content fingerprints | APPROVED 2026-12-19 |
+| E1-DB-007 | Hybrid relational and validated JSONB storage | APPROVED 2026-12-19 |
 | E1-DB-008 | READ COMMITTED, the unique index as arbiter, per-entry row lock | SUPERSEDED by E1-DB-017, 2026-12-19 |
-| E1-DB-009 | Immutability through table privileges, not triggers | PROPOSED 2026-12-19 |
-| E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | PROPOSED 2026-12-19 |
-| E1-DB-011 | Disputed 1.1 rules stay in the service layer, not in constraints | PROPOSED 2026-12-19 |
-| E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | PROPOSED 2026-12-19 |
+| E1-DB-009 | Immutability through table privileges, not triggers | APPROVED 2026-12-19 |
+| E1-DB-010 | Archived entries keep their registry row; lifecycle lives on the entry | APPROVED 2026-12-19 |
+| E1-DB-011 | 1.1 classification rules stay in the service layer, not in constraints | APPROVED 2026-12-19 |
+| E1-DB-012 | Hand-written reviewed migrations; TypeORM entities for mapping only | APPROVED 2026-12-19 |
 | E1-DB-013 | Cross-bank reuse by reference to a revision, or by copy with provenance | SUPERSEDED by E1-DB-018, 2026-12-19 |
 | E1-DB-014 | Identity-policy upgrades build a parallel registry before cut-over | SUPERSEDED by E1-DB-019, 2026-12-19 |
-| E1-DB-015 | Non-unique order probe routes undecidable MCQ order to REVIEW | PROPOSED 2026-12-19 |
-| E1-DB-016 | Archived entries are read-only until restored | PROPOSED 2026-12-19 |
-| E1-DB-017 | Single-policy 1.8 store: READ COMMITTED, arbiter, entry lock alone | PROPOSED 2026-12-19 |
-| E1-DB-018 | Reuse by reference to a revision; cross-bank copy deferred | PROPOSED 2026-12-19 |
-| E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED 2026-12-19 |
-| E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED 2026-12-19 |
-| E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED 2026-12-19 |
+| E1-DB-015 | Non-unique order probe routes undecidable MCQ order to REVIEW | APPROVED 2026-12-19 |
+| E1-DB-016 | Archived entries are read-only until restored | APPROVED 2026-12-19 |
+| E1-DB-017 | Single-policy 1.8 store: READ COMMITTED, arbiter, entry lock alone | APPROVED 2026-12-19 |
+| E1-DB-018 | Reuse by reference to a revision; cross-bank copy deferred | APPROVED 2026-12-19 |
+| E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | APPROVED 2026-12-19 (guarantees; procedure U13) |
+| E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | APPROVED 2026-12-19 |
+| E1-DB-021 | One representation version per identity recipe; D08's registry key | APPROVED 2026-12-19 |
+| E1-DB-022 | Adapter transaction contract: explicit READ COMMITTED; deadlock and serialization failures retried once, then BUSY | APPROVED 2026-12-19 with conditions |
+| E1-DB-023 | Revision-chain invariants: pointer only moves forward, corrections cannot move the key | APPROVED 2026-12-19 with conditions |
+| E1-DB-024 | No persisted duplicate or conflict reports in 1.8 (U3) | APPROVED 2026-12-19 |
+| E1-DB-025 | `owner_ref` stays opaque; banks created by an operator or a seed (U9) | APPROVED 2026-12-19 |
 | E1-EQ-001 | D01: What is prompt content? | APPROVED 2026-12-19 |
 | E1-EQ-002 | D02: What is solution identity? | APPROVED 2026-12-19 |
 | E1-EQ-003 | D03: Are metadata and bank content? | APPROVED 2026-12-19 |
@@ -119,3 +126,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-MN-014 | MD14: Malformed versus unsupported boundary (first proposal) | SUPERSEDED by E1-MN-016, 2026-12-19 |
 | E1-MN-015 | MD15: `mathMarkup` requires a PROSE stem | APPROVED 2026-12-19 |
 | E1-MN-016 | MD14 (revised): Malformed input versus valid syntax outside the `MN-1` grammar | Direction APPROVED 2026-12-19; malformed list PROPOSED |
+| E1-TN-001 | T3 trims and collapses only U+0020 and U+0009 | APPROVED 2026-12-19 |
+| E1-TN-002 | `bodyKind` is enforced by the 1.4 schema; 1.2 has no default kind | APPROVED 2026-12-19 |
+| E1-TN-003 | Failure modes: ILL_FORMED_TEXT is a result; a bad version or kind throws | APPROVED 2026-12-19 |
+| E1-TN-004 | Only CRLF and CR are line endings in v1 | APPROVED 2026-12-19 |

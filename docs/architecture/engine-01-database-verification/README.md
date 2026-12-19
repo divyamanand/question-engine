@@ -1,11 +1,12 @@
 # Engine 01 database design: verification harness
 
-This harness backs the claims in [engine-01-database-review.md](../engine-01-database-review.md). It is not a migration, not application code and not part of any test suite. It runs only against a throwaway PostgreSQL server.
+This harness backs the claims in [engine-01-database-review.md](../engine-01-database-review.md) (checks D01–T03) and [engine-01-database-final-review.md](../engine-01-database-final-review.md) (K01, X01–X16). It is not a migration, not application code and not part of any test suite. It runs only against a throwaway PostgreSQL server.
 
 | File | Content |
 | --- | --- |
 | `schema.sql` | The revised LLD §2 tables and §4 privileges, verbatim, plus a v1 policy seed row |
-| `verify.mjs` | Creates `qe_owner` and `qe_app` roles and a fresh database, applies `schema.sql` as `qe_owner`, runs 44 checks (the first compares this file with the LLD SQL), mostly as `qe_app` (two connections for races) and drops the database |
+| `verify.mjs` | Creates `qe_owner` and `qe_app` roles and a fresh database, applies `schema.sql` as `qe_owner`, runs the original 44 checks (the first compares this file with the LLD SQL), mostly as `qe_app` (two connections for races), then the final-review checks, and drops the database |
+| `verify-final.mjs` | The final review's 17 checks (K01, X01–X16), called by `verify.mjs`. They follow the 1.8 single-policy path (E1-DB-017): no advisory policy gate, unlike the original admission helper |
 | `results.json` | Output of the last run. UUIDs, database names and fingerprints differ on every run; codes, constraint names and PASS/FAIL do not |
 
 ## Run it
@@ -28,7 +29,9 @@ Each race uses two separate `pg` clients. Transaction A does its write and stops
 
 ## Last run
 
-PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5, the digest pinned in `docker-compose.yml`), Node 24.22.2, 2026-12-19: **44 PASS, 0 FAIL**.
+PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5, the digest pinned in `docker-compose.yml`), Node 24.22.2, 2026-12-19: **61 PASS, 0 FAIL** (the original 44, reproduced unchanged first, plus 17 from the final review).
+
+X07 is a forced race on a microsecond window: both editors are released together, and the loop repeats (at most 300 times) until PostgreSQL reports a deadlock. The check proves the deadlock can happen; it does not measure how often.
 
 | Group | Checks | What they show |
 | --- | --- | --- |
@@ -40,3 +43,5 @@ PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5, the digest pinned in `docker-compose.ym
 | L | L01–L02 | An archived entry keeps its key. The schema does not stop edits of archived entries |
 | R | R01–R04 | Review findings F-01 and F-02, and the cut-over claim in LLD §5.8 |
 | T | T01–T03 | TypeORM 1.1.4 nested transactions emit savepoints; `QueryFailedError.driverError` carries `code` and `constraint`; `orIgnore()` emits a target-less `ON CONFLICT DO NOTHING` |
+| K | K01 | The registry primary key is D08's `(bank_id, representation_version, prompt_fingerprint)`, in that order; no `policy_version` column; no unique index on content, solution or probe hashes |
+| X | X01–X16 | Final review: F-10 moving winner and retry; archive, restore and edit races; answer correction racing a duplicate; swap-edit deadlock (40P01); concurrent row-4 permutations; forked and backward revision chains; REPEATABLE READ breaking the arbiter (40001); bank isolation of reads and the probe; future FKs to the entry waiting on edits; a 20-way admission burst; entry-lock timeout |

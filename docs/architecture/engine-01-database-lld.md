@@ -1,6 +1,6 @@
 # Engine 01 — Question identity database: low-level design
 
-Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11). Branch `design/01-question-database`, base `0cfa4fd`. This document specifies; it implements nothing. No table, entity or migration exists, and nothing here may be applied to any database before 1.8 is approved. The high-level design, research and trade-offs are in [engine-01-database-hld.md](engine-01-database-hld.md). Decisions are nodes `E1-DB-0xx` in [the Decision Graph](../decisions/engine-01-database.md).
+Status: **APPROVED** by the product owner (Divyam Anand), 2026-12-19, with the conditions recorded in E1-DB-015, E1-DB-022 and E1-DB-023 ([final review §10](engine-01-database-final-review.md#10-owner-ruling)). Nothing here is implemented before milestone 1.8 (DG-007). Previously PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11) and by the [final review](engine-01-database-final-review.md) (findings N-01..N-08, E1-DB-022 and E1-DB-023; table SQL unchanged). Branch `design/01-question-database`, base `0cfa4fd`. This document specifies; it implements nothing. No table, entity or migration exists, and nothing here may be applied to any database before 1.8 is approved. The high-level design, research and trade-offs are in [engine-01-database-hld.md](engine-01-database-hld.md). Decisions are nodes `E1-DB-0xx` in [the Decision Graph](../decisions/engine-01-database.md).
 
 References such as `1.1 D14` cite the owner-approved 1.1 equivalence policy, its ADR (D01–D19) and rulings OD01–OD24 at commit `325adcb` (PR #2, 97 approved pairs, approved 2026-12-19). Row numbers such as "row 4" are rows of the policy §6 admission table. The key column follows D08 (E1-DB-021).
 
@@ -28,8 +28,8 @@ erDiagram
 
   question_bank {
     uuid id PK
-    text owner_ref UK
-    text bank_key UK
+    text owner_ref "UK (owner_ref, bank_key)"
+    text bank_key "UK (owner_ref, bank_key)"
   }
   question_entry {
     uuid id PK
@@ -84,7 +84,7 @@ The six tables and why each exists:
 | `question_bank` | Title only | Persistence and authorization scope (E1-DB-002) |
 | `question_entry` | Lifecycle and current pointer only | Stable logical question, the thing users and future engines refer to (E1-DB-001) |
 | `question_revision` | Append-only | Immutable content, solution and provenance snapshot (E1-DB-001) |
-| `identity_policy` | Operator-managed state | Which representation, canonicalization and hash produced a fingerprint (E1-DB-004) |
+| `identity_policy` | Operator-managed state | Which representation version (normalization, canonical serialization and hash) produced a fingerprint (E1-DB-021) |
 | `revision_identity` | Append-only | Canonical forms and fingerprints of one revision under one policy (E1-DB-005) |
 | `question_identity_registry` | Updated on content change | The only place deterministic uniqueness is enforced: one current authoritative entry per prompt, per bank, per policy (E1-DB-003) |
 
@@ -212,8 +212,8 @@ CREATE TABLE question_identity_registry (
 
 | Invariant | Enforced by | Layer |
 | --- | --- | --- |
-| One authoritative entry per (bank, policy, prompt fingerprint), active or archived | `question_identity_registry_pk` | Database |
-| One registry row per entry per policy | `question_identity_registry_entry_uq` | Database |
+| One authoritative entry per (bank, representation version, prompt fingerprint), active or archived | `question_identity_registry_pk` | Database |
+| One registry row per entry per representation version | `question_identity_registry_entry_uq` | Database |
 | Registry row is in the entry's own bank | `question_identity_registry_bank_fk` | Database |
 | Registry row names the entry's current revision | `question_identity_registry_current_fk` (deferred) | Database |
 | Registry fingerprint is the computed one, not a copy that can drift | `question_identity_registry_identity_fk` | Database |
@@ -223,7 +223,8 @@ CREATE TABLE question_identity_registry (
 | Unknown solution is never equal to anything | `revision_identity_solution_ck` | Database |
 | At most one admitting policy | `identity_policy_single_admitting_uq` | Database |
 | Every entry has a registry row for the admitting policy | Invariant query in tests and in the upgrade runbook; not declarative (§9) | Service + test |
-| `ANSWER_CORRECTED` keeps the prompt fingerprint | Service check before insert | Service |
+| `ANSWER_CORRECTED` keeps the prompt fingerprint | Service check before insert, and the correction path updates only the registry's `revision_id`, so `question_identity_registry_identity_fk` rejects a changed fingerprint at once (harness X10, E1-DB-023) | Service + database |
+| The current revision is the entry's highest `revision_no`, and every revision's parent is the revision that was current before it | Service rule; invariant query DB-I01 in tests and runbooks. The schema alone accepts a backward pointer and a forked parent (harness X09, X11) | Service + test (E1-DB-023) |
 | Admission precedence, policy §6 rows 1–10 `[1.1 D14]` | Domain classifier over the candidate, the exact-key winner and any order-probe matches | Service (E1-DB-011) |
 | Undecidable order (row 4) is found, not silently created `[1.1 D05, OD05, OD11]` | `order_probe` lookup before admission; never unique | Service + index (E1-DB-015) |
 | Option-order, selection-mode and option-validity rules `[1.1 D05, D11, D18]` | Zod and domain validation before the transaction | Service (E1-DB-011) |
@@ -291,16 +292,17 @@ GRANT UPDATE (prompt_fingerprint, revision_id, updated_at) ON question_identity_
 
 | Rule | Reason |
 | --- | --- |
-| READ COMMITTED, as set in 00.1.3 | The registry's unique index serializes competing admissions without SERIALIZABLE retry loops (harness C01–C05) |
+| READ COMMITTED, as set in 00.1.3, **requested explicitly** by every adapter transaction (`dataSource.transaction('READ COMMITTED', …)`) | The registry's unique index serializes competing admissions without SERIALIZABLE retry loops (harness C01–C05). The design depends on it: under REPEATABLE READ a losing `ON CONFLICT DO NOTHING` raises 40001 instead of returning no row (harness X12), so a changed database or role default must not change behaviour (E1-DB-022) |
 | Validation, canonicalization and hashing happen before `BEGIN` | Keeps transactions short under the 2 s `statement_timeout`; pure domain code needs no connection |
 | Admission inserts the registry row with `INSERT … ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING RETURNING entry_id` | An explicit conflict target. A target-less `DO NOTHING` (TypeORM `orIgnore()`) also swallows `question_identity_registry_entry_uq` and hides bugs (harness A02, A03, T03) |
 | Changes to an existing entry first run `SELECT id FROM question_entry WHERE id = $1 FOR UPDATE` **on its own**, then read the current revision and compare the expected `revision_no` | One writer per entry; a stale editor gets `STALE_REVISION`. Locking inside a join to the current revision (`FOR UPDATE OF e`) returns **zero rows** after a concurrent edit, because READ COMMITTED re-checks the join against the new pointer (harness C08) |
 | A content change that alters the prompt runs its registry `UPDATE` inside a savepoint | `ON CONFLICT` does not apply to `UPDATE`, and an unhandled 23505 aborts the whole transaction (harness C04). Admission needs no savepoint: a losing `DO NOTHING` raises nothing (harness A01) |
 | *1.9:* every write transaction starts with `pg_advisory_xact_lock_shared(<policy gate key>)`, then reads the policy states | Policy cut-over takes the same key exclusively, so it waits for in-flight writers and new writers wait for it (harness G04). `SELECT … FOR SHARE` on `identity_policy` would need an `UPDATE` grant that `qe_app` must not have (harness G02) |
 | No other advisory locks | The unique index is the lock for uniqueness; advisory keys there would duplicate it and be invisible to constraint review |
-| Error mapping by constraint name | `23505` on `question_identity_registry_pk` → prompt collision; `23505` on `question_revision_no_uq` → stale revision; anything else is a defect. TypeORM exposes both as `QueryFailedError.driverError.code` / `.constraint` (harness T02) |
+| Retry budget (E1-DB-022, approval condition) | One bounded budget per operation, shared by the lost-winner retry (F-10) and the 40P01/40001 retries: at most one retry, two attempts in total. Each attempt is a fresh transaction that re-reads entry status, current revision and winner; nothing from a failed attempt is reused. No external side effect happens inside or between attempts; any later one happens once, after the final outcome |
+| Error mapping by SQLSTATE and constraint name (E1-DB-022) | `23505` on `question_identity_registry_pk` → prompt collision; `23505` on `question_revision_no_uq` → stale revision; `40P01` (deadlock) and `40001` (serialization failure) → retry within the operation's retry budget, then `BUSY`; `57014` (statement timeout) → `BUSY` at once; anything else is a defect. Two editors swapping prompts (X→Y while Y→X) can deadlock, and PostgreSQL then aborts one of them with 40P01 (harness X07). TypeORM exposes `QueryFailedError.driverError.code` / `.constraint` (harness T02) |
 
-A transaction waiting on another's uncommitted registry key is bounded by `DB_QUERY_TIMEOUT_MS` (default 2 s). The adapter maps `57014` (query cancelled) to a retryable `BUSY` result rather than a 500, and the connection is clean after `ROLLBACK` (harness C07).
+A transaction waiting on another's uncommitted registry key, or an editor waiting on the entry lock, is bounded by `DB_QUERY_TIMEOUT_MS` (default 2 s). The adapter maps `57014` (query cancelled) to a retryable `BUSY` result rather than a 500, and the connection is clean after `ROLLBACK` (harness C07, X16).
 
 ### 5.2 Outcomes
 
@@ -384,11 +386,11 @@ sequenceDiagram
   S->>DB: INSERT question_revision (n+1, ANSWER_CORRECTED, parent = current, change_reason)
   S->>DB: INSERT revision_identity
   S->>DB: UPDATE question_entry SET current_revision_id, updated_at
-  S->>DB: UPDATE registry SET revision_id, updated_at WHERE entry_id AND representation_version
+  S->>DB: UPDATE registry SET revision_id, updated_at WHERE entry_id AND representation_version (never the fingerprint)
   S->>DB: COMMIT
 ```
 
-The old revision row is untouched. Anything that recorded its `id` (a future assessment item or attempt) still resolves to the exact prompt and key that was used. Whether existing assessments should follow the correction is an assessment decision (Engine 06), made through their own reference mode (HLD §10), not by rewriting history. `[1.1 OD12]` ruled that a missing stored key is INCOMPLETE and that a key fill is a separate 1.8 lifecycle action. A key fill is this same path: `change_kind = 'ANSWER_CORRECTED'` with a `change_reason`, from a NULL solution to a known one. No separate `change_kind` value is proposed.
+The registry update deliberately leaves `prompt_fingerprint` alone: if a bug let a changed prompt through, `question_identity_registry_identity_fk` fails at once with 23503 (harness X10). The old revision row is untouched. Anything that recorded its `id` (a future assessment item or attempt) still resolves to the exact prompt and key that was used. Whether existing assessments should follow the correction is an assessment decision (Engine 06), made through their own reference mode (HLD §10), not by rewriting history. `[1.1 OD12]` ruled that a missing stored key is INCOMPLETE and that a key fill is a separate 1.8 lifecycle action. A key fill is this same path: `change_kind = 'ANSWER_CORRECTED'` with a `change_reason`, from a NULL solution to a known one. No separate `change_kind` value is proposed.
 
 ### 5.6 Change question content
 
@@ -477,7 +479,7 @@ These are the shapes the 1.8 tests target. Names are proposals.
 type Fingerprint = Uint8Array; // 32 bytes
 
 interface CandidateIdentity {
-  policyVersion: number;
+  representationVersion: number; // E1-DB-021: the identity_policy key
   promptCanonical: string;
   promptFingerprint: Fingerprint;
   orderProbe: Fingerprint | null; // MCQ only (E1-DB-015)
@@ -510,8 +512,8 @@ type RevisionResult =
   | { kind: 'BUSY' };
 
 interface QuestionIdentityStore {
-  findMatch(scope: BankScope, bankId: string, policyVersion: number, promptFingerprint: Fingerprint): Promise<IdentityMatch | null>;
-  findOrderProbeMatches(scope: BankScope, bankId: string, policyVersion: number, orderProbe: Fingerprint): Promise<IdentityMatch[]>;
+  findMatch(scope: BankScope, bankId: string, representationVersion: number, promptFingerprint: Fingerprint): Promise<IdentityMatch | null>;
+  findOrderProbeMatches(scope: BankScope, bankId: string, representationVersion: number, orderProbe: Fingerprint): Promise<IdentityMatch[]>;
   admit(scope: BankScope, command: NewQuestion, identity: CandidateIdentity): Promise<AdmissionResult>;
   appendRevision(scope: BankScope, command: RevisionCommand, identity: CandidateIdentity): Promise<RevisionResult>;
   setStatus(scope: BankScope, entryId: string, from: 'ACTIVE' | 'ARCHIVED', to: 'ACTIVE' | 'ARCHIVED'): Promise<'OK' | 'NOT_FOUND' | 'WRONG_STATE'>;
@@ -548,9 +550,10 @@ All tests run against real PostgreSQL 18.7 through Testcontainers (00.1.5 patter
 | ID | Case | Expectation |
 | --- | --- | --- |
 | DB-S01 | Migration up, down, up on an empty database | Clean; constraint list matches the expected catalogue |
-| DB-S02 | Two registry rows with the same (bank, policy, fingerprint), different entries | 23505 on `question_identity_registry_pk` |
+| DB-S02 | Two registry rows with the same (bank, representation version, fingerprint), different entries | 23505 on `question_identity_registry_pk` |
 | DB-S03 | Same fingerprint in two banks | Both accepted `[1.1 D14 row 6, SEPARATE_BANK]` |
-| DB-S04 | Same fingerprint under policies 1 and 2 | Both accepted |
+| DB-S04 | Same fingerprint under representation versions 1 and 2 | Both accepted |
+| DB-S17 | Catalogue: registry PK columns in order | Exactly `(bank_id, representation_version, prompt_fingerprint)` (D08); no `policy_version` column; no unique index on content, solution or probe hashes (harness K01) |
 | DB-S05 | Registry `revision_id` that is not the entry's current revision, at commit | 23503 on `question_identity_registry_current_fk` |
 | DB-S06 | Registry fingerprint different from the revision's computed one | 23503 on `question_identity_registry_identity_fk` |
 | DB-S07 | Registry `bank_id` differs from the entry's bank | 23503 on `question_identity_registry_bank_fk` |
@@ -587,6 +590,8 @@ All tests run against real PostgreSQL 18.7 through Testcontainers (00.1.5 patter
 | DB-B17 | UNSPECIFIED-order permutation of a stored MCQ (QE-055); same options with contradictory declarations (QE-072); MEANINGFUL permutation | `REVIEW`, `REVIEW`, `CREATED`; the probe never matches a historical revision |
 | DB-B18 | Stored winner that fails validation when re-read (crafted as `qe_owner`, QE-084) | `REVIEW`; the valid candidate is not rejected |
 | DB-B19 | Every read and match port called with a scope that excludes the entry's bank | `null` / `NOT_FOUND`, never the row |
+| DB-B20 | Negative (E1-DB-023, mandatory): every adapter write operation, driven with stale or older expected revisions, revert requests and archived/restored entries | The current revision never moves to a lower `revision_no`; a revert creates revision `n + 1`; DB-I01 is empty afterwards |
+| DB-B21 | Negative (E1-DB-023, mandatory): concurrent and sequential edits of one entry through the adapter | Every revision `n > 1` has parent `n − 1`; no two revisions share a parent; DB-I01 is empty afterwards |
 
 ### 8.3 Concurrency tests
 
@@ -605,6 +610,19 @@ Each uses two separate connections (two `pg` clients, not one pool that could se
 | DB-C09 | 50 parallel admissions of the same prompt (stress, not a proof) | One entry; 49 `MATCHED` |
 | DB-C10 | Edit waiting on the entry lock while another edit commits | Second edit returns `STALE_REVISION`, not `NOT_FOUND` (guards the join pitfall, harness C08) |
 | DB-C11 | Content change of an entry from X to Y racing an admission of X | Admission waits, then `CREATED` once the edit commits (harness C05) |
+| DB-C12 | Two editors swap prompts (X→Y and Y→X) at the same moment | Each side ends `MATCHED` or `BUSY` (40P01 retried once); never a 500; both keys unchanged (harness X07) |
+| DB-C13 | Admission loses the arbiter, then the winner edits its prompt away before the loser reads | One retry, then `CREATED`; if the retry also finds nothing, `BUSY` (harness X01) |
+| DB-C14 | Archive commits while an edit waits on the entry lock; and the reverse order | Edit returns `ENTRY_ARCHIVED`; in the reverse order the corrected revision is archived (harness X02, X03) |
+| DB-C15 | Two concurrent restores | Second returns `WRONG_STATE` (harness X04) |
+| DB-C16 | Answer correction racing a duplicate admission of the corrected content | Admission waits, then `MATCHED` against revision 2, classified `DUPLICATE` (harness X06) |
+| DB-C18 | Retry budget (E1-DB-022 condition): force a lost winner and then a deadlock in one operation | At most two attempts in total, each in a fresh transaction that re-reads state; then `BUSY`; no partial rows |
+| DB-C17 | Adapter transaction when the role default is REPEATABLE READ | Adapter still runs READ COMMITTED; a lost admission is `MATCHED`, not 40001 (harness X12) |
+
+### 8.3a Invariant query (E1-DB-023)
+
+| ID | Case | Expectation |
+| --- | --- | --- |
+| DB-I01 | **Mandatory** (E1-DB-023 approval condition): after every behaviour and concurrency test, and in the 1.9 cut-over runbook; a non-empty result fails the suite | Zero rows from: entries whose current revision is not their highest `revision_no`; revisions `n > 1` whose parent is not revision `n − 1` of the same entry; entries without a registry row for the admitting representation version; registry rows whose fingerprint differs from the current revision's identity |
 
 ### 8.4 Policy upgrade tests (1.9)
 
@@ -626,10 +644,12 @@ DB-P04, DB-P06 and DB-P07 apply only if `[OPEN U13]` chooses the online upgrade.
 
 | Limit | Consequence | Mitigation |
 | --- | --- | --- |
-| "Every entry has an admitting-policy registry row" is not declarative | A bug could create an entry outside the registry | Created in the same transaction; DB-P05 invariant query in tests and in the cut-over runbook |
-| `ANSWER_CORRECTED` keeping the prompt is a service rule | A bug could mislabel a content change | DB-B08; the registry FK still keeps uniqueness correct, only the label would be wrong |
+| "Every entry has an admitting-policy registry row" is not declarative | A bug could create an entry outside the registry | Created in the same transaction; DB-P05 and DB-I01 invariant queries in tests and in the cut-over runbook |
+| `ANSWER_CORRECTED` keeping the prompt is a service rule | A bug could mislabel a content change | DB-B08, and the correction path's registry update names only `revision_id`, so the identity FK rejects a changed prompt (harness X10) |
+| "Current is the latest revision" and "parent is the previous current" are not declarative | A bug that moves the pointer back makes every later edit fail on `question_revision_no_uq` and report `STALE_REVISION` forever (harness X11); a forked parent breaks history order (X09) | The adapter sets the pointer only to the revision it just inserted; DB-I01. A revert is a new revision that copies old content |
+| Edits take `FOR UPDATE` on the entry | Future tables with an FK to `question_entry(id)` wait for in-flight edits (harness X14) | Short edit transactions; future engines reference `question_revision.id` where history matters (E1-DB-018) |
 | A policy upgrade needs a write freeze (offline) or dual writes (online) `[OPEN U13]` | Either downtime for writes, or a second branch on every write path | Decided at 1.9 with the first real v2; the 1.8 schema supports both |
-| The order probe is advisory, not arbitrated | Two concurrent row-4 permutations can both be created | A missed review, never a false merge; the next lookup of either finds the other |
+| The order probe is advisory, not arbitrated | Two concurrent row-4 permutations can both be created (harness X08) | **Accepted by the owner, 2026-12-19 (E1-DB-015):** a missed manual review, never an incorrect deterministic merge; the next lookup of either finds the other |
 | Waiting writers hold a pool connection | Under a burst of equal prompts, waits consume the default pool of 5 | Short transactions; `BUSY` after `statement_timeout`; measure in DB-C09 before choosing limits |
 | JSONB shape is not checked by the database | A bad writer could store an invalid payload | Single adapter writes; Zod on write and read; `content_schema_version` |
 | No merge of two entries | Collisions after edits or policy upgrades need a human | Explicit report; merge is `[OPEN U5]` |
