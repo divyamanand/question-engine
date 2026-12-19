@@ -27,7 +27,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | `DG-0xx` | Project governance and process | [governance.md](governance.md) |
 | `E1-DB-0xx` | Engine 01 database architecture | [engine-01-database.md](engine-01-database.md) |
 | `E1-EQ-0xx` | Engine 01 equivalence policy (1.1 D01–D19, OD01–OD24; ruling OD13) | [engine-01-equivalence.md](engine-01-equivalence.md) |
-| `E1-MN-0xx` | Engine 01 mathematical normalization (1.3 MD01–MD15) | [engine-01-math.md](engine-01-math.md) |
+| `E1-MN-0xx` | Engine 01 mathematical normalization (1.3 MD01–MD15; MD14 is E1-MN-016) | [engine-01-math.md](engine-01-math.md) |
 
 ## Index
 
@@ -114,7 +114,8 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | E1-MN-009 | MD09: No parser dependency | APPROVED 2026-12-19 |
 | E1-MN-010 | MD10: Pipeline order and boundary-preserving prose whitespace | APPROVED 2026-12-19 |
 | E1-MN-011 | MD11: Segmented canonical representation | APPROVED 2026-12-19 |
-| E1-MN-012 | MD12: Escaping and delimiter rules | PROPOSED 2026-12-19 |
-| E1-MN-013 | MD13: Allowlist `MN-1` and supported grammar | PROPOSED 2026-12-19 |
-| E1-MN-014 | MD14: Malformed versus unsupported boundary | PROPOSED 2026-12-19 |
-| E1-MN-015 | MD15: `mathMarkup` requires a PROSE stem | PROPOSED 2026-12-19 |
+| E1-MN-012 | MD12: Escaping and delimiter rules | APPROVED 2026-12-19 |
+| E1-MN-013 | MD13: Allowlist `MN-1` and supported grammar | APPROVED 2026-12-19 |
+| E1-MN-014 | MD14: Malformed versus unsupported boundary (first proposal) | SUPERSEDED by E1-MN-016, 2026-12-19 |
+| E1-MN-015 | MD15: `mathMarkup` requires a PROSE stem | APPROVED 2026-12-19 |
+| E1-MN-016 | MD14 (revised): Malformed input versus valid syntax outside the `MN-1` grammar | Direction APPROVED 2026-12-19; malformed list PROPOSED |

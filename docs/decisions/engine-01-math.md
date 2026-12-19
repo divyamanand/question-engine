@@ -2,7 +2,12 @@
 
 Decisions for milestone 1.3. E1-MN-001..015 mirror MD01..MD15 in the [1.3 ADR](../engine-01/1.3-adr-math-normalization.md), which holds the authoritative wording. If the two ever differ, the ADR wins and this file is corrected.
 
-The product owner, Divyam Anand, approved MD01–MD10 on 2026-12-19 with twelve refinements, and those refinements are folded into the decisions below. MD11 records refinement 12. MD12–MD15 are the specific rules the refinements asked the design to define. They stay PROPOSED until the owner rules on them.
+The product owner, Divyam Anand, ruled twice on 2026-12-19.
+
+1. **First ruling:** MD01–MD10 approved with twelve refinements, which are folded into the decisions below. MD11 records refinement 12.
+2. **Second ruling:** MD10–MD13 and MD15 approved as proposed, including the N3 command aliases and the minus-sign mapping. MD14 was revised.
+
+E1-MN-014, the first MD14 proposal, is superseded by E1-MN-016, which now mirrors MD14.
 
 None of these decisions activates c_2 or upgrades persisted identities (MD01).
 
@@ -123,7 +128,7 @@ None of these decisions activates c_2 or upgrades persisted identities (MD01).
 | Why | Trimming each fragment would merge `is \(x\) .` with `is \(x\).`. |
 | Alternatives rejected | Math before NFC; per-fragment T3 |
 | Depends on | E1-MN-004, E1-EQ-012 (D12), E1-EQ-043 (OD24) |
-| Status | APPROVED 2026-12-19 (refinement 11) |
+| Status | APPROVED 2026-12-19 (refinement 11; specifics confirmed by the second ruling) |
 | Owner | Divyam Anand (product owner) |
 
 ### E1-MN-011 — MD11: Segmented canonical representation
@@ -135,7 +140,7 @@ None of these decisions activates c_2 or upgrades persisted identities (MD01).
 | Why | Concatenation is ambiguous. A typed structure is injective, and JCS (1.7) serializes it deterministically. |
 | Alternatives rejected | Re-serializing to one LaTeX string |
 | Depends on | E1-MN-008, E1-MN-010 |
-| Status | APPROVED 2026-12-19 (refinement 12) |
+| Status | APPROVED 2026-12-19 (refinement 12; specifics confirmed by the second ruling) |
 | Owner | Divyam Anand (product owner) |
 
 ### E1-MN-012 — MD12: Escaping and delimiter rules
@@ -147,8 +152,8 @@ None of these decisions activates c_2 or upgrades persisted identities (MD01).
 | Why | Strict escapes mean no two sources decode to the same prose, so decoding introduces no hidden equivalence. |
 | Alternatives rejected | A lenient backslash (`\x` read as literal), which merges `C:\x` with `C:\\x` |
 | Depends on | E1-MN-003, E1-MN-007 |
-| Status | PROPOSED 2026-12-19 |
-| Owner | pending review |
+| Status | APPROVED 2026-12-19 |
+| Owner | Divyam Anand (product owner) |
 
 ### E1-MN-013 — MD13: Allowlist `MN-1` and supported grammar
 
@@ -159,8 +164,8 @@ None of these decisions activates c_2 or upgrades persisted identities (MD01).
 | Why | It enumerates refinement 5 and nothing more. |
 | Alternatives rejected | Larger sets, such as `\left`/`\right`, spacing commands, subscript brace removal, `\dfrac`. These are deferred, not rejected forever. |
 | Depends on | E1-MN-006 |
-| Status | PROPOSED 2026-12-19 |
-| Owner | pending review |
+| Status | APPROVED 2026-12-19, including the command aliases (`\le`/`\leq`, `\ge`/`\geq`, `\ne`/`\neq`) and the minus mapping (`-` = U+2212) |
+| Owner | Divyam Anand (product owner) |
 
 ### E1-MN-014 — MD14: Malformed versus unsupported boundary
 
@@ -171,7 +176,7 @@ None of these decisions activates c_2 or upgrades persisted identities (MD01).
 | Why | Deterministic and total. A span with unknown syntax is never rejected for grammar the validator does not understand. |
 | Alternatives rejected | Grammar checks before the lexicon (would reject valid LaTeX the validator cannot read) |
 | Depends on | E1-MN-007, E1-MN-008 |
-| Status | PROPOSED 2026-12-19 |
+| Status | SUPERSEDED by E1-MN-016, 2026-12-19 (the owner directed that valid syntax outside the grammar be OPAQUE) |
 | Owner | pending review |
 
 ### E1-MN-015 — MD15: `mathMarkup` requires a PROSE stem
@@ -183,5 +188,18 @@ None of these decisions activates c_2 or upgrades persisted identities (MD01).
 | Why | A CODE or undeclared stem may be code, and recognizing `\(` there would rewrite a program. |
 | Alternatives rejected | Silently ignoring the declaration for CODE (an invisible no-op); per-option kinds (new contract surface) |
 | Depends on | E1-MN-004, E1-EQ-036 (OD17) |
-| Status | PROPOSED 2026-12-19 |
-| Owner | pending review |
+| Status | APPROVED 2026-12-19 |
+| Owner | Divyam Anand (product owner) |
+
+### E1-MN-016 — MD14 (revised): Malformed input versus valid syntax outside the `MN-1` grammar
+
+| Field | Content |
+| --- | --- |
+| Problem | E1-MN-014 made every grammar mismatch MALFORMED, so valid LaTeX such as `\frac12`, `x^12`, `x^-1`, `^2` and `{}` would make a question INVALID |
+| Decision | Ordered stages: (0) contract; (1) structure → MALFORMED_MATH; (2) lexicon → OPAQUE; (3) construct completeness → MALFORMED_MATH, only for MISSING_SCRIPT_ARGUMENT, DOUBLE_SCRIPT and MISSING_COMMAND_ARGUMENT; (4) `MN-1` grammar fit → OPAQUE with an `OUTSIDE_GRAMMAR` diagnostic. The allowlist stays closed. Requirements §7 |
+| Why | Owner direction, 2026-12-19: prefer OPAQUE for valid-but-unsupported syntax, and keep rejecting broken delimiters, unbalanced braces and genuinely malformed supported constructs. OPAQUE is merge-safe |
+| Alternatives rejected | Grammar mismatch as MALFORMED (E1-MN-014); expanding the grammar to read more forms (the allowlist stays closed) |
+| Depends on | E1-MN-007, E1-MN-008, E1-MN-013 |
+| Supersedes | E1-MN-014 |
+| Status | Direction APPROVED 2026-12-19; the closed malformed list (stage 3) is PROPOSED for confirmation |
+| Owner | Divyam Anand (product owner) for the direction; list pending review |

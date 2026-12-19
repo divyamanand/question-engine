@@ -982,7 +982,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "`½` is not in MN-1 (vulgar fractions deferred), so the left span is OPAQUE. The declared counterpart of QE-056.",
     "decisionRefs": [
@@ -1018,20 +1024,38 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "INVALID",
-      "invalid": {
-        "side": "LEFT",
-        "reason": "MALFORMED_MATH",
-        "code": "MISSING_COMMAND_ARGUMENT"
-      }
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_COMMAND_ARGUMENT"
+        }
+      ]
     },
-    "rationale": "Every token is supported, so the grammar applies: `\\frac` needs two brace groups (MD14 stage 3).",
+    "rationale": "`\\frac12` is valid LaTeX outside the MN-1 grammar, so the left span is OPAQUE (MD14 stage 4).",
     "decisionRefs": [
-      "MD07",
       "MD13",
-      "MD14"
+      "MD14",
+      "MD08"
     ],
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "LEFT",
+            "reason": "MALFORMED_MATH",
+            "code": "MISSING_COMMAND_ARGUMENT"
+          }
+        },
+        "previousRationale": "Every token is supported, so the grammar applies: `\\frac` needs two brace groups (MD14 stage 3)."
+      }
+    ]
   },
   {
     "id": "MN-033",
@@ -1057,7 +1081,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "`\\dfrac` is not in MN-1, so the left span is OPAQUE; no alias to `\\frac`.",
     "decisionRefs": [
@@ -1155,19 +1185,38 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "INVALID",
-      "invalid": {
-        "side": "RIGHT",
-        "reason": "MALFORMED_MATH",
-        "code": "AMBIGUOUS_SCRIPT_ARGUMENT"
-      }
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_MULTI_DIGIT_SCRIPT"
+        }
+      ]
     },
-    "rationale": "An unbraced multi-digit exponent is ambiguous (LaTeX reads x¹2); rejected rather than guessed.",
+    "rationale": "`x^12` is valid LaTeX (read as x¹ then 2) outside the MN-1 grammar, so the right span is OPAQUE rather than guessed.",
     "decisionRefs": [
-      "MD07",
-      "MD13"
+      "MD13",
+      "MD08",
+      "MD14"
     ],
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "RIGHT",
+            "reason": "MALFORMED_MATH",
+            "code": "AMBIGUOUS_SCRIPT_ARGUMENT"
+          }
+        },
+        "previousRationale": "An unbraced multi-digit exponent is ambiguous (LaTeX reads x¹2); rejected rather than guessed."
+      }
+    ]
   },
   {
     "id": "MN-037",
@@ -1193,7 +1242,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "Unicode superscripts are deferred (MD06), so the right span is OPAQUE.",
     "decisionRefs": [
@@ -1294,19 +1349,38 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "INVALID",
-      "invalid": {
-        "side": "RIGHT",
-        "reason": "MALFORMED_MATH",
-        "code": "MISSING_SCRIPT_ARGUMENT"
-      }
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNSUPPORTED_SCRIPT_ARGUMENT"
+        }
+      ]
     },
-    "rationale": "`-` is not a script argument; braces are required.",
+    "rationale": "`x^-1` is valid LaTeX but `-` is not an MN-1 script argument, so the right span is OPAQUE.",
     "decisionRefs": [
-      "MD07",
-      "MD13"
+      "MD13",
+      "MD08",
+      "MD14"
     ],
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "RIGHT",
+            "reason": "MALFORMED_MATH",
+            "code": "MISSING_SCRIPT_ARGUMENT"
+          }
+        },
+        "previousRationale": "`-` is not a script argument; braces are required."
+      }
+    ]
   },
   {
     "id": "MN-041",
@@ -1851,7 +1925,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "U+00B5 MICRO SIGN is not U+03BC; NFC keeps them apart and µ is not in MN-1, so the right span is OPAQUE.",
     "decisionRefs": [
@@ -1916,7 +1996,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "`\\epsilon` has no Unicode spelling in MN-1 (ϵ vs ε are confusable), so the right span is OPAQUE.",
     "decisionRefs": [
@@ -1948,7 +2034,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "U+00B7 MIDDLE DOT is not in MN-1 (only U+22C5), so the left span is OPAQUE.",
     "decisionRefs": [
@@ -2077,7 +2169,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "`\\left` and `\\right` are not in MN-1, so the left span is OPAQUE.",
     "decisionRefs": [
@@ -2110,7 +2208,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CONTROL_SYMBOL"
+        }
+      ]
     },
     "rationale": "Spacing commands are not in MN-1, so the left span is OPAQUE.",
     "decisionRefs": [
@@ -2143,7 +2247,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "The space ends the control word; `\\alphab` is an unknown command, so the right span is OPAQUE (N1 keeps token boundaries).",
     "decisionRefs": [
@@ -2402,7 +2512,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "CANONICAL_EQUIVALENT"
+      "prompt": "CANONICAL_EQUIVALENT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "The supported span is normalized; the identical OPAQUE span is unchanged.",
     "decisionRefs": [
@@ -2468,7 +2584,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "CANONICAL_EQUIVALENT"
+      "prompt": "CANONICAL_EQUIVALENT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "T1 (NFC) runs before segmentation; both spans become the same OPAQUE source (é is not in MN-1).",
     "decisionRefs": [
@@ -2883,7 +3005,7 @@
   },
   {
     "id": "MN-088",
-    "category": "malformed",
+    "category": "unsupported",
     "left": {
       "representationVersion": 2,
       "prompt": {
@@ -2905,23 +3027,42 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "INVALID",
-      "invalid": {
-        "side": "LEFT",
-        "reason": "MALFORMED_MATH",
-        "code": "MISSING_SCRIPT_BASE"
-      }
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "MISSING_SCRIPT_BASE"
+        }
+      ]
     },
-    "rationale": "A script needs a preceding atom.",
+    "rationale": "A script with no base is valid LaTeX outside the MN-1 grammar, so the left span is OPAQUE.",
     "decisionRefs": [
-      "MD07",
-      "MD13"
+      "MD13",
+      "MD08",
+      "MD14"
     ],
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "LEFT",
+            "reason": "MALFORMED_MATH",
+            "code": "MISSING_SCRIPT_BASE"
+          }
+        },
+        "previousRationale": "A script needs a preceding atom."
+      }
+    ]
   },
   {
     "id": "MN-089",
-    "category": "malformed",
+    "category": "unsupported",
     "left": {
       "representationVersion": 2,
       "prompt": {
@@ -2943,19 +3084,38 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "INVALID",
-      "invalid": {
-        "side": "LEFT",
-        "reason": "MALFORMED_MATH",
-        "code": "EMPTY_GROUP"
-      }
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "EMPTY_GROUP"
+        }
+      ]
     },
-    "rationale": "Empty groups are not in MN-1 grammar.",
+    "rationale": "An empty group is valid LaTeX outside the MN-1 grammar, so the left span is OPAQUE.",
     "decisionRefs": [
-      "MD07",
-      "MD13"
+      "MD13",
+      "MD08",
+      "MD14"
     ],
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "PROPOSED",
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Claude (design session)",
+        "change": "Relabelled after the owner revised MD14: valid syntax outside the MN-1 grammar is OPAQUE, not INVALID.",
+        "previousProposedC2": {
+          "prompt": "INVALID",
+          "invalid": {
+            "side": "LEFT",
+            "reason": "MALFORMED_MATH",
+            "code": "EMPTY_GROUP"
+          }
+        },
+        "previousRationale": "Empty groups are not in MN-1 grammar."
+      }
+    ]
   },
   {
     "id": "MN-090",
@@ -3018,7 +3178,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "Both spans contain `\\int`, so the lexicon stage makes them OPAQUE before the grammar runs (MD14); their sources differ.",
     "decisionRefs": [
@@ -3051,7 +3217,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "OPAQUE spans are verbatim: no partial whitespace normalization.",
     "decisionRefs": [
@@ -3083,7 +3255,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "EXACT"
+      "prompt": "EXACT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "Identical OPAQUE spans.",
     "decisionRefs": [
@@ -3115,7 +3293,17 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_CONTROL_SYMBOL"
+        },
+        {
+          "side": "RIGHT",
+          "cause": "UNKNOWN_CHARACTER"
+        }
+      ]
     },
     "rationale": "Both spans are OPAQUE (`\\%` and `%` are not in MN-1) and differ.",
     "decisionRefs": [
@@ -3148,7 +3336,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "`\\text` is not in MN-1; OPAQUE spans are not partly normalized.",
     "decisionRefs": [
@@ -3180,7 +3374,13 @@
       "basis": "DERIVED"
     },
     "proposedC2": {
-      "prompt": "DISTINCT"
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "UNKNOWN_COMMAND"
+        }
+      ]
     },
     "rationale": "`\\sin` is not in MN-1 (left OPAQUE); the right side is the letters s, i, n, x.",
     "decisionRefs": [
@@ -3809,6 +4009,456 @@
     "rationale": "Trailing whitespace after a final span is the end of the text and is trimmed (MD10).",
     "decisionRefs": [
       "MD10"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-115",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{2}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_COMMAND_ARGUMENT"
+      }
+    },
+    "rationale": "`\\frac` reaches the end of the span after one argument: a genuinely incomplete supported construct (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-116",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\sqrt[3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\sqrt[3]{8}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_COMMAND_ARGUMENT"
+      }
+    },
+    "rationale": "An unclosed `\\sqrt` index counts as a missing argument (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-117",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({x_}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({x_1}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_SCRIPT_ARGUMENT"
+      }
+    },
+    "rationale": "`_` followed by `}` has no argument (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-118",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12 + x^\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12 + x^2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "MISSING_SCRIPT_ARGUMENT"
+      },
+      "opaque": [
+        {
+          "side": "RIGHT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_COMMAND_ARGUMENT"
+        }
+      ]
+    },
+    "rationale": "Stage 3 precedes stage 4: a genuine error is not hidden by the OPAQUE classification of `\\frac12`. The right span is OPAQUE.",
+    "decisionRefs": [
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-119",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2_1^3\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(x^2_1\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "DOUBLE_SCRIPT"
+      }
+    },
+    "rationale": "Two superscripts on one base (MD14 stage 3).",
+    "decisionRefs": [
+      "MD07",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-120",
+    "category": "malformed",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({{{{x}}}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\({{{{x}}}}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "INVALID",
+      "invalid": {
+        "side": "LEFT",
+        "reason": "MALFORMED_MATH",
+        "code": "UNBALANCED_BRACE"
+      }
+    },
+    "rationale": "Deep nesting with one missing close brace (stage 1).",
+    "decisionRefs": [
+      "MD12",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-121",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt[]{x}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(\\sqrt{x}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "EMPTY_SQRT_INDEX"
+        }
+      ]
+    },
+    "rationale": "An empty index is valid LaTeX outside the MN-1 grammar: OPAQUE, not INVALID.",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-122",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(x^{}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Evaluate \\(x\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "LEFT",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "EMPTY_GROUP"
+        }
+      ]
+    },
+    "rationale": "An empty group is valid LaTeX outside the MN-1 grammar: OPAQUE.",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-123",
+    "category": "unsupported",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac12\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac 1 2\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT",
+      "opaque": [
+        {
+          "side": "BOTH",
+          "cause": "OUTSIDE_GRAMMAR",
+          "detail": "UNBRACED_COMMAND_ARGUMENT"
+        }
+      ]
+    },
+    "rationale": "Both spans are OPAQUE and compared verbatim; whitespace inside an OPAQUE span is not normalized (MD08).",
+    "decisionRefs": [
+      "MD08",
+      "MD14"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-124",
+    "category": "nesting",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{{{{{{{{2}}}}}}}}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Expand \\(x^{ { { { { { { {2} } } } } } } }\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Deeply nested groups: whitespace only (N1); N2 removes only the script's own braces.",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-125",
+    "category": "nesting",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{\\frac{\\frac{1}{2}}{3}}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{ \\frac{ \\frac{1}{2} }{3} }{4}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "CANONICAL_EQUIVALENT"
+    },
+    "rationale": "Nested supported commands: whitespace only (N1).",
+    "decisionRefs": [
+      "MD13"
+    ],
+    "reviewStatus": "PROPOSED"
+  },
+  {
+    "id": "MN-126",
+    "category": "nesting",
+    "left": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{\\frac{\\frac{1}{2}}{3}}{4}\\)."
+      }
+    },
+    "right": {
+      "representationVersion": 2,
+      "prompt": {
+        "bodyKind": "PROSE",
+        "mathMarkup": "LATEX_INLINE",
+        "body": "Compute \\(\\frac{1}{\\frac{2}{\\frac{3}{4}}}\\)."
+      }
+    },
+    "c1": {
+      "prompt": "DISTINCT",
+      "basis": "DERIVED"
+    },
+    "proposedC2": {
+      "prompt": "DISTINCT"
+    },
+    "rationale": "Nesting structure is preserved; no regrouping.",
+    "decisionRefs": [
+      "MD06"
     ],
     "reviewStatus": "PROPOSED"
   }

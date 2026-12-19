@@ -2,14 +2,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import frozen from '../1.1/pairs.json';
-import { type MnFixture, mnFixtureSchema } from './fixture.schema';
+import { malformedCodes, type MnFixture, mnFixtureSchema, outsideGrammarDetails } from './fixture.schema';
 import raw from './proposed-pairs.json';
 
 const FROZEN_SHA256 = '10a199a948d96411ea7992f553fae0b3f69224dff8c65b64cc465b1a1ceb26ab';
 const requiredCategories = [
   'c1-compatibility', 'arithmetic', 'algebra', 'fractions', 'exponents', 'precedence', 'equations', 'symbols',
   'latex', 'mixed', 'escaping', 'malformed', 'unsupported', 'ambiguous', 'educational', 'options', 'code',
-  'cross-version',
+  'cross-version', 'nesting',
 ];
 
 const pairs: MnFixture[] = raw.map(p => mnFixtureSchema.parse(p));
@@ -71,6 +71,22 @@ describe('1.3 proposed math-normalization corpus (annotations only)', () => {
     if (declared === 0 && c2.prompt !== 'UNRESOLVED') expect(c2.prompt).toBe(deriveC1(p));
     // R-4: mathMarkup is part of prompt identity.
     if (declared === 1 && c2.prompt !== 'UNRESOLVED') expect(['DISTINCT', 'INVALID']).toContain(c2.prompt);
+  });
+  it.each(pairs.filter(p => p.proposedC2.opaque))('$id: OPAQUE annotations are coherent', (p) => {
+    const invalidSide = p.proposedC2.invalid?.side;
+    for (const o of p.proposedC2.opaque!) {
+      expect(o.detail !== undefined).toBe(o.cause === 'OUTSIDE_GRAMMAR');
+      const sides = { LEFT: [p.left], RIGHT: [p.right], BOTH: [p.left, p.right] }[o.side];
+      expect(sides.every(s => s.prompt.mathMarkup)).toBe(true);
+      const overlaps = invalidSide !== undefined && (invalidSide === 'BOTH' || o.side === 'BOTH' || invalidSide === o.side);
+      expect(overlaps).toBe(false);
+    }
+  });
+  it('covers every MALFORMED_MATH code and every OUTSIDE_GRAMMAR detail (AC-06, AC-07)', () => {
+    const codes = new Set(pairs.map(p => p.proposedC2.invalid?.code));
+    const details = new Set(pairs.flatMap(p => p.proposedC2.opaque ?? []).map(o => o.detail));
+    expect(malformedCodes.filter(c => !codes.has(c))).toEqual([]);
+    expect(outsideGrammarDetails.filter(d => !details.has(d))).toEqual([]);
   });
   it.each(pairs.filter(p => p.relatedFrozen))('$id: related frozen pairs exist', (p) => {
     for (const id of p.relatedFrozen!) expect(frozenById.has(id)).toBe(true);
