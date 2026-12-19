@@ -31,7 +31,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "CANONICAL_EQUIVALENT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT"
+        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "CANONICAL_EQUIVALENT",
+        "D12 + strip spaces around LF (PROSE only)": "CANONICAL_EQUIVALENT"
       },
       "agreement": {
         "raw": false,
@@ -39,7 +41,9 @@
         "nfkc": false,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0044",
@@ -127,7 +131,9 @@
         "nfkc": "CANONICAL_EQUIVALENT",
         "nfc+ws(all)": "CANONICAL_EQUIVALENT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT"
+        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "CANONICAL_EQUIVALENT",
+        "D12 + strip spaces around LF (PROSE only)": "CANONICAL_EQUIVALENT"
       },
       "agreement": {
         "raw": false,
@@ -135,7 +141,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0044",
@@ -181,7 +189,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "CANONICAL_EQUIVALENT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT"
+        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": false,
@@ -189,7 +199,9 @@
         "nfkc": false,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": false,
+        "D12 + strip spaces around LF (PROSE only)": false
       },
       "leftCodepoints": [
         "U+0020",
@@ -246,7 +258,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "CANONICAL_EQUIVALENT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT"
+        "nfc+ws(prose only)": "CANONICAL_EQUIVALENT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": false,
@@ -254,7 +268,9 @@
         "nfkc": false,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": false,
+        "D12 + strip spaces around LF (PROSE only)": false
       },
       "leftCodepoints": [
         "U+0044",
@@ -308,7 +324,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -316,7 +334,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0044",
@@ -372,7 +392,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -380,7 +402,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0044",
@@ -445,7 +469,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -453,7 +479,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0057",
@@ -526,7 +554,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -534,7 +564,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0053",
@@ -579,7 +611,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -587,7 +621,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0057",
@@ -636,7 +672,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -644,7 +682,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0045",
@@ -697,7 +737,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -705,7 +747,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0045",
@@ -752,7 +796,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -760,7 +806,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0043",
@@ -818,7 +866,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -826,7 +876,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0050",
@@ -871,7 +923,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "CANONICAL_EQUIVALENT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -879,7 +933,9 @@
         "nfkc": true,
         "nfc+ws(all)": false,
         "nfkc+ws(all)": false,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0069",
@@ -932,7 +988,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "CANONICAL_EQUIVALENT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -940,7 +998,9 @@
         "nfkc": true,
         "nfc+ws(all)": false,
         "nfkc+ws(all)": false,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0070",
@@ -986,7 +1046,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -994,7 +1056,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0057",
@@ -1056,7 +1120,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -1064,7 +1130,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0045",
@@ -1132,7 +1200,9 @@
         "nfkc": "CANONICAL_EQUIVALENT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "CANONICAL_EQUIVALENT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -1140,7 +1210,9 @@
         "nfkc": false,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": false,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0057",
@@ -1185,7 +1257,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -1193,7 +1267,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0049",
@@ -1254,7 +1330,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -1262,7 +1340,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0045",
@@ -1317,7 +1397,9 @@
         "nfkc": "DISTINCT",
         "nfc+ws(all)": "DISTINCT",
         "nfkc+ws(all)": "DISTINCT",
-        "nfc+ws(prose only)": "DISTINCT"
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
       },
       "agreement": {
         "raw": true,
@@ -1325,7 +1407,9 @@
         "nfkc": true,
         "nfc+ws(all)": true,
         "nfkc+ws(all)": true,
-        "nfc+ws(prose only)": true
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
       },
       "leftCodepoints": [
         "U+0044",
@@ -1389,7 +1473,46 @@
     "nfkc": "17/21",
     "nfc+ws(all)": "19/21",
     "nfkc+ws(all)": "18/21",
-    "nfc+ws(prose only)": "21/21"
+    "nfc+ws(prose only)": "21/21",
+    "D12 (T1+T2 all; T3 declared PROSE only)": "19/21",
+    "D12 + strip spaces around LF (PROSE only)": "19/21"
+  },
+  "optionRows": [
+    {
+      "id": "QE-038",
+      "category": "mcq",
+      "expected": "DISTINCT",
+      "results": {
+        "raw": "DISTINCT",
+        "nfc": "DISTINCT",
+        "nfkc": "DISTINCT",
+        "nfc+ws(all)": "DISTINCT",
+        "nfkc+ws(all)": "DISTINCT",
+        "nfc+ws(prose only)": "DISTINCT",
+        "D12 (T1+T2 all; T3 declared PROSE only)": "DISTINCT",
+        "D12 + strip spaces around LF (PROSE only)": "DISTINCT"
+      },
+      "agreement": {
+        "raw": true,
+        "nfc": true,
+        "nfkc": true,
+        "nfc+ws(all)": true,
+        "nfkc+ws(all)": true,
+        "nfc+ws(prose only)": true,
+        "D12 (T1+T2 all; T3 declared PROSE only)": true,
+        "D12 + strip spaces around LF (PROSE only)": true
+      }
+    }
+  ],
+  "optionSummary": {
+    "raw": "1/1",
+    "nfc": "1/1",
+    "nfkc": "1/1",
+    "nfc+ws(all)": "1/1",
+    "nfkc+ws(all)": "1/1",
+    "nfc+ws(prose only)": "1/1",
+    "D12 (T1+T2 all; T3 declared PROSE only)": "1/1",
+    "D12 + strip spaces around LF (PROSE only)": "1/1"
   },
   "probes": {
     "QE-013 NFD->NFC": {

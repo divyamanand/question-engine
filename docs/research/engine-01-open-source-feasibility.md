@@ -1,13 +1,13 @@
 # Engine 01 — Subproblem 1.1A: Open-source feasibility
 
-Status: **research report, 2026-12-19. Recommendations only.** Nothing here approves a dependency, changes the 1.1 policy or labels, or authorizes implementation. No library has been added to the application. Every "Adopt" below is a recommendation that still needs owner and architecture approval (see §11).
+Status: **research report, 2026-12-19; re-run against the revised dataset (§2.2) and the final owner-approved dataset (§2.3) the same day.** The owner ruled on its recommendations on 2026-12-19 (OD17–OD24 in `docs/engine-01/1.1-adr-equivalence.md`). The selections are approved, but no library is added until its milestone. Nothing here approves a dependency, changes the 1.1 policy or labels, or authorizes implementation. No library has been added to the application. Every "Adopt" below is a recommendation that still needs owner and architecture approval (see §11).
 
 | Item | Value |
 | --- | --- |
 | Starting commit | `0cfa4fd04ed7bae7461c0202a96c70f987e93dce` |
 | Branch | `research/01-1a-open-source-feasibility` |
 | Inputs read | `docs/product-charter.md`, `docs/engine-01/1.1-equivalence-policy.md`, `fixtures/engine-01/1.1/*` at `0cfa4fd` (59 PROPOSED pairs, read-only; `pairs.json` sha256 `51d84ee8…72b5`, enforced by `experiments/lib.mjs`) |
-| Not evaluated | The revised and extended fixture set (97 pairs) on branch `feat/01-1-equivalence-policy` (`c16a61d`), which appeared while this research was running. Compared read-only for QE-001..059: only **QE-042** changed label (prompt CANONICAL_EQUIVALENT → EXACT, as F-1 here suggests), and every MCQ record gained `selectionMode: "SINGLE"\|…` (cf. F-3/D-3). No conclusion in this report flips. Re-run with `FIXTURES_SHA256=<hash>` after the 1.1 review |
+| Re-run | Against the revised 97-pair dataset of PR #2: commit `bf6e16d0e60e24308acd3911a2d64ad34b02741a`, `pairs.json` sha256 `82b13765…66b3`. Outputs in `results/dataset-bf6e16d/`. Results and every changed conclusion are in §2.2. Owner decisions are now tracked as OD01–OD24 in `docs/engine-01/1.1-owner-approval.md`; §11 maps this report's items onto them |
 | Experiment workspace | `research/engine-01-1a/` (own `package.json` and lockfile; not covered by root `tsconfig`, Vitest projects, ESLint or Prettier globs) |
 | Runtime for every experiment | Node 24.22.2 (V8 13.6.233.17, Unicode 17.0, ICU 78.3), darwin-arm64 (from `results/*.json → environment`). Matches `.nvmrc` = 24 |
 | Raw outputs | `research/engine-01-1a/results/*.json` (inputs, outputs, versions; timings vary per run) |
@@ -16,11 +16,11 @@ Status: **research report, 2026-12-19. Recommendations only.** Nothing here appr
 
 | Candidate | Engine 1 role | Recommendation | Main reason |
 | --- | --- | --- | --- |
-| Native `String.prototype.normalize` (NFC), `isWellFormed` | Text canonicalization (1.2) | **Adopt** | NFC plus prose-only whitespace treatment matched 21/21 text fixtures (Exp. B). Zero dependencies |
+| Native `String.prototype.normalize` (NFC), `isWellFormed` | Text canonicalization (1.2) | **Adopt** | NFC plus prose-only whitespace treatment matched 21/21 text fixtures (Exp. B). On the revised dataset the policy's own rule (D12) matches 25/27; the two misses are the DISPUTED QE-014/015 (§2.2). Zero dependencies |
 | `canonicalize` 5.1.0 (RFC 8785) | Canonical serialization (1.7) | **Adopt** | 6/6 upstream RFC vectors, 26/26 Appendix B numbers, rejects lone surrogates (Exp. D). Zero dependencies, 36 KB |
 | `node:crypto` SHA-256 | Fingerprint digest (1.7) | **Adopt** | Same digest from `node:crypto`, WebCrypto and the system `shasum`/`openssl` (Exp. D) |
 | `fast-check` 5.0.1 (+ `@fast-check/vitest` 0.6.2) | Property, metamorphic and boundary tests (1.2–1.9) | **Adopt (dev-only)** | Works with Vitest 4.1.12. Found and reported a seeded counterexample for a wrong canonicalizer (Exp. E) |
-| QTI 3 via `@longsightgroup/qti3-core` 0.13.4 | Question representation | **Adapt a subset as vocabulary; Reference for the library; retain our own domain contracts** | QTI cannot encode UNSPECIFIED order. qti3 caught 3 of 6 invalid MCQ fixtures and silently turns a schema-invalid empty key into "no key" (Exp. A). The library is single-maintainer, 7 months old |
+| QTI 3 via `@longsightgroup/qti3-core` 0.13.4 | Question representation | **Adapt a subset as vocabulary; Reference for the library; retain our own domain contracts** | QTI cannot encode UNSPECIFIED order. qti3 caught 3 of 6 invalid MCQ fixtures (6 of 13 on the revised dataset, §2.2) and silently turns a schema-invalid empty key into "no key" (Exp. A). The library is single-maintainer, 7 months old |
 | Cortex Compute Engine 0.173.0 | Limited math representation (1.3) | **Adapt, deferred and conditional** (only `canonical:false`, only for explicitly delimited LaTeX spans, only after the 1.3 math-syntax decision) | The default canonical parse erased 9 of 19 task distinctions, e.g. `2+3` → `5`. Non-canonical parse kept 19 of 19. It also parses prose as "valid" math (Exp. C). `mathjs` 15.3.0 is the alternative if 1.3 chooses ASCII math syntax (§5.3.1) |
 | `json-canonicalize` 3.0.1 | Alternative JCS | **Reject** | Accepts lone surrogates, which RFC 8785 requires to be rejected (Exp. D) |
 | Question Commons (`@teacherdotdev/question-commons` 0.3.1) | Import formats | **Reference only** (future import adapter, not Engine 1) | No option IDs, no order semantics, cannot represent a missing answer key |
@@ -76,6 +76,58 @@ On 2026-12-19, the branch was cloned into an empty directory and `npm ci && npm 
 
 `npm ci` prints `EBADENGINE` warnings for `ce-latest` and Cortex's dependency tree. `ce-latest` is an npm alias of Cortex 0.228.0, installed only to measure version drift. See §3.2.
 
+### 2.2 Re-run against the revised dataset (`bf6e16d`)
+
+Command, from `research/engine-01-1a/` on Node 24.22.2:
+
+```sh
+FIXTURES_REV=bf6e16d0e60e24308acd3911a2d64ad34b02741a \
+FIXTURES_SHA256=82b13765ba5b5d08c6d146dfc9c7e9f75f0cbb78e6165e3c0aacf9c940e266b3 \
+RESULTS_DIR=results/dataset-bf6e16d npm run all
+```
+
+Harness changes for the re-run (the baseline outputs in `results/` are unchanged apart from timings and the added fields):
+
+| Experiment | Change |
+| --- | --- |
+| A | Selects every MCQ pair (41) instead of a fixed list of 19. QE-049/050 stay out: bank and version rules are outside QTI. QTI `cardinality` comes from `prompt.selectionMode` when declared (D11); before, it was derived from the key |
+| B | Selects text-only pairs structurally (27). Adds the policy as written (D12: T1 + T2 on all text, T3 only on declared PROSE) and a variant that also strips spaces around LF. Adds a section for pairs that differ only in option text (3) |
+| D | The JCS differential covers every record (194) instead of the first 59 pairs |
+| C, C2, E | No fixture input; re-run unchanged |
+
+Results:
+
+| Check | Baseline (59 pairs) | Revised (97 pairs) | Reading |
+| --- | --- | --- | --- |
+| B, NFC + ws (prose only), this report's earlier winner | 21/21 | **26/27** | Fails QE-078 (CRLF in code). The rule skipped line endings in code; D12/T2 normalizes them everywhere |
+| B, D12 as written | 19/21 | **25/27** | Fails only QE-014/015, which are DISPUTED: they declare no `bodyKind`, so T3 does not apply. With the OD02 ★ relabel to DISTINCT, 27/27 |
+| B, D12 + strip spaces around LF | 19/21 | 25/27 | Identical to D12 on every fixture: no pair tests the extra rule |
+| B, option-text pairs (QE-038, 092, 093) | — | D12 3/3; earlier winner 2/3 | QE-093 (trailing space in option text) stays DISTINCT only if undeclared text is not trimmed |
+| A, invalid MCQ pairs caught by qti3 | 3/6 | **6/13** | New catches: QE-063 (SINGLE with two keys), QE-085 (both sides duplicate IDs), QE-095 (repeated key, caught only as a cardinality error because the record is SINGLE). Misses: QE-045, 047, 048, 065, 074, 075, 084 |
+| A, valid MCQ pairs, QTI parse + our remap layer | 11/13 (QE-042 was then labelled CANONICAL_EQUIVALENT) | **24/28** | Misses QE-055 and QE-072 (UNSPECIFIED and contradictory order: no QTI encoding), QE-093 and QE-097 (new limitations L-12, L-13) |
+| D, JCS differential `canonicalize` vs `json-canonicalize` | 118 records, 0 mismatches | 194 records, 0 mismatches | Unchanged |
+| C, C2, E | — | identical apart from timings | Unchanged |
+
+Changed conclusions:
+
+1. Exp. B's earlier 21/21 relied on treating undeclared text as prose, and on skipping line endings in code. Both contradict D12. The text recommendation (native NFC, body-kind-gated whitespace) stands; the rule to implement is D12, not the earlier probe.
+2. qti3's validator is weaker than measured before: it misses 7 of 13 invalid MCQ pairs. This strengthens "own contracts; qti3 for interchange only".
+3. No recommendation in §1 flips.
+
+### 2.3 Re-run against the final approved dataset (`6de7432`)
+
+All 97 pairs are owner-approved (2026-12-19). Dataset: commit `6de7432b9a58f536555dfc9f78e2368345b315c9`, `pairs.json` sha256 `10a199a948d96411ea7992f553fae0b3f69224dff8c65b64cc465b1a1ceb26ab`. Outputs are in `results/dataset-6de7432/`. Command: as in §2.2, with those two values and `RESULTS_DIR=results/dataset-6de7432`.
+
+| Check | Revised (`bf6e16d`) | Final (`6de7432`) | Why it changed |
+| --- | --- | --- | --- |
+| B, D12 as written | 25/27 | **27/27** | QE-014/015 relabelled DISTINCT (OD02) |
+| B, earlier winner (NFC + ws, prose only) | 26/27 | 24/27 | It still trims undeclared text (QE-014/015) and skips line endings in code (QE-078) |
+| B, option-text pairs, D12 | 3/3 | 3/3 | — |
+| A, invalid MCQ pairs caught by qti3 | 6/13 | **5/13** | QE-095 is now MULTIPLE (OD23), so qti3's cardinality check no longer catches the repeated key |
+| A, valid MCQ pairs, QTI parse + our remap layer | 24/28 | 23/28 | QE-069 is now UNRESOLVED (OD06). The positional-reference lint is ours; QTI has no equivalent |
+| D, JCS differential | 194 records, 0 mismatches | 194 records, 0 mismatches | — |
+| C, C2, E | — | identical apart from timings | No fixture input |
+
 ## 3. Comparative capability matrix
 
 ### 3.1 Maturity, licensing and footprint
@@ -116,7 +168,7 @@ Key: ✔ verified by experiment; ◐ partial (the gap is stated); ✘ verified a
 | NFC canonical equivalence (1.2) | ✔ B: QE-013 | — | — | — | — | — | — | — |
 | No NFKC / confusable folding (1.2) | ✔ B: QE-029/030 stay distinct with NFC | — | — | — | — | — | — | — |
 | Prose vs code whitespace (1.2) | ◐ primitives only; the body-kind rule is ours | — | — | — | — | — | — | — |
-| Reject ill-formed UTF-16 (1.2) | ✔ `isWellFormed` | ✔ throws | — | — | — | — | — | — |
+| Reject ill-formed UTF-16 (1.2; no policy rule yet, OD24) | ✔ `isWellFormed` | ✔ throws | — | — | — | — | — | — |
 | Math notation structure (1.3) | ✘ | — | — | — | ◐ MathML passthrough | ◐ C: `canonical:false` only | — | reference (STACK ladder) |
 | MCQ option identity and remap (1.4) | — | — | — | — | ◐ A: identifiers parsed; remapping is ours | — | ✘ no option IDs | reference |
 | Order semantics IMMATERIAL / MEANINGFUL / UNSPECIFIED (1.4) | — | — | — | — | ◐ A: boolean `shuffle` only; UNSPECIFIED not representable | — | ✘ no order field | ◐ boolean flag (Moodle, Numbas) |
@@ -162,7 +214,7 @@ Short verdicts; evidence is in the linked sections. "n.m." means not measured.
 | Numbas | Apache-2.0; bundled decimal.js, knockout (MIT), seedrandom (BSD) and others. Vendored i18next/parsel files have no license header | Yes | NOTICE/attribution | Yes for Apache files; check each vendored file |
 | Moodle, STACK | GPL-3.0-or-later (per-file headers); STACK docs CC BY-SA 4.0 | Running it is allowed, but linking or copying code into our service makes it a derivative work | Copyleft for distributed derivatives | **No**. Design ideas only, no code, and no verbatim copying of docs |
 
-Project-side gap: this repository has **no LICENSE file** and `package.json` is `"private": true`. Whether Apache/MIT notices must ship, and whether GPL boundaries matter for a hosted service, depends on how the project is licensed and distributed. That is an owner decision (§11, D-5). Every recommended runtime dependency is MIT or Apache-2.0, which is compatible with either a proprietary or an open-source license.
+Project-side gap: this repository has **no LICENSE file** and `package.json` is `"private": true`. Whether Apache/MIT notices must ship, and whether GPL boundaries matter for a hosted service, depends on how the project is licensed and distributed. That is an owner decision (§11, R-5). Every recommended runtime dependency is MIT or Apache-2.0, which is compatible with either a proprietary or an open-source license.
 
 ## 5. Experiment results
 
@@ -188,7 +240,7 @@ Results for the 19 MCQ fixtures (parse + `validateAssessmentItem`, qti3-core 0.1
 | QE-036 | CANONICAL_EQUIVALENT (answer conflict) | — | different | CANONICAL_EQUIVALENT ✔ |
 | QE-037 | EXACT (incomplete) | — | equal | EXACT ✔ |
 | QE-038, 039, 040 | DISTINCT | — | different | DISTINCT ✔ |
-| QE-042 | CANONICAL_EQUIVALENT | — | equal | **EXACT** (see §10, F-1) |
+| QE-042 | CANONICAL_EQUIVALENT (EXACT in the revised dataset) | — | equal | **EXACT** (see §10, F-1) |
 | QE-043 duplicate IDs | INVALID | `choice.identifier.duplicate` | — | INVALID ✔ |
 | QE-044 dangling key | INVALID | `response.correctResponse.reference` | — | INVALID ✔ |
 | QE-046 no options | INVALID | `interaction.choices.required` (parse fails) | — | INVALID ✔ |
@@ -208,7 +260,7 @@ Approach comparison:
 
 Timing: `parseQtiXml` + `validateAssessmentItem` for a 3-option MCQ averaged 31.5 µs (`results/perf.json`).
 
-Recommendation: **adapt a subset of QTI vocabulary into our own Zod contracts**. Keep qti3-core as **reference / future import-export adapter only**, re-evaluated when QTI interchange is actually needed. Note that QTI also models cardinality (`single`/`multiple`, `max-choices`) as part of the item, not the answer, while our fixtures do not represent it at all (owner decision D-3).
+Recommendation: **adapt a subset of QTI vocabulary into our own Zod contracts**. Keep qti3-core as **reference / future import-export adapter only**, re-evaluated when QTI interchange is actually needed. Note that QTI also models cardinality (`single`/`multiple`, `max-choices`) as part of the item, not the answer, while our fixtures do not represent it at all (owner decision R-3).
 
 ### 5.2 B — Unicode and text representation (native JS)
 
@@ -231,12 +283,12 @@ Probes (`results/b-unicode-text.json → probes`):
 | QE-029 `10²` | NFKC → `102` | NFKC is forbidden (D04 confirmed) |
 | QE-056 `½` | NFKC → `1⁄2` with **U+2044 FRACTION SLASH**, not `/` | Even NFKC would not make QE-056 equal. It is a math-syntax decision, not a Unicode one |
 | QE-030 Latin `a` vs Cyrillic `а` | Distinct under every form | Confusable detection (UTS #39) is not native. If ever wanted, it belongs to semantic review, not identity |
-| NBSP U+00A0 | NFC keeps it; NFKC → U+0020; JS `\s` matches it, `[ \t]` does not | Which characters count as "prose whitespace" is a policy choice (D-2) |
+| NBSP U+00A0 | NFC keeps it; NFKC → U+0020; JS `\s` matches it, `[ \t]` does not | Which characters count as "prose whitespace" is a policy choice (R-2) |
 | ZWSP U+200B | Survives NFC; not matched by `\s` | Invisible characters remain identity-relevant unless the policy says otherwise |
 | Lone surrogate | `isWellFormed()` = false | Validate before canonicalization and hashing |
 | Locale case | `'i'.toLocaleUpperCase('tr')` = `İ` | Supports the "no blanket case folding" rule |
 
-Limitation: the 21/21 depends entirely on code fixtures carrying `bodyKind: "CODE"`. No prose fixture has an explicit `bodyKind`. QE-024 is mixed: prose with an inline code span. **Which kind applies when `bodyKind` is absent, and how inline code or math spans inside prose are handled, are owner decisions (D-1).** No library makes that call.
+Limitation: the 21/21 depends entirely on code fixtures carrying `bodyKind: "CODE"`. No prose fixture has an explicit `bodyKind`. QE-024 is mixed: prose with an inline code span. **Which kind applies when `bodyKind` is absent, and how inline code or math spans inside prose are handled, are owner decisions (R-1).** No library makes that call.
 
 Timing: NFC of 1,088 UTF-16 code units of NFD prose took 1.47 µs on average (`results/perf.json`).
 
@@ -266,7 +318,7 @@ Failure examples with the default canonical mode (0.173.0 and 0.228.0 agree):
 
 The fixture probes QE-019 to QE-022 were preserved in every mode: `x>3` vs `x<3`, `2+3` vs `4+5`, `2\times(3+4)` vs `2\times3+4`, `2-3` vs `2+3`. They test operator change, not simplification, so they are not a strong test of Cortex.
 
-In `canonical:false` mode, notation-only differences unify. `\frac{1}{2}` and `1/2` both give `["Divide",1,2]`, and `2\times3` and `2\cdot3` both give `["Multiply",2,3]`. Whether such unification is permitted is part of the open math-syntax decision. QE-056 stays UNRESOLVED.
+In `canonical:false` mode, notation-only differences unify. `\frac{1}{2}` and `1/2` both give `["Divide",1,2]`, and `2\times3` and `2\cdot3` both give `["Multiply",2,3]`. Whether such unification is permitted is part of the open math-syntax decision. QE-056's label is open: OD16 in the 1.1 checklist recommends DISTINCT under `c_1`, because no record field can mark it UNRESOLVED without a math detector.
 
 Extraction hazards (`canonical:false`, 0.173.0). Every one reports `isValid: true`:
 
@@ -388,6 +440,9 @@ Bounded registry scan on 2026-12-19: `npm search` for "latex math parser ast", "
 | L-9 | JCS silently drops `undefined` and serializes `Map` as `{}` | Exp. D | Validate first; hash plain projections only |
 | L-10 | `json-canonicalize` accepts lone surrogates | Exp. D | Rejected |
 | L-11 | Moodle restore hash ignores structure | §5.6 | Do not copy |
+| L-12 | qti3 trims choice text: `"5 "` and `"5"` parse to the same choice | §2.2, QE-093 | An interchange adapter must keep option text as written, or the import changes identity |
+| L-13 | A QTI item has no time limit: `qti-time-limits` sits on tests and sections | §2.2, QE-097 | A required assessment constraint (D01) has no item-level QTI home; our contract keeps it |
+| L-14 | qti3 accepts a single-option choice interaction and duplicate option text after NFC | §2.2, QE-074, QE-075 | Our validation must add TOO_FEW_OPTIONS and DUPLICATE_OPTION_CONTENT |
 
 Threats to validity: the labels are PROPOSED, not approved, so "agreement" scores measure consistency with the draft policy, not correctness. The Cortex probes are hand-picked (22), not exhaustive. Timings come from one laptop, measured over a few thousand iterations, and are not SLO baselines. qti3 was tested at the npm release 0.13.4; the repository head (`cca6efa`) is newer. Sub-agent source reviews were spot-checked, not fully re-verified.
 
@@ -399,9 +454,9 @@ Threats to validity: the labels are PROPOSED, not approved, so "agreement" score
 | Option-ID removal and answer-reference remapping | qti3 parses IDs but has no identity semantics. Moodle and Numbas use positions or rows |
 | Invalid-input rules (duplicate text, blank stem, empty known key, bank scope, version ≥ 1) | qti3 covers 3 of 6 MCQ rules. The other 3 and both scope rules are ours |
 | Body-kind policy (prose, code, math, mixed) and prose whitespace set | Policy choice. Native primitives suffice to implement it |
-| Math-span delimiting and the allowed notation unification | Cortex parses whatever it is given (L-7) |
+| Math-span delimiting and the allowed notation unification (no MATH body kind exists in v1; OD16, OD21) | Cortex parses whatever it is given (L-7) |
 | Fingerprint projection (which fields, in which shape) | JCS/SHA-256 only serialize and digest what we hand them |
-| Precedence: conflict > incomplete > restore > duplicate, plus scope | Educational lifecycle policy (D07) |
+| Admission precedence (the ten-row table: invalid sides, version, undecidable, distinct, cross-bank, conflict, incomplete, restore, duplicate) | Educational lifecycle policy (D07, refined by D14) |
 | Representation versioning and transactional uniqueness | PostgreSQL + TypeORM design (1.8/1.9) |
 | Domain-specific fast-check generators | fast-check supplies primitives only |
 
@@ -426,7 +481,7 @@ Unit: ideal engineer-days for one developer familiar with the codebase, includin
 | --- | --- | --- | --- |
 | `CanonicalSerializer` + `Digest` adapters | 1 function (`canonicalize`), 1 API (`createHash`) | 0.5–1 d | Behavior verified. Mostly typing the JSON-value input and pinning tests to the digests in §5.4 |
 | fast-check setup in the root Vitest config | `test.prop`, `fc.*` arbitraries | 0.5 d setup, then ~0.5 d per domain generator | Compatibility verified (Exp. E). Generators for valid and invalid MCQs are new work |
-| `TextCanonicalizer` (custom, native) | `normalize`, `isWellFormed`, regex | 2–4 d | Logic is small. Cost is in the policy details (D-1, D-2) and boundary tests |
+| `TextCanonicalizer` (custom, native) | `normalize`, `isWellFormed`, regex | 2–4 d | Logic is small. Cost is in the policy details (R-1, R-2) and boundary tests |
 | MCQ contracts + validation + remap (custom; QTI vocabulary) | none (Zod already a dependency) | 3–5 d | Six invalid rules, the tri-state order and the null key are all ours (Exp. A) |
 | `MathNotationParser` on Cortex (conditional) | `ComputeEngine`, `parse(…, {canonical:false})`, `.json` | 3–6 d **after** the math-syntax decision | Wrapper is small. Span delimiting, rejecting prose-as-math, notation rules and a version-pinning regression suite are not |
 | QTI import/export via qti3 (deferred) | `parseQtiXml`, `validateAssessmentItem`, writer | 5–10 d when needed | Mapping table done. Lossy cases and XML round-trip testing remain |
@@ -436,7 +491,7 @@ Unit: ideal engineer-days for one developer familiar with the codebase, includin
 | Milestone | Runtime dependency | Dev dependency | Custom |
 | --- | --- | --- | --- |
 | 1.2 Text normalization | none (native) | `fast-check`, `@fast-check/vitest` | `TextCanonicalizer`, body-kind policy |
-| 1.3 Limited math | none until D-4 is decided; then either `@cortex-js/compute-engine` **0.173.0 exact** (LaTeX) or `mathjs` **15.3.0 exact** (ASCII math) | same | span delimiting, notation rules |
+| 1.3 Limited math | none until R-4 is decided; then either `@cortex-js/compute-engine` **0.173.0 exact** (LaTeX) or `mathjs` **15.3.0 exact** (ASCII math) | same | span delimiting, notation rules |
 | 1.4 Type-specific payload (MCQ) | none (Zod) | same | contracts, invalid rules, remap |
 | 1.5 Tree representation | none | same | tree contract |
 | 1.6 Solution representation | none | same | answer contract, null vs empty |
@@ -446,22 +501,24 @@ Unit: ideal engineer-days for one developer familiar with the codebase, includin
 
 Findings for the 1.1 fixture review (not changed here, because fixtures are read-only in this task):
 
-| # | Finding | Suggested action at 1.1 review |
-| --- | --- | --- |
-| F-1 | QE-042's prompts are byte-identical; only the order of the answer set differs. The label `prompt: CANONICAL_EQUIVALENT` arguably should be `EXACT`, with the set ordering handled on the solution axis | Owner to confirm the label |
-| F-2 | No prose fixture carries `bodyKind`. Only code fixtures do | Decide the default (D-1) and consider adding explicit kinds |
-| F-3 | MCQ fixtures do not represent selection cardinality (single vs multiple), which QTI treats as part of the item | Decide whether cardinality is a prompt constraint (D-3) |
+| # | Finding | Suggested action at 1.1 review | Status at `bf6e16d` |
+| --- | --- | --- | --- |
+| F-1 | QE-042's prompts are byte-identical; only the order of the answer set differs. The label `prompt: CANONICAL_EQUIVALENT` arguably should be `EXACT`, with the set ordering handled on the solution axis | Owner to confirm the label | Relabelled EXACT by the AI audit; awaits owner approval with the pair |
+| F-2 | No prose fixture carries `bodyKind`. Only code fixtures do | Decide the default (R-1) and consider adding explicit kinds | Open: OD02 (labels) and OD17 (contract) |
+| F-3 | MCQ fixtures do not represent selection cardinality (single vs multiple), which QTI treats as part of the item | Decide whether cardinality is a prompt constraint (R-3) | Proposed D11: explicit `selectionMode`; bounds are OD22 |
 
 ## 11. Remaining decisions requiring owner approval
 
-| ID | Decision | Options | Recommendation |
-| --- | --- | --- | --- |
-| D-1 | Default body kind when `bodyKind` is absent; handling of inline code or math spans inside prose | (a) default PROSE; (b) require an explicit kind; (c) default to no whitespace treatment | (b) require an explicit kind for new content. The safe fallback is (c) |
-| D-2 | Which characters count as prose whitespace | `[ \t]` only; also NBSP; all of JS `\s` | `[ \t]` + CR/LF only for v1. Add others by explicit decision |
-| D-3 | Is selection cardinality / `max-choices` part of prompt identity? | yes / no | Yes. It changes the task (QTI agrees) |
-| D-4 | 1.3 math scope and syntax: delimited LaTeX via Cortex `canonical:false`, ASCII math via mathjs `parse`, or text-only identity | Cortex / mathjs / text-only v1 | Text-only for v1 unless a concrete fixture set needs structure |
-| D-5 | Project license and distribution model (no LICENSE file today) | proprietary / OSS license | Decide before adding any runtime dependency. All recommended ones are MIT/Apache-2.0 |
-| D-6 | Node runtime path if Cortex is adopted | stay on Node 24 and pin 0.173.0 / move to Node 26 | Stay on 24 and pin. Revisit with Node's LTS schedule |
-| D-7 | Approve adding `canonicalize` (runtime) and `fast-check` + `@fast-check/vitest` (dev) to the root manifest at their milestones | approve / reject | Approve, exact-pinned |
-| D-8 | QTI posture | own contracts with QTI vocabulary / QTI as the domain model | Own contracts with QTI vocabulary; qti3 only for future interchange |
-| D-9 | QE-042 label (F-1) | keep / change to EXACT | Change to EXACT, pending the 1.1 review |
+The items were renamed from D-1..D-9 to R-1..R-9 so they do not collide with the policy's D01–D19. The owner rules on them through the single checklist in `docs/engine-01/1.1-owner-approval.md`; the last column says where.
+
+| ID | Decision | Options | Recommendation | Ruled as (all APPROVED 2026-12-19, ★ option) |
+| --- | --- | --- | --- | --- |
+| R-1 | Default body kind when `bodyKind` is absent; handling of inline code or math spans inside prose | (a) default PROSE; (b) require an explicit kind; (c) default to no whitespace treatment | (b) require an explicit kind for new content. The safe fallback is (c) | OD02 (fallback, labels) and OD17 (contract) |
+| R-2 | Which characters count as prose whitespace | `[ \t]` only; also NBSP; all of JS `\s` | `[ \t]` + CR/LF only for v1. Add others by explicit decision | D12 and OD08 (already the policy) |
+| R-3 | Is selection cardinality / `max-choices` part of prompt identity? | yes / no | Yes. It changes the task (QTI agrees) | D11 (cardinality); OD22 (bounds) |
+| R-4 | 1.3 math scope and syntax: delimited LaTeX via Cortex `canonical:false`, ASCII math via mathjs `parse`, or text-only identity | Cortex / mathjs / text-only v1 | Text-only for v1 unless a concrete fixture set needs structure | OD16 (labels) and OD21 (dependency) |
+| R-5 | Project license and distribution model (no LICENSE file today) | proprietary / OSS license | Decide before the first runtime dependency ships (1.7). All recommended ones are MIT/Apache-2.0 | OD18 |
+| R-6 | Node runtime path if Cortex is adopted | stay on Node 24 and pin 0.173.0 / move to Node 26 | Moot while the parser is deferred | OD21 |
+| R-7 | Approve adding `canonicalize` (runtime) and `fast-check` + `@fast-check/vitest` (dev) to the root manifest at their milestones | approve / reject | Approve, exact-pinned. `@fast-check/vitest` 0.6.2 peers `vitest ^4.1.0 \|\| ^5.0.0`; the root has 4.1.12 | OD19 |
+| R-8 | QTI posture | own contracts with QTI vocabulary / QTI as the domain model | Own contracts with QTI vocabulary; qti3 only for future interchange | OD20 |
+| R-9 | QE-042 label (F-1) | keep / change to EXACT | Change to EXACT | Applied by the AI audit; owner approves it with the pair |

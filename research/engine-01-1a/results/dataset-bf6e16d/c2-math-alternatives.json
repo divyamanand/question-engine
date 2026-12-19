@@ -1,0 +1,317 @@
+{
+  "environment": {
+    "node": "24.22.2",
+    "v8": "13.6.233.17-node.63",
+    "unicode": "17.0",
+    "icu": "78.3",
+    "platform": "darwin-arm64",
+    "fixtures": {
+      "path": "fixtures/engine-01/1.1/pairs.json",
+      "commit": "bf6e16d0e60e24308acd3911a2d64ad34b02741a",
+      "count": 97,
+      "sha256": "82b13765ba5b5d08c6d146dfc9c7e9f75f0cbb78e6165e3c0aacf9c940e266b3"
+    },
+    "packages": {
+      "mathjs": "15.3.0",
+      "@unified-latex/unified-latex-util-parse": "1.8.4"
+    }
+  },
+  "summary": {
+    "mathjs": "15/15",
+    "unifiedLatex": "14/15"
+  },
+  "rows": [
+    {
+      "id": "QE-019",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "QE-020",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "QE-021",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "QE-022",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: evaluate vs answer",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: commuted sum",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: grouping vs value",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: commuted inequality",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: additive identity",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: unreduced fraction",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: double negation",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: power vs product",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: commuted product",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "task: sqrt simplification",
+      "mathjs": {
+        "same": false,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "preserves"
+      }
+    },
+    {
+      "id": "notation only: spacing",
+      "mathjs": {
+        "same": true,
+        "verdict": "preserves"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "WRONG"
+      }
+    },
+    {
+      "id": "notation only: frac vs slash",
+      "mathjs": {
+        "verdict": "n/a"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "n/a"
+      }
+    },
+    {
+      "id": "notation only: times vs cdot",
+      "mathjs": {
+        "verdict": "n/a"
+      },
+      "unifiedLatex": {
+        "same": false,
+        "verdict": "n/a"
+      }
+    }
+  ],
+  "hazards": [
+    {
+      "input": "What is 2 + 3?",
+      "mathjs": "throws: Unexpected end of expression (char 15)",
+      "unifiedLatex": "string,string,string,string,whitespace,string,string,whitespace,string,whitespace,string,whitespace,string,string"
+    },
+    {
+      "input": "Solve x > 3.",
+      "mathjs": "OperatorNode",
+      "unifiedLatex": "string,string,string,string,string,whitespace,string,whitespace,string,whitespace,string,string"
+    },
+    {
+      "input": "2+3?",
+      "mathjs": "throws: Unexpected end of expression (char 5)",
+      "unifiedLatex": "string,string,string,string"
+    },
+    {
+      "input": "x = 3",
+      "mathjs": "AssignmentNode",
+      "unifiedLatex": "string,whitespace,string,whitespace,string"
+    }
+  ],
+  "sample": {
+    "mathjs 2*(3+4)": {
+      "mathjs": "OperatorNode",
+      "op": "*",
+      "fn": "multiply",
+      "args": [
+        {
+          "mathjs": "ConstantNode",
+          "value": 2
+        },
+        {
+          "mathjs": "ParenthesisNode",
+          "content": {
+            "mathjs": "OperatorNode",
+            "op": "+",
+            "fn": "add",
+            "args": [
+              {
+                "mathjs": "ConstantNode",
+                "value": 3
+              },
+              {
+                "mathjs": "ConstantNode",
+                "value": 4
+              }
+            ],
+            "implicit": false,
+            "isPercentage": false
+          }
+        }
+      ],
+      "implicit": false,
+      "isPercentage": false
+    },
+    "unified-latex \\frac{1}{2}": [
+      {
+        "type": "macro",
+        "content": "frac",
+        "args": [
+          {
+            "type": "argument",
+            "content": [
+              {
+                "type": "string",
+                "content": "1"
+              }
+            ],
+            "openMark": "{",
+            "closeMark": "}"
+          },
+          {
+            "type": "argument",
+            "content": [
+              {
+                "type": "string",
+                "content": "2"
+              }
+            ],
+            "openMark": "{",
+            "closeMark": "}"
+          }
+        ]
+      }
+    ],
+    "unified-latex 2 + 3": [
+      {
+        "type": "string",
+        "content": "2"
+      },
+      {
+        "type": "whitespace"
+      },
+      {
+        "type": "string",
+        "content": "+"
+      },
+      {
+        "type": "whitespace"
+      },
+      {
+        "type": "string",
+        "content": "3"
+      }
+    ]
+  }
+}

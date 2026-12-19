@@ -479,10 +479,11 @@
     "digestsAgree": true,
     "shellCheck": "printf '%s' '{\"body\":\"What is 2 + 3?\",\"type\":\"SHORT_ANSWER\"}' | shasum -a 256"
   },
+  "differentialFixtureRecords": 118,
   "differentialFixtureMismatches": [],
   "throughput": {
     "record": "QE-031.left",
     "iterations": 50000,
-    "meanMicrosPerCanonicalizeAndSha256": 2.96
+    "meanMicrosPerCanonicalizeAndSha256": 2.87
   }
 }

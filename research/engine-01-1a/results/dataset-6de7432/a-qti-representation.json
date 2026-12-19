@@ -1,0 +1,1470 @@
+{
+  "environment": {
+    "node": "24.22.2",
+    "v8": "13.6.233.17-node.63",
+    "unicode": "17.0",
+    "icu": "78.3",
+    "platform": "darwin-arm64",
+    "fixtures": {
+      "path": "fixtures/engine-01/1.1/pairs.json",
+      "commit": "6de7432b9a58f536555dfc9f78e2368345b315c9",
+      "count": 97,
+      "sha256": "10a199a948d96411ea7992f553fae0b3f69224dff8c65b64cc465b1a1ceb26ab"
+    },
+    "packages": {
+      "@longsightgroup/qti3-core": "0.13.4"
+    }
+  },
+  "mapping": {
+    "option.id": "qti-simple-choice@identifier",
+    "option.text": "qti-simple-choice text content",
+    "prompt.body": "qti-prompt",
+    "optionOrder": "qti-choice-interaction@shuffle (IMMATERIAL=true, MEANINGFUL=false, UNSPECIFIED=attribute absent -> QTI default false)",
+    "solution.correctOptionIds": "qti-response-declaration/qti-correct-response/qti-value*",
+    "selection cardinality": "qti-response-declaration@cardinality + max-choices (from prompt.selectionMode when declared, D11; else derived from key length)"
+  },
+  "emptyVersusNullKey": {
+    "empty": {
+      "errors": [],
+      "correctResponse": null
+    },
+    "null": {
+      "errors": [],
+      "correctResponse": null
+    }
+  },
+  "rows": [
+    {
+      "id": "QE-031",
+      "category": "mcq",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-031-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-032",
+      "category": "mcq",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "c",
+            "text": "7"
+          },
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-032-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"c\">7</qti-simple-choice><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-033",
+      "category": "mcq",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "x",
+            "text": "5"
+          },
+          {
+            "id": "y",
+            "text": "6"
+          },
+          {
+            "id": "z",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "x"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-033-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>x</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"x\">5</qti-simple-choice><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-034",
+      "category": "mcq",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "y",
+            "text": "6"
+          },
+          {
+            "id": "z",
+            "text": "7"
+          },
+          {
+            "id": "x",
+            "text": "5"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "x"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-034-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>x</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice><qti-simple-choice identifier=\"x\">5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-035",
+      "category": "mcq",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "DIFFERENT",
+        "semantic": "EQUIVALENT",
+        "action": "ANSWER_CONFLICT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "b"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-035-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>b</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-036",
+      "category": "mcq",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "DIFFERENT",
+        "semantic": "EQUIVALENT",
+        "action": "ANSWER_CONFLICT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "y",
+            "text": "6"
+          },
+          {
+            "id": "x",
+            "text": "5"
+          },
+          {
+            "id": "z",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "y"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-036-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>y</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"x\">5</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-037",
+      "category": "mcq",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "UNKNOWN",
+        "semantic": "EQUIVALENT",
+        "action": "INCOMPLETE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": null
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-037-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-038",
+      "category": "mcq",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "EQUIVALENT",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "8"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-038-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">8</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-039",
+      "category": "mcq",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "DISTINCT",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "Which option is immediately after A?",
+        "shuffleAttribute": "false",
+        "choices": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "c"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-039-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>c</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"false\"><qti-prompt>Which option is immediately after A?</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-040",
+      "category": "mcq",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "DISTINCT",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "Choose the correct statement.",
+        "shuffleAttribute": "false",
+        "choices": [
+          {
+            "id": "c",
+            "text": "All of the above"
+          },
+          {
+            "id": "a",
+            "text": "P"
+          },
+          {
+            "id": "b",
+            "text": "Q"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "c"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-040-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>c</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"false\"><qti-prompt>Choose the correct statement.</qti-prompt><qti-simple-choice identifier=\"c\">All of the above</qti-simple-choice><qti-simple-choice identifier=\"a\">P</qti-simple-choice><qti-simple-choice identifier=\"b\">Q</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-042",
+      "category": "mcq",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "Choose the primes.",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "cardinality": "multiple",
+        "declaredCardinality": true,
+        "correctResponse": [
+          "b",
+          "a"
+        ]
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-042-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"multiple\" base-type=\"identifier\"><qti-correct-response><qti-value>b</qti-value><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"0\" shuffle=\"true\"><qti-prompt>Choose the primes.</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-043",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "DUPLICATE_OPTION_ID"
+      },
+      "leftErrors": [],
+      "rightErrors": [
+        "choice.identifier.duplicate"
+      ],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "INVALID",
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-043-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"a\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-044",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "DANGLING_KEY"
+      },
+      "leftErrors": [],
+      "rightErrors": [
+        "response.correctResponse.reference"
+      ],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "INVALID",
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-044-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>z</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-045",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "EMPTY_KEY"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": null
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-045-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-046",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "NO_OPTIONS"
+      },
+      "leftErrors": [],
+      "rightErrors": [
+        "interaction.choices.required"
+      ],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "INVALID",
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-046-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-047",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "BLANK_STEM"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-047-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>   </qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-048",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "DUPLICATE_OPTION_CONTENT"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "5"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-048-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-055",
+      "category": "uncertain",
+      "expected": {
+        "prompt": "UNRESOLVED",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REVIEW"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "Select a valid answer.",
+        "shuffleAttribute": null,
+        "choices": [
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "a",
+            "text": "1"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-055-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\"><qti-prompt>Select a valid answer.</qti-prompt><qti-simple-choice identifier=\"b\">2</qti-simple-choice><qti-simple-choice identifier=\"a\">1</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-059",
+      "category": "mcq",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-059-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-060",
+      "category": "negation",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "DISTINCT",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "Which statement is not true?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "2 + 2 = 4"
+          },
+          {
+            "id": "b",
+            "text": "2 + 2 = 5"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "b"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-060-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>b</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>Which statement is not true?</qti-prompt><qti-simple-choice identifier=\"a\">2 + 2 = 4</qti-simple-choice><qti-simple-choice identifier=\"b\">2 + 2 = 5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-062",
+      "category": "selection",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "FORMAT_VARIANT",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "Choose the prime.",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "cardinality": "multiple",
+        "declaredCardinality": true,
+        "correctResponse": [
+          "a"
+        ]
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-062-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"multiple\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"0\" shuffle=\"true\"><qti-prompt>Choose the prime.</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-063",
+      "category": "selection",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "KEY_CARDINALITY"
+      },
+      "leftErrors": [],
+      "rightErrors": [
+        "declaration.correctResponse.cardinality"
+      ],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "INVALID",
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-063-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value><qti-value>b</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>Choose the primes.</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-064",
+      "category": "selection",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "DIFFERENT",
+        "semantic": "EQUIVALENT",
+        "action": "ANSWER_CONFLICT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "Choose the primes.",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "cardinality": "multiple",
+        "declaredCardinality": true,
+        "correctResponse": [
+          "a",
+          "b"
+        ]
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-064-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"multiple\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value><qti-value>b</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"0\" shuffle=\"true\"><qti-prompt>Choose the primes.</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-065",
+      "category": "solution",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "EMPTY_SOLUTION"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": null
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-065-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-067",
+      "category": "rubric",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "DIFFERENT",
+        "semantic": "EQUIVALENT",
+        "action": "ANSWER_CONFLICT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "Choose the primes.",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          }
+        ],
+        "cardinality": "multiple",
+        "declaredCardinality": true,
+        "correctResponse": [
+          "a",
+          "b"
+        ]
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-067-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"multiple\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value><qti-value>b</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"0\" shuffle=\"true\"><qti-prompt>Choose the primes.</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-069",
+      "category": "option-reference",
+      "expected": {
+        "prompt": "UNRESOLVED",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "EQUIVALENT",
+        "action": "REVIEW"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "Which are mammals?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Both A and B"
+          },
+          {
+            "id": "a",
+            "text": "Whale"
+          },
+          {
+            "id": "b",
+            "text": "Bat"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "c"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-069-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>c</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>Which are mammals?</qti-prompt><qti-simple-choice identifier=\"c\">Both A and B</qti-simple-choice><qti-simple-choice identifier=\"a\">Whale</qti-simple-choice><qti-simple-choice identifier=\"b\">Bat</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-070",
+      "category": "mcq",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "Select a valid answer.",
+        "shuffleAttribute": null,
+        "choices": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-070-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\"><qti-prompt>Select a valid answer.</qti-prompt><qti-simple-choice identifier=\"a\">1</qti-simple-choice><qti-simple-choice identifier=\"b\">2</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-071",
+      "category": "mcq",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "Select a valid answer.",
+        "shuffleAttribute": null,
+        "choices": [
+          {
+            "id": "x",
+            "text": "1"
+          },
+          {
+            "id": "y",
+            "text": "2"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "x"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-071-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>x</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\"><qti-prompt>Select a valid answer.</qti-prompt><qti-simple-choice identifier=\"x\">1</qti-simple-choice><qti-simple-choice identifier=\"y\">2</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-072",
+      "category": "mcq",
+      "expected": {
+        "prompt": "UNRESOLVED",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "EQUIVALENT",
+        "action": "REVIEW"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "false",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-072-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"false\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-073",
+      "category": "mcq",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "Which option is immediately after A?",
+        "shuffleAttribute": "false",
+        "choices": [
+          {
+            "id": "p",
+            "text": "2"
+          },
+          {
+            "id": "q",
+            "text": "3"
+          },
+          {
+            "id": "r",
+            "text": "4"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "q"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-073-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>q</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"false\"><qti-prompt>Which option is immediately after A?</qti-prompt><qti-simple-choice identifier=\"p\">2</qti-simple-choice><qti-simple-choice identifier=\"q\">3</qti-simple-choice><qti-simple-choice identifier=\"r\">4</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-074",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "DUPLICATE_OPTION_CONTENT"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "Which word is French?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "café"
+          },
+          {
+            "id": "b",
+            "text": "café"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-074-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>Which word is French?</qti-prompt><qti-simple-choice identifier=\"a\">café</qti-simple-choice><qti-simple-choice identifier=\"b\">café</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-075",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "TOO_FEW_OPTIONS"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-075-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-084",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REVIEW"
+      },
+      "invalid": {
+        "side": "LEFT",
+        "reason": "BLANK_STEM"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "DISTINCT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-084-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-085",
+      "category": "invalid",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "BOTH",
+        "reason": "DUPLICATE_OPTION_ID"
+      },
+      "leftErrors": [
+        "choice.identifier.duplicate"
+      ],
+      "rightErrors": [
+        "choice.identifier.duplicate"
+      ],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "INVALID",
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-085-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 4?</qti-prompt><qti-simple-choice identifier=\"a\">6</qti-simple-choice><qti-simple-choice identifier=\"a\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-088",
+      "category": "transitivity",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "y",
+            "text": "6"
+          },
+          {
+            "id": "z",
+            "text": "7"
+          },
+          {
+            "id": "x",
+            "text": "5"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "x"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-088-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>x</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice><qti-simple-choice identifier=\"x\">5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-091",
+      "category": "solution",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-091-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-092",
+      "category": "unicode",
+      "expected": {
+        "prompt": "CANONICAL_EQUIVALENT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": false,
+      "adaptedPromptRelation": "CANONICAL_EQUIVALENT",
+      "rightProjection": {
+        "prompt": "Which word is French?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "café"
+          },
+          {
+            "id": "b",
+            "text": "cake"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-092-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>Which word is French?</qti-prompt><qti-simple-choice identifier=\"a\">café</qti-simple-choice><qti-simple-choice identifier=\"b\">cake</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-093",
+      "category": "whitespace",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "EQUIVALENT",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-093-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-095",
+      "category": "solution",
+      "expected": {
+        "prompt": "INVALID",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "UNKNOWN",
+        "action": "REJECT_INVALID"
+      },
+      "invalid": {
+        "side": "RIGHT",
+        "reason": "DUPLICATE_KEY"
+      },
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "multiple",
+        "declaredCardinality": true,
+        "correctResponse": [
+          "a",
+          "a"
+        ]
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-095-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"multiple\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"0\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-096",
+      "category": "metadata",
+      "expected": {
+        "prompt": "EXACT",
+        "solution": "SAME",
+        "semantic": "EQUIVALENT",
+        "action": "DUPLICATE"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-096-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    },
+    {
+      "id": "QE-097",
+      "category": "mcq",
+      "expected": {
+        "prompt": "DISTINCT",
+        "solution": "NOT_COMPARABLE",
+        "semantic": "RELATED",
+        "action": "DISTINCT_PROMPT"
+      },
+      "invalid": null,
+      "leftErrors": [],
+      "rightErrors": [],
+      "directPromptEqual": true,
+      "adaptedPromptRelation": "EXACT",
+      "rightProjection": {
+        "prompt": "What is 2 + 3?",
+        "shuffleAttribute": "true",
+        "choices": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "cardinality": "single",
+        "declaredCardinality": true,
+        "correctResponse": "a"
+      },
+      "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-097-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
+    }
+  ]
+}

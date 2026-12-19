@@ -153,8 +153,8 @@
     "deterministic": true,
     "timing": {
       "iterations": 2000,
-      "meanMicrosPerParse": 11.14,
-      "engineConstructionMs": 5.02
+      "meanMicrosPerParse": 11.53,
+      "engineConstructionMs": 5.82
     },
     "rows": [
       {
@@ -1405,8 +1405,8 @@
     "deterministic": true,
     "timing": {
       "iterations": 2000,
-      "meanMicrosPerParse": 12.79,
-      "engineConstructionMs": 2.77
+      "meanMicrosPerParse": 12.5,
+      "engineConstructionMs": 2.9
     },
     "rows": [
       {

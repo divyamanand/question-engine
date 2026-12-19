@@ -1,13 +1,30 @@
 // Experiment B: native JavaScript Unicode/whitespace capabilities against the text fixtures.
-import { byId, codepoints, environment, writeResult } from './lib.mjs';
+import { byId, codepoints, environment, pairs, writeResult } from './lib.mjs';
 
 // Pairs whose prompts differ only in `body` (plus bodyKind for code). Expected labels come from pairs.json.
-const IDS = [
-  'QE-012', 'QE-013', 'QE-014', 'QE-015', 'QE-016', 'QE-017', 'QE-018', 'QE-019', 'QE-020', 'QE-021', 'QE-022',
-  'QE-023', 'QE-024', 'QE-025', 'QE-026', 'QE-027', 'QE-028', 'QE-029', 'QE-030', 'QE-056', 'QE-058',
-];
+// Selected structurally: same type, valid, and the prompts differ at most in `body`/`bodyKind` (21 in the baseline).
+const withoutBody = ({ body, bodyKind, ...rest }) => JSON.stringify(rest);
+const IDS = pairs
+  .filter((p) => p.expected.prompt !== 'INVALID' && p.left.prompt.type === p.right.prompt.type)
+  .filter((p) => p.left.prompt.body !== p.right.prompt.body || p.left.prompt.bodyKind !== p.right.prompt.bodyKind)
+  .filter((p) => withoutBody(p.left.prompt) === withoutBody(p.right.prompt))
+  .filter((p) => p.left.prompt.type !== 'MCQ' || JSON.stringify(p.left.solution) === JSON.stringify(p.right.solution))
+  .map((p) => p.id);
+// Pairs that differ only in MCQ option text. Options carry no bodyKind, so they are undeclared text under D12.
+const OPTION_IDS = pairs
+  .filter((p) => p.expected.prompt !== 'INVALID' && p.left.prompt.type === 'MCQ' && p.right.prompt.type === 'MCQ')
+  .filter((p) => p.left.prompt.body === p.right.prompt.body && p.left.prompt.options?.length === p.right.prompt.options?.length)
+  .filter((p) => p.left.prompt.options.some((o, i) => o.text !== p.right.prompt.options[i].text))
+  .filter((p) => {
+    const strip = (q) => JSON.stringify({ ...q, options: q.options.map((o) => o.id) });
+    return strip(p.left.prompt) === strip(p.right.prompt);
+  })
+  .map((p) => p.id);
 
 const proseWhitespace = (s) => s.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
+// Policy draft v2 as written: T1 NFC and T2 line endings on all text; T3 trim + collapse [ \t] only for declared PROSE.
+const lineEndings = (s) => s.replace(/\r\n?/g, '\n');
+const t3 = (s) => s.replace(/[ \t]+/g, ' ').trim();
 
 // Candidate policies. Each maps (body, bodyKind) -> canonical string.
 const POLICIES = {
@@ -18,6 +35,14 @@ const POLICIES = {
   'nfkc+ws(all)': (s) => proseWhitespace(s.normalize('NFKC')),
   // Proposed D04 reading: whitespace treatment only for plain prose; code bodies get NFC only.
   'nfc+ws(prose only)': (s, kind) => (kind === 'CODE' ? s.normalize('NFC') : proseWhitespace(s.normalize('NFC'))),
+  'D12 (T1+T2 all; T3 declared PROSE only)': (s, kind) => {
+    const base = lineEndings(s.normalize('NFC'));
+    return kind === 'PROSE' ? t3(base) : base;
+  },
+  'D12 + strip spaces around LF (PROSE only)': (s, kind) => {
+    const base = lineEndings(s.normalize('NFC'));
+    return kind === 'PROSE' ? t3(base).replace(/ *\n */g, '\n') : base;
+  },
 };
 
 function relation(policy, l, r) {
@@ -47,6 +72,20 @@ const rows = IDS.map((id) => {
     leftCodepoints: codepoints(l.body),
     rightCodepoints: codepoints(r.body),
   };
+});
+
+const optionRows = OPTION_IDS.map((id) => {
+  const p = byId(id);
+  const expected = expectedTextRelation(p.expected);
+  const results = Object.fromEntries(
+    Object.keys(POLICIES).map((k) => {
+      const texts = (q) => q.prompt.options.map((o) => ({ body: o.text }));
+      const [l, r] = [texts(p.left), texts(p.right)];
+      const rel = l.map((o, i) => relation(k, o, r[i]));
+      return [k, rel.every((x) => x === 'EXACT') ? 'EXACT' : rel.includes('DISTINCT') ? 'DISTINCT' : 'CANONICAL_EQUIVALENT'];
+    }),
+  );
+  return { id, category: p.category, expected, results, agreement: Object.fromEntries(Object.keys(POLICIES).map((k) => [k, agrees(results[k], expected)])) };
 });
 
 // Focused probes the policy cares about.
@@ -101,9 +140,18 @@ writeResult('b-unicode-text', {
   summary: Object.fromEntries(
     Object.keys(POLICIES).map((k) => [k, `${rows.filter((r) => r.agreement[k]).length}/${rows.length}`]),
   ),
+  ...(optionRows.length
+    ? {
+        optionRows,
+        optionSummary: Object.fromEntries(
+          Object.keys(POLICIES).map((k) => [k, `${optionRows.filter((r) => r.agreement[k]).length}/${optionRows.length}`]),
+        ),
+      }
+    : {}),
   probes,
 });
 
 console.table(rows.map((r) => ({ id: r.id, expected: r.expected, ...Object.fromEntries(Object.entries(r.agreement).map(([k, v]) => [k, v ? 'ok' : `FAIL(${r.results[k]})`])) })));
 console.log(Object.fromEntries(Object.keys(POLICIES).map((k) => [k, `${rows.filter((r) => r.agreement[k]).length}/${rows.length}`])));
+if (optionRows.length) console.table(optionRows.map((r) => ({ id: r.id, expected: r.expected, ...Object.fromEntries(Object.entries(r.agreement).map(([k, v]) => [k, v ? 'ok' : `FAIL(${r.results[k]})`])) })));
 console.log(JSON.stringify(probes, null, 1));
