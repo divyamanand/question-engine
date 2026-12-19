@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createHash, webcrypto } from 'node:crypto';
 import canonicalize from 'canonicalize';
 import { canonicalize as jcsAlt } from 'json-canonicalize';
-import { byId, environment, writeResult } from './lib.mjs';
+import { byId, environment, pairs, writeResult } from './lib.mjs';
 
 const LIBS = { canonicalize, 'json-canonicalize': jcsAlt };
 const vectorDir = new URL('../vectors/rfc8785/', import.meta.url);
@@ -110,10 +110,10 @@ const keyOrder = {
   shellCheck: `printf '%s' '${canonical}' | shasum -a 256`,
 };
 
-// 5. Differential check between the two JCS libraries on the 59 fixture records (both sides).
+// 5. Differential check between the two JCS libraries on every fixture record (both sides).
 const diff = [];
-for (const id of Array.from({ length: 59 }, (_, i) => `QE-${String(i + 1).padStart(3, '0')}`)) {
-  const p = byId(id);
+for (const p of pairs) {
+  const id = p.id;
   for (const side of ['left', 'right']) {
     if (canonicalize(p[side]) !== jcsAlt(p[side])) diff.push(`${id}.${side}`);
   }
@@ -136,6 +136,7 @@ const out = {
   edges,
   fixtureHashes,
   keyOrder,
+  differentialFixtureRecords: pairs.length * 2,
   differentialFixtureMismatches: diff,
   throughput: { record: 'QE-031.left', iterations: N, meanMicrosPerCanonicalizeAndSha256: +perOpMicros.toFixed(2) },
 };

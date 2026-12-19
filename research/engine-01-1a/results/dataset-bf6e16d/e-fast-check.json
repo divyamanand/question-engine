@@ -1,0 +1,17 @@
+{
+  "seed": 20261219,
+  "node": "24.22.2",
+  "naiveCodeCollapse": {
+    "failed": true,
+    "report": [
+      "Property failed after 30 tests",
+      "{ seed: 20261219, path: \"29\", endOnFailure: true }",
+      "Counterexample: [\"a\",\"a\\n\"]",
+      "Shrunk 0 time(s)"
+    ]
+  },
+  "codeAwareCanonicalizer": {
+    "failed": false,
+    "numRuns": 2000
+  }
+}

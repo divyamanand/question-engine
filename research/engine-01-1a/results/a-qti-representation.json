@@ -21,7 +21,7 @@
     "prompt.body": "qti-prompt",
     "optionOrder": "qti-choice-interaction@shuffle (IMMATERIAL=true, MEANINGFUL=false, UNSPECIFIED=attribute absent -> QTI default false)",
     "solution.correctOptionIds": "qti-response-declaration/qti-correct-response/qti-value*",
-    "selection cardinality": "qti-response-declaration@cardinality + max-choices (derived here from key length; not in fixtures)"
+    "selection cardinality": "qti-response-declaration@cardinality + max-choices (from prompt.selectionMode when declared, D11; else derived from key length)"
   },
   "emptyVersusNullKey": {
     "empty": {
@@ -43,6 +43,7 @@
         "semantic": "EQUIVALENT",
         "action": "DUPLICATE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": true,
@@ -65,6 +66,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-031-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -78,6 +80,7 @@
         "semantic": "EQUIVALENT",
         "action": "DUPLICATE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -100,6 +103,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-032-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"c\">7</qti-simple-choice><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -113,6 +117,7 @@
         "semantic": "EQUIVALENT",
         "action": "DUPLICATE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -135,6 +140,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "x"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-033-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>x</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"x\">5</qti-simple-choice><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -148,6 +154,7 @@
         "semantic": "EQUIVALENT",
         "action": "DUPLICATE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -170,6 +177,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "x"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-034-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>x</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice><qti-simple-choice identifier=\"x\">5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -183,6 +191,7 @@
         "semantic": "EQUIVALENT",
         "action": "ANSWER_CONFLICT"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": true,
@@ -205,6 +214,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "b"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-035-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>b</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -218,6 +228,7 @@
         "semantic": "EQUIVALENT",
         "action": "ANSWER_CONFLICT"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -240,6 +251,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "y"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-036-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>y</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"y\">6</qti-simple-choice><qti-simple-choice identifier=\"x\">5</qti-simple-choice><qti-simple-choice identifier=\"z\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -253,6 +265,7 @@
         "semantic": "EQUIVALENT",
         "action": "INCOMPLETE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": true,
@@ -275,6 +288,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": null
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-037-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -288,6 +302,7 @@
         "semantic": "RELATED",
         "action": "DISTINCT_PROMPT"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -310,6 +325,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-038-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">8</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -323,6 +339,7 @@
         "semantic": "DISTINCT",
         "action": "DISTINCT_PROMPT"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -345,6 +362,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "c"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-039-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>c</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"false\"><qti-prompt>Which option is immediately after A?</qti-prompt><qti-simple-choice identifier=\"a\">2</qti-simple-choice><qti-simple-choice identifier=\"c\">4</qti-simple-choice><qti-simple-choice identifier=\"b\">3</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -358,6 +376,7 @@
         "semantic": "DISTINCT",
         "action": "DISTINCT_PROMPT"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -380,6 +399,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "c"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-040-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>c</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"false\"><qti-prompt>Choose the correct statement.</qti-prompt><qti-simple-choice identifier=\"c\">All of the above</qti-simple-choice><qti-simple-choice identifier=\"a\">P</qti-simple-choice><qti-simple-choice identifier=\"b\">Q</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -393,6 +413,7 @@
         "semantic": "EQUIVALENT",
         "action": "DUPLICATE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": true,
@@ -415,6 +436,7 @@
           }
         ],
         "cardinality": "multiple",
+        "declaredCardinality": false,
         "correctResponse": [
           "b",
           "a"
@@ -431,6 +453,7 @@
         "semantic": "UNKNOWN",
         "action": "REJECT_INVALID"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [
         "choice.identifier.duplicate"
@@ -448,6 +471,7 @@
         "semantic": "UNKNOWN",
         "action": "REJECT_INVALID"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [
         "response.correctResponse.reference"
@@ -465,6 +489,7 @@
         "semantic": "UNKNOWN",
         "action": "REJECT_INVALID"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -483,6 +508,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": null
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-045-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -496,6 +522,7 @@
         "semantic": "UNKNOWN",
         "action": "REJECT_INVALID"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [
         "interaction.choices.required"
@@ -513,6 +540,7 @@
         "semantic": "UNKNOWN",
         "action": "REJECT_INVALID"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -534,6 +562,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-047-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>   </qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -547,6 +576,7 @@
         "semantic": "UNKNOWN",
         "action": "REJECT_INVALID"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -565,6 +595,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-048-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">5</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -578,6 +609,7 @@
         "semantic": "UNKNOWN",
         "action": "REVIEW"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": false,
@@ -596,6 +628,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-055-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\"><qti-prompt>Select a valid answer.</qti-prompt><qti-simple-choice identifier=\"b\">2</qti-simple-choice><qti-simple-choice identifier=\"a\">1</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"
@@ -609,6 +642,7 @@
         "semantic": "EQUIVALENT",
         "action": "DUPLICATE"
       },
+      "invalid": null,
       "leftErrors": [],
       "rightErrors": [],
       "directPromptEqual": true,
@@ -631,6 +665,7 @@
           }
         ],
         "cardinality": "single",
+        "declaredCardinality": false,
         "correctResponse": "a"
       },
       "rightXml": "<qti-assessment-item xmlns=\"http://www.imsglobal.org/xsd/imsqtiasi_v3p0\" identifier=\"QE-059-R\" title=\"t\" time-dependent=\"false\"><qti-response-declaration identifier=\"RESPONSE\" cardinality=\"single\" base-type=\"identifier\"><qti-correct-response><qti-value>a</qti-value></qti-correct-response></qti-response-declaration><qti-outcome-declaration identifier=\"SCORE\" cardinality=\"single\" base-type=\"float\"/><qti-item-body><qti-choice-interaction response-identifier=\"RESPONSE\" max-choices=\"1\" shuffle=\"true\"><qti-prompt>What is 2 + 3?</qti-prompt><qti-simple-choice identifier=\"a\">5</qti-simple-choice><qti-simple-choice identifier=\"b\">6</qti-simple-choice><qti-simple-choice identifier=\"c\">7</qti-simple-choice></qti-choice-interaction></qti-item-body><qti-response-processing template=\"https://purl.imsglobal.org/spec/qti/v3p0/rptemplates/match_correct\"/></qti-assessment-item>"

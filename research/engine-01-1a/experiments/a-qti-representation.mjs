@@ -1,12 +1,13 @@
 // Experiment A: can QTI 3 (via @longsightgroup/qti3-core) represent and validate our MCQ fixtures?
 import { parseQtiXml, validateAssessmentItem, escapeXmlText, escapeXmlAttribute } from '@longsightgroup/qti3-core';
 import { pathToFileURL } from 'node:url';
-import { byId, environment, writeResult } from './lib.mjs';
+import { byId, environment, pairs, writeResult } from './lib.mjs';
 
-const MCQ_IDS = [
-  'QE-031', 'QE-032', 'QE-033', 'QE-034', 'QE-035', 'QE-036', 'QE-037', 'QE-038', 'QE-039',
-  'QE-040', 'QE-042', 'QE-043', 'QE-044', 'QE-045', 'QE-046', 'QE-047', 'QE-048', 'QE-055', 'QE-059',
-];
+// Every pair with an MCQ on both sides (19 in the 0cfa4fd baseline), except the bank and version rules QTI cannot express.
+const OUTSIDE_QTI = new Set(['QE-049', 'QE-050']);
+const MCQ_IDS = pairs
+  .filter((p) => p.left.prompt.type === 'MCQ' && p.right.prompt.type === 'MCQ' && !OUTSIDE_QTI.has(p.id))
+  .map((p) => p.id);
 
 // optionOrder -> QTI shuffle. QTI has only true/false (absent = false), so UNSPECIFIED has no encoding.
 const SHUFFLE = { IMMATERIAL: 'true', MEANINGFUL: 'false', UNSPECIFIED: null };
@@ -14,12 +15,17 @@ const SHUFFLE = { IMMATERIAL: 'true', MEANINGFUL: 'false', UNSPECIFIED: null };
 export function toQtiXml(record, itemIdentifier) {
   const { prompt, solution } = record;
   const keys = solution?.correctOptionIds;
-  const cardinality = Array.isArray(keys) && keys.length > 1 ? 'multiple' : 'single';
+  // D11: explicit selectionMode when declared; the 0cfa4fd baseline has none, so fall back to key length there.
+  const cardinality = prompt.selectionMode
+    ? prompt.selectionMode.toLowerCase()
+    : Array.isArray(keys) && keys.length > 1 ? 'multiple' : 'single';
   const shuffle = SHUFFLE[prompt.optionOrder];
   const correct =
     solution === null
       ? ''
-      : `<qti-correct-response>${keys.map((k) => `<qti-value>${escapeXmlText(k)}</qti-value>`).join('')}</qti-correct-response>`;
+      : !Array.isArray(keys)
+        ? '<qti-correct-response></qti-correct-response>'
+        : `<qti-correct-response>${keys.map((k) => `<qti-value>${escapeXmlText(k)}</qti-value>`).join('')}</qti-correct-response>`;
   const choices = prompt.options
     .map((o) => `<qti-simple-choice identifier="${escapeXmlAttribute(o.id)}">${escapeXmlText(o.text)}</qti-simple-choice>`)
     .join('');
@@ -52,18 +58,20 @@ function analyse(record, label) {
       shuffleAttribute: interaction.attributes.shuffle ?? null,
       choices: interaction.choices.map((c) => ({ id: c.identifier, text: c.text })),
       cardinality: decl?.cardinality,
+      declaredCardinality: Boolean(record.prompt.selectionMode),
       correctResponse: decl?.correctResponse ?? null,
     },
   };
 }
 
-const promptPart = (p) => p && { prompt: p.prompt, shuffle: p.shuffleAttribute, choices: p.choices };
+// Cardinality joins the prompt only when the dataset declares selectionMode (D11), so the baseline run is unchanged.
+const promptPart = (p) => p && { prompt: p.prompt, shuffle: p.shuffleAttribute, choices: p.choices, ...(p.declaredCardinality ? { cardinality: p.cardinality } : {}) };
 
 // Research-only sketch of the custom layer that "Adapt" would still need on top of QTI parsing:
 // local IDs dropped, options sorted only when shuffle=true. It sees QTI's attribute, so UNSPECIFIED is already lost.
 function adaptedKey(p) {
   const texts = p.choices.map((c) => c.text.normalize('NFC'));
-  return JSON.stringify({ prompt: p.prompt, shuffle: p.shuffleAttribute, options: p.shuffleAttribute === 'true' ? [...texts].sort() : texts });
+  return JSON.stringify({ prompt: p.prompt, shuffle: p.shuffleAttribute, options: p.shuffleAttribute === 'true' ? [...texts].sort() : texts, ...(p.declaredCardinality ? { cardinality: p.cardinality } : {}) });
 }
 function adaptedPromptRelation(l, r) {
   if (JSON.stringify(promptPart(l)) === JSON.stringify(promptPart(r))) return 'EXACT';
@@ -93,6 +101,7 @@ for (const id of MCQ_IDS) {
     id,
     category: pair.category,
     expected: pair.expected,
+    invalid: pair.invalid ?? null,
     leftErrors: left.errors ?? left.diagnostics,
     rightErrors: right.errors ?? right.diagnostics,
     directPromptEqual: directEqual,
@@ -115,7 +124,7 @@ writeResult('a-qti-representation', {
     'prompt.body': 'qti-prompt',
     optionOrder: 'qti-choice-interaction@shuffle (IMMATERIAL=true, MEANINGFUL=false, UNSPECIFIED=attribute absent -> QTI default false)',
     'solution.correctOptionIds': 'qti-response-declaration/qti-correct-response/qti-value*',
-    'selection cardinality': 'qti-response-declaration@cardinality + max-choices (derived here from key length; not in fixtures)',
+    'selection cardinality': 'qti-response-declaration@cardinality + max-choices (from prompt.selectionMode when declared, D11; else derived from key length)',
   },
   emptyVersusNullKey: {
     empty: { errors: emptyKey.errors, correctResponse: emptyKey.projection?.correctResponse },

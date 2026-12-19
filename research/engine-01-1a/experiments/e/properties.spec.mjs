@@ -99,7 +99,7 @@ describe('E. fast-check on a research-only toy identity', () => {
 
 afterAll(() => {
   writeFileSync(
-    new URL('../../results/e-fast-check.json', import.meta.url),
+    new URL(`../../${process.env.RESULTS_DIR ?? 'results'}/e-fast-check.json`, import.meta.url),
     JSON.stringify({ seed: SEED, node: process.versions.node, ...record }, null, 2) + '\n',
   );
 });
