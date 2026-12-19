@@ -23,8 +23,11 @@ interface Pair {
 
 const dataset = pairs as readonly Pair[];
 
-const kindOf = (prompt: Prompt): TextKind =>
-  prompt.bodyKind === 'PROSE' || prompt.bodyKind === 'CODE' ? prompt.bodyKind : 'UNDECLARED';
+const kindOf = (prompt: Prompt): TextKind => {
+  if (prompt.bodyKind === undefined) return 'UNDECLARED';
+  if (prompt.bodyKind === 'PROSE' || prompt.bodyKind === 'CODE') return prompt.bodyKind;
+  throw new Error(`unknown bodyKind in fixture: ${prompt.bodyKind}`);
+};
 
 const norm = (text: string, kind: TextKind): string => {
   const result = normalizeText({ text, kind, representationVersion: 1 });
@@ -83,6 +86,9 @@ describe('1.2 text layer against the frozen 1.1 pairs (AC-012)', () => {
       'QE-077',
       'QE-079',
       'QE-093',
+      'QE-025',
+      'QE-026',
+      'QE-029',
     ]) {
       expect(ids).toContain(id);
     }

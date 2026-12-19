@@ -225,6 +225,18 @@ describe('normalizeText (1.2, representation version 1)', () => {
       ).toThrow(TypeError);
     });
 
+    it('checks the kind before well-formedness', () => {
+      expect(() =>
+        normalizeText({ text: '\ud800', kind: 'MATH' as TextKind, representationVersion: 1 }),
+      ).toThrow(TypeError);
+    });
+
+    it('checks the version before the kind', () => {
+      expect(() =>
+        normalizeText({ text: 'a', kind: 'MATH' as TextKind, representationVersion: 2 as 1 }),
+      ).toThrow(RangeError);
+    });
+
     it('checks the version before well-formedness', () => {
       expect(() =>
         normalizeText({ text: '\ud800', kind: 'PROSE', representationVersion: 2 as 1 }),

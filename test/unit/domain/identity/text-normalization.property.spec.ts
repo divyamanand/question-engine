@@ -41,6 +41,10 @@ const interesting = fc.constantFrom(
   'a\u0307\u0323',
   '\u1100\u1161',
   '\u212b',
+  '  ',
+  ' \n',
+  '\n ',
+  '\t \t',
   'A',
   'a',
   ...PROTECTED,
@@ -127,6 +131,11 @@ describe('normalizeText properties (fast-check, seed 20261219)', () => {
       expect(strip(textOf(text, 'PROSE'))).toBe(strip(textOf(text, 'UNDECLARED')));
     },
   );
+
+  test.prop([wellFormed], params)('AC-003 PROSE equals T3 applied to the T1+T2 output', (text) => {
+    const t1t2 = textOf(text, 'UNDECLARED');
+    expect(textOf(text, 'PROSE')).toBe(t1t2.replace(/[ \t]+/g, ' ').replace(/^ | $/g, ''));
+  });
 
   test.prop([wellFormed], params)('AC-003 PROSE refines UNDECLARED', (text) => {
     expect(textOf(textOf(text, 'UNDECLARED'), 'PROSE')).toBe(textOf(text, 'PROSE'));
