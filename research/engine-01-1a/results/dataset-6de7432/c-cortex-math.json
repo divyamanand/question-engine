@@ -1,0 +1,2628 @@
+{
+  "hazards": [
+    {
+      "input": "½+½",
+      "json": [
+        "Add",
+        [
+          "Rational",
+          1,
+          2
+        ],
+        [
+          "Rational",
+          1,
+          2
+        ]
+      ],
+      "isValid": true
+    },
+    {
+      "input": "\\frac{1}{2}+\\frac{1}{2}",
+      "json": [
+        "Add",
+        [
+          "Divide",
+          1,
+          2
+        ],
+        [
+          "Divide",
+          1,
+          2
+        ]
+      ],
+      "isValid": true
+    },
+    {
+      "input": "10²",
+      "json": [
+        "Power",
+        10,
+        2
+      ],
+      "isValid": true
+    },
+    {
+      "input": "x>3.",
+      "json": [
+        "Greater",
+        "x",
+        3
+      ],
+      "isValid": true
+    },
+    {
+      "input": "2+3?",
+      "json": [
+        "Add",
+        2,
+        3
+      ],
+      "isValid": true
+    },
+    {
+      "input": "Solve x > 3.",
+      "json": [
+        "Greater",
+        [
+          "InvisibleOperator",
+          "S",
+          "o",
+          "l",
+          "v",
+          "e",
+          "x"
+        ],
+        3
+      ],
+      "isValid": true
+    },
+    {
+      "input": "What is 2 + 3?",
+      "json": [
+        "Add",
+        [
+          "InvisibleOperator",
+          "W",
+          "h",
+          "a",
+          "t",
+          "i",
+          "s",
+          2
+        ],
+        3
+      ],
+      "isValid": true
+    }
+  ],
+  "environment": {
+    "node": "24.22.2",
+    "v8": "13.6.233.17-node.63",
+    "unicode": "17.0",
+    "icu": "78.3",
+    "platform": "darwin-arm64",
+    "fixtures": {
+      "path": "fixtures/engine-01/1.1/pairs.json",
+      "commit": "6de7432b9a58f536555dfc9f78e2368345b315c9",
+      "count": 97,
+      "sha256": "10a199a948d96411ea7992f553fae0b3f69224dff8c65b64cc465b1a1ceb26ab"
+    },
+    "packages": {
+      "@cortex-js/compute-engine": "0.173.0",
+      "ce-latest": "0.228.0"
+    }
+  },
+  "note": "ce-latest is an npm alias of @cortex-js/compute-engine@0.228.0, whose engines field requires Node >=26.13.0; it ran on Node 24 with an EBADENGINE warning.",
+  "modes": {
+    "canonical": "ce.parse(s)",
+    "nonCanonical": "ce.parse(s, {canonical:false})",
+    "structural": "ce.parse(s, {canonical:'Number'})"
+  },
+  "pinned": {
+    "summary": {
+      "canonical": {
+        "preserves": 10,
+        "scored": 19,
+        "erased": [
+          "task: evaluate vs answer",
+          "task: commuted sum",
+          "task: grouping vs value",
+          "task: commuted inequality",
+          "task: additive identity",
+          "task: unreduced fraction",
+          "task: double negation",
+          "task: commuted product",
+          "task: sqrt simplification"
+        ]
+      },
+      "nonCanonical": {
+        "preserves": 19,
+        "scored": 19,
+        "erased": []
+      },
+      "structural": {
+        "preserves": 18,
+        "scored": 19,
+        "erased": [
+          "task: unreduced fraction"
+        ]
+      }
+    },
+    "deterministic": true,
+    "timing": {
+      "iterations": 2000,
+      "meanMicrosPerParse": 11.75,
+      "engineConstructionMs": 6.04
+    },
+    "rows": [
+      {
+        "id": "QE-019",
+        "left": "x>3",
+        "right": "x<3",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Less",
+              3,
+              "x"
+            ],
+            "right": [
+              "Less",
+              "x",
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              "x",
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              "x",
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-020",
+        "left": "2+3",
+        "right": "4+5",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 9,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              4,
+              5
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              4,
+              5
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-021",
+        "left": "2\\times(3+4)",
+        "right": "2\\times3+4",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 14,
+            "right": 10,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Multiply",
+                2,
+                3
+              ],
+              4
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Multiply",
+                2,
+                3
+              ],
+              4
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-022",
+        "left": "2-3",
+        "right": "2+3",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": -1,
+            "right": 5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Subtract",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Subtract",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-056",
+        "left": "\\frac{1}{2}+\\frac{1}{2}",
+        "right": "1/2+1/2",
+        "mustDiffer": null,
+        "modes": {
+          "canonical": {
+            "left": 1,
+            "right": 1,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              [
+                "Divide",
+                1,
+                2
+              ],
+              [
+                "Divide",
+                1,
+                2
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Divide",
+                1,
+                2
+              ],
+              [
+                "Divide",
+                1,
+                2
+              ]
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              [
+                "Rational",
+                1,
+                2
+              ],
+              [
+                "Rational",
+                1,
+                2
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Rational",
+                1,
+                2
+              ],
+              [
+                "Rational",
+                1,
+                2
+              ]
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "n/a",
+          "nonCanonical": "n/a",
+          "structural": "n/a"
+        }
+      },
+      {
+        "id": "task: evaluate vs answer",
+        "left": "2+3",
+        "right": "5",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 5,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": 5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": 5,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: commuted sum",
+        "left": "2+3",
+        "right": "3+2",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 5,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              3,
+              2
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              3,
+              2
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: grouping vs value",
+        "left": "2\\times(3+4)",
+        "right": "14",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 14,
+            "right": 14,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": 14,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": 14,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: commuted inequality",
+        "left": "x>3",
+        "right": "3<x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Less",
+              3,
+              "x"
+            ],
+            "right": [
+              "Less",
+              3,
+              "x"
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: additive identity",
+        "left": "x+0",
+        "right": "x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": "x",
+            "right": "x",
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              "x",
+              0
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              "x",
+              0
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: unreduced fraction",
+        "left": "\\frac{2}{4}",
+        "right": "\\frac{1}{2}",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Divide",
+              2,
+              4
+            ],
+            "right": [
+              "Divide",
+              1,
+              2
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "ERASES"
+        }
+      },
+      {
+        "id": "task: fraction vs decimal",
+        "left": "\\frac{1}{2}",
+        "right": "0.5",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": 0.5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Divide",
+              1,
+              2
+            ],
+            "right": 0.5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": 0.5,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: double negation",
+        "left": "-(-x)",
+        "right": "x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": "x",
+            "right": "x",
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Negate",
+              [
+                "Delimiter",
+                [
+                  "Negate",
+                  "x"
+                ]
+              ]
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Negate",
+              [
+                "Delimiter",
+                [
+                  "Negate",
+                  "x"
+                ]
+              ]
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: power vs product",
+        "left": "x^2",
+        "right": "x\\cdot x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Power",
+              "x",
+              2
+            ],
+            "right": [
+              "Multiply",
+              "x",
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Power",
+              "x",
+              2
+            ],
+            "right": [
+              "Multiply",
+              "x",
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Power",
+              "x",
+              2
+            ],
+            "right": [
+              "Multiply",
+              "x",
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: expand",
+        "left": "(x+1)^2",
+        "right": "x^2+2x+1",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Power",
+              [
+                "Add",
+                "x",
+                1
+              ],
+              2
+            ],
+            "right": [
+              "Add",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "Multiply",
+                2,
+                "x"
+              ],
+              1
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Power",
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  "x",
+                  1
+                ]
+              ],
+              2
+            ],
+            "right": [
+              "Add",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "InvisibleOperator",
+                2,
+                "x"
+              ],
+              1
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Power",
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  "x",
+                  1
+                ]
+              ],
+              2
+            ],
+            "right": [
+              "Add",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "InvisibleOperator",
+                2,
+                "x"
+              ],
+              1
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: equation sides",
+        "left": "x=3",
+        "right": "3=x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Equal",
+              "x",
+              3
+            ],
+            "right": [
+              "Equal",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Equal",
+              "x",
+              3
+            ],
+            "right": [
+              "Equal",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Equal",
+              "x",
+              3
+            ],
+            "right": [
+              "Equal",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: commuted product",
+        "left": "a\\cdot b",
+        "right": "b\\cdot a",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "right": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "right": [
+              "Multiply",
+              "b",
+              "a"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "right": [
+              "Multiply",
+              "b",
+              "a"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: sqrt simplification",
+        "left": "\\sqrt{8}",
+        "right": "2\\sqrt{2}",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "right": [
+              "Multiply",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Sqrt",
+              8
+            ],
+            "right": [
+              "InvisibleOperator",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Sqrt",
+              8
+            ],
+            "right": [
+              "InvisibleOperator",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "notation only: frac vs slash",
+        "left": "\\frac{1}{2}",
+        "right": "1/2",
+        "mustDiffer": null,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Divide",
+              1,
+              2
+            ],
+            "right": [
+              "Divide",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "n/a",
+          "nonCanonical": "n/a",
+          "structural": "n/a"
+        }
+      },
+      {
+        "id": "notation only: times vs cdot",
+        "left": "2\\times3",
+        "right": "2\\cdot3",
+        "mustDiffer": null,
+        "modes": {
+          "canonical": {
+            "left": 6,
+            "right": 6,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              2,
+              3
+            ],
+            "right": [
+              "Multiply",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              2,
+              3
+            ],
+            "right": [
+              "Multiply",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "n/a",
+          "nonCanonical": "n/a",
+          "structural": "n/a"
+        }
+      },
+      {
+        "id": "notation only: spacing",
+        "left": "2 + 3",
+        "right": "2+3",
+        "mustDiffer": false,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 5,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "superscript literal (QE-029)",
+        "left": "10^2",
+        "right": "102",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 100,
+            "right": 102,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Power",
+              10,
+              2
+            ],
+            "right": 102,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Power",
+              10,
+              2
+            ],
+            "right": 102,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      }
+    ]
+  },
+  "latest": {
+    "summary": {
+      "canonical": {
+        "preserves": 10,
+        "scored": 19,
+        "erased": [
+          "task: evaluate vs answer",
+          "task: commuted sum",
+          "task: grouping vs value",
+          "task: commuted inequality",
+          "task: additive identity",
+          "task: unreduced fraction",
+          "task: double negation",
+          "task: commuted product",
+          "task: sqrt simplification"
+        ]
+      },
+      "nonCanonical": {
+        "preserves": 19,
+        "scored": 19,
+        "erased": []
+      },
+      "structural": {
+        "preserves": 18,
+        "scored": 19,
+        "erased": [
+          "task: unreduced fraction"
+        ]
+      }
+    },
+    "deterministic": true,
+    "timing": {
+      "iterations": 2000,
+      "meanMicrosPerParse": 12.98,
+      "engineConstructionMs": 2.7
+    },
+    "rows": [
+      {
+        "id": "QE-019",
+        "left": "x>3",
+        "right": "x<3",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Less",
+              3,
+              "x"
+            ],
+            "right": [
+              "Less",
+              "x",
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              "x",
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              "x",
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-020",
+        "left": "2+3",
+        "right": "4+5",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 9,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              4,
+              5
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              4,
+              5
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-021",
+        "left": "2\\times(3+4)",
+        "right": "2\\times3+4",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 14,
+            "right": 10,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Multiply",
+                2,
+                3
+              ],
+              4
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Multiply",
+                2,
+                3
+              ],
+              4
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-022",
+        "left": "2-3",
+        "right": "2+3",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": -1,
+            "right": 5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Subtract",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Subtract",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "QE-056",
+        "left": "\\frac{1}{2}+\\frac{1}{2}",
+        "right": "1/2+1/2",
+        "mustDiffer": null,
+        "modes": {
+          "canonical": {
+            "left": 1,
+            "right": 1,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              [
+                "Divide",
+                1,
+                2
+              ],
+              [
+                "Divide",
+                1,
+                2
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Divide",
+                1,
+                2
+              ],
+              [
+                "Divide",
+                1,
+                2
+              ]
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              [
+                "Rational",
+                1,
+                2
+              ],
+              [
+                "Rational",
+                1,
+                2
+              ]
+            ],
+            "right": [
+              "Add",
+              [
+                "Rational",
+                1,
+                2
+              ],
+              [
+                "Rational",
+                1,
+                2
+              ]
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "n/a",
+          "nonCanonical": "n/a",
+          "structural": "n/a"
+        }
+      },
+      {
+        "id": "task: evaluate vs answer",
+        "left": "2+3",
+        "right": "5",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 5,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": 5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": 5,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: commuted sum",
+        "left": "2+3",
+        "right": "3+2",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 5,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              3,
+              2
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              3,
+              2
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: grouping vs value",
+        "left": "2\\times(3+4)",
+        "right": "14",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 14,
+            "right": 14,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": 14,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "right": 14,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: commuted inequality",
+        "left": "x>3",
+        "right": "3<x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Less",
+              3,
+              "x"
+            ],
+            "right": [
+              "Less",
+              3,
+              "x"
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Greater",
+              "x",
+              3
+            ],
+            "right": [
+              "Less",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: additive identity",
+        "left": "x+0",
+        "right": "x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": "x",
+            "right": "x",
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              "x",
+              0
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              "x",
+              0
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: unreduced fraction",
+        "left": "\\frac{2}{4}",
+        "right": "\\frac{1}{2}",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Divide",
+              2,
+              4
+            ],
+            "right": [
+              "Divide",
+              1,
+              2
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "ERASES"
+        }
+      },
+      {
+        "id": "task: fraction vs decimal",
+        "left": "\\frac{1}{2}",
+        "right": "0.5",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": 0.5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Divide",
+              1,
+              2
+            ],
+            "right": 0.5,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": 0.5,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: double negation",
+        "left": "-(-x)",
+        "right": "x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": "x",
+            "right": "x",
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Negate",
+              [
+                "Delimiter",
+                [
+                  "Negate",
+                  "x"
+                ]
+              ]
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Negate",
+              [
+                "Delimiter",
+                [
+                  "Negate",
+                  "x"
+                ]
+              ]
+            ],
+            "right": "x",
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: power vs product",
+        "left": "x^2",
+        "right": "x\\cdot x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Power",
+              "x",
+              2
+            ],
+            "right": [
+              "Multiply",
+              "x",
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Power",
+              "x",
+              2
+            ],
+            "right": [
+              "Multiply",
+              "x",
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Power",
+              "x",
+              2
+            ],
+            "right": [
+              "Multiply",
+              "x",
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: expand",
+        "left": "(x+1)^2",
+        "right": "x^2+2x+1",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Power",
+              [
+                "Add",
+                "x",
+                1
+              ],
+              2
+            ],
+            "right": [
+              "Add",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "Multiply",
+                2,
+                "x"
+              ],
+              1
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Power",
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  "x",
+                  1
+                ]
+              ],
+              2
+            ],
+            "right": [
+              "Add",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "InvisibleOperator",
+                2,
+                "x"
+              ],
+              1
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Power",
+              [
+                "Delimiter",
+                [
+                  "Add",
+                  "x",
+                  1
+                ]
+              ],
+              2
+            ],
+            "right": [
+              "Add",
+              [
+                "Power",
+                "x",
+                2
+              ],
+              [
+                "InvisibleOperator",
+                2,
+                "x"
+              ],
+              1
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: equation sides",
+        "left": "x=3",
+        "right": "3=x",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Equal",
+              "x",
+              3
+            ],
+            "right": [
+              "Equal",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Equal",
+              "x",
+              3
+            ],
+            "right": [
+              "Equal",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Equal",
+              "x",
+              3
+            ],
+            "right": [
+              "Equal",
+              3,
+              "x"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: commuted product",
+        "left": "a\\cdot b",
+        "right": "b\\cdot a",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "right": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "right": [
+              "Multiply",
+              "b",
+              "a"
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              "a",
+              "b"
+            ],
+            "right": [
+              "Multiply",
+              "b",
+              "a"
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "task: sqrt simplification",
+        "left": "\\sqrt{8}",
+        "right": "2\\sqrt{2}",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Multiply",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "right": [
+              "Multiply",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Sqrt",
+              8
+            ],
+            "right": [
+              "InvisibleOperator",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Sqrt",
+              8
+            ],
+            "right": [
+              "InvisibleOperator",
+              2,
+              [
+                "Sqrt",
+                2
+              ]
+            ],
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "ERASES",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "notation only: frac vs slash",
+        "left": "\\frac{1}{2}",
+        "right": "1/2",
+        "mustDiffer": null,
+        "modes": {
+          "canonical": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Divide",
+              1,
+              2
+            ],
+            "right": [
+              "Divide",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Rational",
+              1,
+              2
+            ],
+            "right": [
+              "Rational",
+              1,
+              2
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "n/a",
+          "nonCanonical": "n/a",
+          "structural": "n/a"
+        }
+      },
+      {
+        "id": "notation only: times vs cdot",
+        "left": "2\\times3",
+        "right": "2\\cdot3",
+        "mustDiffer": null,
+        "modes": {
+          "canonical": {
+            "left": 6,
+            "right": 6,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Multiply",
+              2,
+              3
+            ],
+            "right": [
+              "Multiply",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Multiply",
+              2,
+              3
+            ],
+            "right": [
+              "Multiply",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "n/a",
+          "nonCanonical": "n/a",
+          "structural": "n/a"
+        }
+      },
+      {
+        "id": "notation only: spacing",
+        "left": "2 + 3",
+        "right": "2+3",
+        "mustDiffer": false,
+        "modes": {
+          "canonical": {
+            "left": 5,
+            "right": 5,
+            "sameJson": true,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Add",
+              2,
+              3
+            ],
+            "right": [
+              "Add",
+              2,
+              3
+            ],
+            "sameJson": true,
+            "isValid": true
+          }
+        },
+        "isEqual": true,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      },
+      {
+        "id": "superscript literal (QE-029)",
+        "left": "10^2",
+        "right": "102",
+        "mustDiffer": true,
+        "modes": {
+          "canonical": {
+            "left": 100,
+            "right": 102,
+            "sameJson": false,
+            "isValid": true
+          },
+          "nonCanonical": {
+            "left": [
+              "Power",
+              10,
+              2
+            ],
+            "right": 102,
+            "sameJson": false,
+            "isValid": true
+          },
+          "structural": {
+            "left": [
+              "Power",
+              10,
+              2
+            ],
+            "right": 102,
+            "sameJson": false,
+            "isValid": true
+          }
+        },
+        "isEqual": false,
+        "verdicts": {
+          "canonical": "preserves",
+          "nonCanonical": "preserves",
+          "structural": "preserves"
+        }
+      }
+    ]
+  },
+  "driftBetweenVersions": []
+}

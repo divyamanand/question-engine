@@ -1,6 +1,6 @@
 # Engine 01 — Subproblem 1.1A: Open-source feasibility
 
-Status: **research report, 2026-12-19; re-run against the revised dataset the same day (§2.2). Recommendations only.** Nothing here approves a dependency, changes the 1.1 policy or labels, or authorizes implementation. No library has been added to the application. Every "Adopt" below is a recommendation that still needs owner and architecture approval (see §11).
+Status: **research report, 2026-12-19; re-run against the revised dataset (§2.2) and the final owner-approved dataset (§2.3) the same day.** The owner ruled on its recommendations on 2026-12-19 (OD17–OD24 in `docs/engine-01/1.1-adr-equivalence.md`). The selections are approved, but no library is added until its milestone. Nothing here approves a dependency, changes the 1.1 policy or labels, or authorizes implementation. No library has been added to the application. Every "Adopt" below is a recommendation that still needs owner and architecture approval (see §11).
 
 | Item | Value |
 | --- | --- |
@@ -113,6 +113,20 @@ Changed conclusions:
 1. Exp. B's earlier 21/21 relied on treating undeclared text as prose, and on skipping line endings in code. Both contradict D12. The text recommendation (native NFC, body-kind-gated whitespace) stands; the rule to implement is D12, not the earlier probe.
 2. qti3's validator is weaker than measured before: it misses 7 of 13 invalid MCQ pairs. This strengthens "own contracts; qti3 for interchange only".
 3. No recommendation in §1 flips.
+
+### 2.3 Re-run against the final approved dataset (`6de7432`)
+
+All 97 pairs are owner-approved (2026-12-19). Dataset: commit `6de7432b9a58f536555dfc9f78e2368345b315c9`, `pairs.json` sha256 `10a199a948d96411ea7992f553fae0b3f69224dff8c65b64cc465b1a1ceb26ab`. Outputs are in `results/dataset-6de7432/`. Command: as in §2.2, with those two values and `RESULTS_DIR=results/dataset-6de7432`.
+
+| Check | Revised (`bf6e16d`) | Final (`6de7432`) | Why it changed |
+| --- | --- | --- | --- |
+| B, D12 as written | 25/27 | **27/27** | QE-014/015 relabelled DISTINCT (OD02) |
+| B, earlier winner (NFC + ws, prose only) | 26/27 | 24/27 | It still trims undeclared text (QE-014/015) and skips line endings in code (QE-078) |
+| B, option-text pairs, D12 | 3/3 | 3/3 | — |
+| A, invalid MCQ pairs caught by qti3 | 6/13 | **5/13** | QE-095 is now MULTIPLE (OD23), so qti3's cardinality check no longer catches the repeated key |
+| A, valid MCQ pairs, QTI parse + our remap layer | 24/28 | 23/28 | QE-069 is now UNRESOLVED (OD06). The positional-reference lint is ours; QTI has no equivalent |
+| D, JCS differential | 194 records, 0 mismatches | 194 records, 0 mismatches | — |
+| C, C2, E | — | identical apart from timings | No fixture input |
 
 ## 3. Comparative capability matrix
 
@@ -497,7 +511,7 @@ Findings for the 1.1 fixture review (not changed here, because fixtures are read
 
 The items were renamed from D-1..D-9 to R-1..R-9 so they do not collide with the policy's D01–D19. The owner rules on them through the single checklist in `docs/engine-01/1.1-owner-approval.md`; the last column says where.
 
-| ID | Decision | Options | Recommendation | Ruled as |
+| ID | Decision | Options | Recommendation | Ruled as (all APPROVED 2026-12-19, ★ option) |
 | --- | --- | --- | --- | --- |
 | R-1 | Default body kind when `bodyKind` is absent; handling of inline code or math spans inside prose | (a) default PROSE; (b) require an explicit kind; (c) default to no whitespace treatment | (b) require an explicit kind for new content. The safe fallback is (c) | OD02 (fallback, labels) and OD17 (contract) |
 | R-2 | Which characters count as prose whitespace | `[ \t]` only; also NBSP; all of JS `\s` | `[ \t]` + CR/LF only for v1. Add others by explicit decision | D12 and OD08 (already the policy) |
