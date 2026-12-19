@@ -35,7 +35,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Record ID is not content.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-002",
@@ -76,7 +80,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Curriculum metadata is excluded.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-003",
@@ -116,7 +124,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "External difficulty tags do not change assessment.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-004",
@@ -156,7 +168,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Display label is excluded.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-005",
@@ -196,7 +212,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Explanations excluded when non-assessable.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-006",
@@ -234,7 +254,11 @@
       "action": "SEPARATE_BANK"
     },
     "rationale": "Authorized separate banks may hold identical content.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-007",
@@ -272,7 +296,11 @@
       "action": "OFFER_RESTORE"
     },
     "rationale": "Archived match is reported, not silently copied.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-008",
@@ -310,7 +338,11 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Known incompatible keys.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-009",
@@ -346,7 +378,11 @@
       "action": "INCOMPLETE"
     },
     "rationale": "Missing is not contradictory.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-010",
@@ -380,7 +416,11 @@
       "action": "INCOMPLETE"
     },
     "rationale": "Two absent solutions do not establish answer equality.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-011",
@@ -418,7 +458,11 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Conflict takes priority over restore.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-012",
@@ -456,7 +500,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Non-layout-sensitive line endings.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-013",
@@ -494,7 +542,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "NFC canonical Unicode equivalence.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-014",
@@ -526,14 +578,13 @@
       }
     },
     "expected": {
-      "prompt": "CANONICAL_EQUIVALENT",
-      "solution": "SAME",
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
       "semantic": "EQUIVALENT",
-      "action": "DUPLICATE"
+      "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Outer prose spaces are presentation only.",
-    "reviewStatus": "DISPUTED",
-    "dispute": "No bodyKind is declared, yet D04 limits trimming to explicitly plain prose. Under the recommended rule (D12) this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT.",
+    "rationale": "No bodyKind is declared, so T3 (trim) does not apply (D12, OD02). Only the outer spaces differ, so the prompts are deterministically distinct but semantically equivalent.",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D04",
       "D12",
@@ -544,8 +595,24 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD02: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "CANONICAL_EQUIVALENT",
+          "solution": "SAME",
+          "semantic": "EQUIVALENT",
+          "action": "DUPLICATE"
+        },
+        "previousRationale": "Outer prose spaces are presentation only."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-015",
@@ -577,14 +644,13 @@
       }
     },
     "expected": {
-      "prompt": "CANONICAL_EQUIVALENT",
-      "solution": "SAME",
+      "prompt": "DISTINCT",
+      "solution": "NOT_COMPARABLE",
       "semantic": "EQUIVALENT",
-      "action": "DUPLICATE"
+      "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Repeated inline spaces in explicitly plain prose.",
-    "reviewStatus": "DISPUTED",
-    "dispute": "No bodyKind is declared, yet D04 limits whitespace collapse to explicitly plain prose. Under the recommended rule (D12) this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT.",
+    "rationale": "No bodyKind is declared, so T3 (collapse) does not apply (D12, OD02). Only repeated inline spaces differ, so the prompts are deterministically distinct but semantically equivalent.",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D04",
       "D12",
@@ -595,8 +661,24 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD02: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "CANONICAL_EQUIVALENT",
+          "solution": "SAME",
+          "semantic": "EQUIVALENT",
+          "action": "DUPLICATE"
+        },
+        "previousRationale": "Repeated inline spaces in explicitly plain prose."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-016",
@@ -634,7 +716,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Paraphrase does not imply deterministic match.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-017",
@@ -672,7 +758,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Different learning objective.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-018",
@@ -710,14 +800,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Negation changes assessment.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Weak fixture: a SHORT_ANSWER refers to statements it never shows. Label kept; QE-060 covers negation with a complete MCQ."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-019",
@@ -755,7 +849,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Relational operator must survive.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-020",
@@ -793,7 +891,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Numerical practice variants remain separate.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-021",
@@ -827,12 +929,11 @@
     "expected": {
       "prompt": "DISTINCT",
       "solution": "NOT_COMPARABLE",
-      "semantic": "DISTINCT",
+      "semantic": "RELATED",
       "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Grouping changes result.",
-    "reviewStatus": "DISPUTED",
-    "dispute": "Semantic DISTINCT is arguable: both items practise operator precedence with the same operands; RELATED fits the proposed definition better.",
+    "rationale": "Grouping changes the result, so the prompts are distinct; both practise operator precedence with the same operands, so they are RELATED (policy §2).",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "OD10"
     ],
@@ -841,8 +942,24 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD10: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "DISTINCT",
+          "solution": "NOT_COMPARABLE",
+          "semantic": "DISTINCT",
+          "action": "DISTINCT_PROMPT"
+        },
+        "previousRationale": "Grouping changes result."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-022",
@@ -880,7 +997,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Operator changes meaning.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-023",
@@ -914,12 +1035,11 @@
     "expected": {
       "prompt": "DISTINCT",
       "solution": "NOT_COMPARABLE",
-      "semantic": "NUMERICAL_VARIANT",
+      "semantic": "RELATED",
       "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Units are meaningful.",
-    "reviewStatus": "DISPUTED",
-    "dispute": "Semantic NUMERICAL_VARIANT is arguable: the unit changes the conversion task, not just a numeric parameter; RELATED is the alternative.",
+    "rationale": "Units are meaningful: the unit changes the conversion task, not only a numeric parameter, so the pair is RELATED rather than a numerical variant (policy §2).",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "OD10"
     ],
@@ -928,8 +1048,24 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD10: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "DISTINCT",
+          "solution": "NOT_COMPARABLE",
+          "semantic": "NUMERICAL_VARIANT",
+          "action": "DISTINCT_PROMPT"
+        },
+        "previousRationale": "Units are meaningful."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-024",
@@ -969,14 +1105,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Identifier case matters.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Weak fixture: bodyKind CODE wraps prose containing an inline code span. Label kept; inline code inside prose is an open representation question for 1.2."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-025",
@@ -1016,7 +1156,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Indentation must survive even for questions about invalid code.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-026",
@@ -1056,7 +1200,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Spaces inside literal are meaningful.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-027",
@@ -1094,14 +1242,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "No blanket lowercasing.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Weak fixture: wording differs beyond case. Label kept; QE-061 isolates case."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-028",
@@ -1139,7 +1291,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "No punctuation stripping.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-029",
@@ -1177,7 +1333,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Compatibility folding would erase superscript.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-030",
@@ -1215,7 +1375,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Confusable characters are not equivalent.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-031",
@@ -1289,14 +1453,18 @@
       "action": "DUPLICATE"
     },
     "rationale": "Same MCQ and answer.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-032",
@@ -1370,14 +1538,18 @@
       "action": "DUPLICATE"
     },
     "rationale": "Unordered options can be permuted.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-033",
@@ -1451,14 +1623,18 @@
       "action": "DUPLICATE"
     },
     "rationale": "Option IDs are local references.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-034",
@@ -1532,14 +1708,18 @@
       "action": "DUPLICATE"
     },
     "rationale": "Remap key after unordered option permutation.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-035",
@@ -1613,14 +1793,18 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Different correct option for same stem/options.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-036",
@@ -1694,14 +1878,18 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Remapping exposes conflicting answer.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-037",
@@ -1771,14 +1959,18 @@
       "action": "INCOMPLETE"
     },
     "rationale": "Unanswered MCQ.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-038",
@@ -1848,11 +2040,11 @@
     "expected": {
       "prompt": "DISTINCT",
       "solution": "NOT_COMPARABLE",
-      "semantic": "RELATED",
+      "semantic": "EQUIVALENT",
       "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Distractor changes assessment.",
-    "reviewStatus": "DISPUTED",
+    "rationale": "One distractor differs, so the prompts are distinct. The task and the correct response are the same, so the pair is semantically EQUIVALENT (policy §2).",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -1863,12 +2055,27 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD10: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "DISTINCT",
+          "solution": "NOT_COMPARABLE",
+          "semantic": "RELATED",
+          "action": "DISTINCT_PROMPT"
+        },
+        "previousRationale": "Distractor changes assessment."
       }
     ],
-    "dispute": "Semantic RELATED is arguable: one distractor change keeps the task and key; EQUIVALENT or FORMAT_VARIANT are alternatives.",
     "policyRefs": [
       "OD10"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-039",
@@ -1942,14 +2149,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Positional reference makes order meaningful.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-040",
@@ -2023,14 +2234,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Above is positional.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-041",
@@ -2086,14 +2301,18 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Recall vs recognition are different representations.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-042",
@@ -2169,7 +2388,7 @@
       "action": "DUPLICATE"
     },
     "rationale": "Accepted answer set order is immaterial.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2184,7 +2403,11 @@
           "prompt": "CANONICAL_EQUIVALENT"
         }
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-043",
@@ -2254,7 +2477,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Duplicate option IDs.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2270,6 +2493,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "DUPLICATE_OPTION_ID"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2340,7 +2567,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Dangling correct option ID.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2356,6 +2583,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "DANGLING_KEY"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2424,7 +2655,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Empty known correct set; absent solution must be null.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2440,6 +2671,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "EMPTY_KEY"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2501,7 +2736,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "MCQ requires options.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2517,6 +2752,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "NO_OPTIONS"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2591,7 +2830,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Blank stem.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2607,6 +2846,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "BLANK_STEM"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2677,7 +2920,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Indistinguishable duplicate option text proposed invalid.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2693,6 +2936,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "DUPLICATE_OPTION_CONTENT"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2767,7 +3014,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Explicit nonempty bank scope required.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2783,6 +3030,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "MISSING_BANK"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2857,7 +3108,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Version must be positive.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -2873,6 +3124,10 @@
     "invalid": {
       "side": "RIGHT",
       "reason": "INVALID_VERSION"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -2925,12 +3180,11 @@
     "expected": {
       "prompt": "DISTINCT",
       "solution": "NOT_COMPARABLE",
-      "semantic": "DISTINCT",
+      "semantic": "EQUIVALENT",
       "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Stimulus contributes to identity.",
-    "reviewStatus": "DISPUTED",
-    "dispute": "The stem does not use the stimulus, so the stimulus change does not change the task; semantic DISTINCT is doubtful. QE-094 is a cleaner replacement.",
+    "rationale": "The stimulus is part of the prompt, so the prompts are distinct. The stem does not use the stimulus, so the task is the same and the pair is semantically EQUIVALENT (policy §2). QE-094 covers a stimulus the stem depends on.",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "OD10"
     ],
@@ -2939,8 +3193,24 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD10: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "DISTINCT",
+          "solution": "NOT_COMPARABLE",
+          "semantic": "DISTINCT",
+          "action": "DISTINCT_PROMPT"
+        },
+        "previousRationale": "Stimulus contributes to identity."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-052",
@@ -2986,7 +3256,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Meaningfully different diagrams; references illustrative.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-053",
@@ -3044,7 +3318,7 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Child order is significant in v1 representation (D17); the decision does not depend on reading the words \"in sequence\".",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D17"
     ],
@@ -3055,7 +3329,11 @@
         "change": "Rationale rewritten so the label follows from a deterministic rule.",
         "previousRationale": "Meaningful child order preserved."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-054",
@@ -3115,7 +3393,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Structure is meaningful.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-055",
@@ -3181,14 +3463,18 @@
       "action": "REVIEW"
     },
     "rationale": "Unknown order semantics; no automatic merge.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-056",
@@ -3220,13 +3506,13 @@
       }
     },
     "expected": {
-      "prompt": "UNRESOLVED",
+      "prompt": "DISTINCT",
       "solution": "NOT_COMPARABLE",
       "semantic": "EQUIVALENT",
-      "action": "REVIEW"
+      "action": "DISTINCT_PROMPT"
     },
-    "rationale": "Supported math syntax not decided.",
-    "reviewStatus": "DISPUTED",
+    "rationale": "v1 has no math equivalence, so c_1 keeps the two syntaxes distinct (OD16): merge-safe. A later math representation version may make the pair CANONICAL_EQUIVALENT (D08).",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
@@ -3237,14 +3523,29 @@
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Marked DISPUTED by AI review; labels unchanged pending owner ruling on OD16."
+      },
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD16: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "UNRESOLVED",
+          "solution": "NOT_COMPARABLE",
+          "semantic": "EQUIVALENT",
+          "action": "REVIEW"
+        },
+        "previousRationale": "Supported math syntax not decided."
       }
     ],
-    "dispute": "UNRESOLVED needs a detector that recognises the same value in different math syntax, which is the math equivalence v1 forbids. Under c_1 this pair is DISTINCT/NOT_COMPARABLE/EQUIVALENT/DISTINCT_PROMPT (merge-safe); a later version may make it CANONICAL_EQUIVALENT.",
     "policyRefs": [
       "D04",
       "D08",
       "OD16"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-057",
@@ -3282,7 +3583,11 @@
       "action": "REVIEW"
     },
     "rationale": "Do not silently compare incompatible representation versions.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-058",
@@ -3320,7 +3625,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Uncertain semantic relationship; deterministic prompts differ.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-059",
@@ -3398,14 +3707,18 @@
       "action": "DUPLICATE"
     },
     "rationale": "Topic tags do not affect MCQ identity.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "history": [
       {
         "date": "2026-12-19",
         "by": "AI review (claude-opus-5-5), not human-approved",
         "change": "Added explicit prompt.selectionMode on both sides (D11); labels unchanged."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-060",
@@ -3471,7 +3784,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Negation reverses the task over identical options; the key flips.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-061",
@@ -3509,10 +3826,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Only letter case differs; no case folding (D04).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D04"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-062",
@@ -3586,10 +3907,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Selection mode is a prompt constraint the student sees; it is never inferred from the key (D11).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D11"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-063",
@@ -3665,14 +3990,18 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "SINGLE selection with two correct options contradicts itself.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "RIGHT",
       "reason": "KEY_CARDINALITY"
     },
     "policyRefs": [
       "D11"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-064",
@@ -3747,7 +4076,11 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Same MULTIPLE prompt; a subset key is a different key, not a partial match.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-065",
@@ -3817,10 +4150,14 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "An empty solution object is neither a key nor an absent solution; absence must be null.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "RIGHT",
       "reason": "EMPTY_SOLUTION"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -3859,10 +4196,14 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "An empty known answer is invalid; absence must be null.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "RIGHT",
       "reason": "EMPTY_SOLUTION"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -3941,11 +4282,15 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "The scoring rule is assessable, so it belongs to solution identity, unlike an explanation (D15).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D15",
       "OD07"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-068",
@@ -3988,10 +4333,14 @@
       "action": "ANSWER_CONFLICT"
     },
     "rationale": "Different accepted-answer sets grade students differently (D15).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D15"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-069",
@@ -4059,18 +4408,35 @@
       }
     },
     "expected": {
-      "prompt": "CANONICAL_EQUIVALENT",
-      "solution": "SAME",
+      "prompt": "UNRESOLVED",
+      "solution": "NOT_COMPARABLE",
       "semantic": "EQUIVALENT",
-      "action": "DUPLICATE"
+      "action": "REVIEW"
     },
-    "rationale": "Under D05 the author-declared IMMATERIAL order is trusted, so the reorder merges even though \"A and B\" is positional.",
-    "reviewStatus": "DISPUTED",
-    "dispute": "Following D05 merges an item whose option text refers to display letters. Options: trust the author declaration (this label), or flag positional wording at import for REVIEW (a lint, not a classifier).",
+    "rationale": "Option text refers to display positions (\"Both A and B\") under an IMMATERIAL order. The positional-reference lint routes the pair to REVIEW instead of merging (OD06).",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D05",
       "OD06"
-    ]
+    ],
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD06: relabelled and dispute resolved.",
+        "previousExpected": {
+          "prompt": "CANONICAL_EQUIVALENT",
+          "solution": "SAME",
+          "semantic": "EQUIVALENT",
+          "action": "DUPLICATE"
+        },
+        "previousRationale": "Under D05 the author-declared IMMATERIAL order is trusted, so the reorder merges even though \"A and B\" is positional."
+      }
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-070",
@@ -4136,7 +4502,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Unknown order semantics block only reorder merges; an identical item is still a duplicate.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-071",
@@ -4202,10 +4572,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Renaming local option IDs keeps the order, so it is safe even when order semantics are unknown (D05).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D05"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-072",
@@ -4279,10 +4653,14 @@
       "action": "REVIEW"
     },
     "rationale": "Same presented item with contradictory order declarations; neither merge nor silent split.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "OD05"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-073",
@@ -4356,10 +4734,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Meaningful order is preserved; local IDs still remap (D05).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D05"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-074",
@@ -4425,14 +4807,18 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "The two options are NFC-identical, so duplicate option detection runs after canonicalization (D18).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "RIGHT",
       "reason": "DUPLICATE_OPTION_CONTENT"
     },
     "policyRefs": [
       "D18"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-075",
@@ -4498,7 +4884,7 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "A single-option MCQ does not assess recognition (proposed minimum: two options).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "RIGHT",
       "reason": "TOO_FEW_OPTIONS"
@@ -4506,7 +4892,11 @@
     "policyRefs": [
       "D18",
       "OD14"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-076",
@@ -4546,11 +4936,15 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "NBSP is not in the v1 whitespace set, so it is not folded (D12).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D12",
       "OD08"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-077",
@@ -4590,11 +4984,15 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Zero-width space is preserved in v1; stripping or rejecting it is undecided (D12).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D12",
       "OD08"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-078",
@@ -4634,10 +5032,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Line endings normalize for every text kind, code included; indentation and inner spaces do not (D12).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D12"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-079",
@@ -4677,7 +5079,7 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Inserting spaces is not a v1 transformation, so c_1 differs (D08); a later math representation version may equate them.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D04",
       "D08",
@@ -4705,7 +5107,11 @@
         },
         "previousRationale": "Same expression with different spacing; like QE-056, math syntax is pending 1.3, so no merge and no silent split."
       }
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-080",
@@ -4743,10 +5149,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "No algebraic equivalence such as commutativity (D04).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D04"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-081",
@@ -4782,11 +5192,15 @@
       "action": "INCOMPLETE"
     },
     "rationale": "Incomplete outranks archive restore (D07).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D07",
       "OD04"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-082",
@@ -4824,11 +5238,15 @@
       "action": "SEPARATE_BANK"
     },
     "rationale": "Bank is the persistence scope; a conflicting key in another bank is not a conflict in this one (D14).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D14",
       "OD03"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-083",
@@ -4866,10 +5284,14 @@
       "action": "SEPARATE_BANK"
     },
     "rationale": "Restore is offered only within the same bank (D14).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D14"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-084",
@@ -4943,14 +5365,18 @@
       "action": "REVIEW"
     },
     "rationale": "A corrupt stored record is an integrity problem; the valid candidate is not rejected for it (D14).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "LEFT",
       "reason": "BLANK_STEM"
     },
     "policyRefs": [
       "D14"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-085",
@@ -5016,10 +5442,14 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "Both records are invalid; reject the candidate and flag the stored record.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "BOTH",
       "reason": "DUPLICATE_OPTION_ID"
+    },
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -5068,10 +5498,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Same locator, different content: identity follows content, not the reference name (D16). Digests are illustrative.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D16"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-087",
@@ -5119,11 +5553,15 @@
       "action": "DUPLICATE"
     },
     "rationale": "Locators are local like option IDs; equal content digests make equal stimuli (D16). Out of MCQ-first scope.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D16",
       "OD01"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-088",
@@ -5197,7 +5635,11 @@
       "action": "DUPLICATE"
     },
     "rationale": "Closes the QE-032/QE-034 triangle: canonical equivalence is transitive.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-089",
@@ -5255,11 +5697,15 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Child order is significant in v1 even when the wording suggests it is not (D17).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D17",
       "OD11"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-090",
@@ -5295,10 +5741,14 @@
       "action": "INCOMPLETE"
     },
     "rationale": "The stored record lacks a key and the candidate supplies one; still incomplete, never a silent key fill.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "OD12"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-091",
@@ -5374,10 +5824,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Non-assessable explanations are excluded from MCQ solution identity (D02).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D02"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-092",
@@ -5443,10 +5897,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "NFC applies to option text as well as the stem (D04).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D04"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-093",
@@ -5512,11 +5970,15 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "Option text declares no text kind, so it is not trimmed under the recommended rule (D12).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D12",
       "OD02"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-094",
@@ -5572,7 +6034,11 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "The stem depends on the stimulus, so changing the table changes the task; cleaner version of QE-051.",
-    "reviewStatus": "PROPOSED"
+    "reviewStatus": "APPROVED",
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-095",
@@ -5585,7 +6051,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
-        "selectionMode": "SINGLE",
+        "selectionMode": "MULTIPLE",
         "options": [
           {
             "id": "a",
@@ -5616,7 +6082,7 @@
       "prompt": {
         "type": "MCQ",
         "body": "What is 2 + 3?",
-        "selectionMode": "SINGLE",
+        "selectionMode": "MULTIPLE",
         "options": [
           {
             "id": "a",
@@ -5647,10 +6113,24 @@
       "action": "REJECT_INVALID"
     },
     "rationale": "A repeated ID in the key is contradictory input, not a set.",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "invalid": {
       "side": "RIGHT",
       "reason": "DUPLICATE_KEY"
+    },
+    "history": [
+      {
+        "date": "2026-12-19",
+        "by": "Divyam Anand (owner ruling)",
+        "change": "Owner ruled OD23: both records changed from SINGLE to MULTIPLE so only DUPLICATE_KEY applies. Labels unchanged."
+      }
+    ],
+    "policyRefs": [
+      "OD23"
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
     }
   },
   {
@@ -5731,10 +6211,14 @@
       "action": "DUPLICATE"
     },
     "rationale": "Curriculum mapping is metadata; conflicting mappings are an Engine 03 concern, not an identity split (D03).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D03"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   },
   {
     "id": "QE-097",
@@ -5810,10 +6294,14 @@
       "action": "DISTINCT_PROMPT"
     },
     "rationale": "A required assessment constraint is part of the prompt, unlike an external difficulty tag (D01, D03).",
-    "reviewStatus": "PROPOSED",
+    "reviewStatus": "APPROVED",
     "policyRefs": [
       "D01",
       "D03"
-    ]
+    ],
+    "approval": {
+      "approvedBy": "Divyam Anand",
+      "approvedAt": "2026-12-19"
+    }
   }
 ]
