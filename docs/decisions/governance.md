@@ -23,3 +23,15 @@
 | Depends on | DG-001 |
 | Status | APPROVED 2026-12-19 |
 | Owner | Project owner |
+
+### DG-003 — Integration sequence for the architecture freeze
+
+| Field | Content |
+| --- | --- |
+| Problem | Four workstreams (00.1 closure, 1.1, 1.1A, Engine 01 database design) branch from main at 0cfa4fd and must land together before milestone 1.2. Each merge to `main` runs staging migrations and a deploy. |
+| Decision | Merge in one integration pull request, in this order: `feat/00-1-release-closure` (9e788d8) → `research/01-1a-open-source-feasibility` (fe00f87) → `feat/01-1-equivalence-policy` (bf6e16d) → `design/01-question-database` (31a0f09), followed by one documentation commit. The design branch lands before the 1.1 decisions are mirrored into the graph (1.1 OD13). Merging waits for the owner's approval and explicit consent to the staging migration run. |
+| Why | The branches touch disjoint files and merged without conflicts. One pull request means one CI run and one staging migrate-and-deploy instead of four. Combined state passed format, lint, typecheck, build, 348 tests and both smoke scripts locally. |
+| Alternatives rejected | Four separate pull requests (four staging migration runs and deploys for documentation-only changes); merging before the 1.1 rulings (allowed, because nothing is marked frozen, but 1.2 must not start until the labels are approved). |
+| Depends on | DG-001, DG-002, 1.1 OD13 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |

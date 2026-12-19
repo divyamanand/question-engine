@@ -94,4 +94,4 @@ Before the next release: close closure-review findings 1 and 2 (a manual deploy 
 
 ## Next task
 
-Engine 01, milestone 1.1: review the equivalence policy and its 59 proposed pairs. Not started.
+Engine 01, milestone 1.1: owner review of the equivalence policy and its 97 proposed pairs (PR #2). Status of all workstreams: [integration report](../architecture/integration-freeze-report.md).

@@ -33,6 +33,7 @@ IDs are allocated in blocks so that parallel work never collides. Take the next 
 | --- | --- | --- |
 | DG-001 | Decision Graph lives in `docs/decisions/` | APPROVED 2026-12-19 |
 | DG-002 | Engine 01 database design is documentation-only until master review | APPROVED 2026-12-19 |
+| DG-003 | Integration sequence for the architecture freeze | PROPOSED 2026-12-19 |
 | E1-DB-001 | Stable question entry with immutable revisions | PROPOSED 2026-12-19 |
 | E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | PROPOSED 2026-12-19 |
 | E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | PROPOSED 2026-12-19 |

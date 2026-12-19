@@ -55,4 +55,13 @@ North star (future, empirical): improvement in delayed recall/transfer per unit 
 One atomic subproblem at a time; understand first principles -> requirements and decision records -> failing tests for behavior -> learner implements core -> review/refactor -> verify -> commit and report. Mentor prepares scaffolding/tests, reviews architecture/code and pushes agreed changes; learner runs local tests and owns core implementation unless explicitly delegated. Never claim tests executed without evidence. For each milestone report engine/subproblem, decisions, acceptance criteria, test evidence, commit, unresolved risks, next action. No unrelated scope expansion or changes to Memon. Scope and sequencing changes require explicit decision records, not silent drift.
 
 ## Current status
-Prior implementation baseline: 12c6c56bab00d442dc855c116267e20c9611be69 (draft policy, 59 proposed pairs, fixture-validation harness). No runtime implementation or verified test execution established. The next action is 1.1 policy and fixture review, then the feasibility checkpoint before progressing to 1.2. See docs/engine-01/1.1-equivalence-policy.md. This charter does not replace that detailed policy or resolve its open decisions.
+Updated 2026-12-19 by the architecture-freeze integration (see [integration report](architecture/integration-freeze-report.md)). Nothing below is frozen yet.
+
+| Workstream | Head | State |
+| --- | --- | --- |
+| Phase 00.1 backend foundation | 0cfa4fd (main) | Merged and on staging. Closure records (zod acceptance, deploy-workflow deferral, v0.0.1 tag) pending owner approval |
+| 1.1 Equivalence policy | bf6e16d (PR #2, draft) | 97 pairs: 89 PROPOSED, 8 DISPUTED, 0 APPROVED. OD01–OD16 and D01–D19 await owner rulings |
+| 1.1A Open-source feasibility | fe00f87 | Research report, recommendations only; evaluated the earlier 59-pair set. No dependency adopted |
+| Engine 01 database design | 31a0f09 | DG-001, DG-002 APPROVED; E1-DB-001..014 PROPOSED. Documentation only |
+
+Next action: owner rulings on 1.1 (OD01–OD16, D01–D19, disputed pairs), then E1-DB review and the 1.1A adopt/adapt/reject decisions. Milestone 1.2 starts from the `main` merge commit that contains the owner-approved 1.1 labels; that commit does not exist yet. This charter does not replace the detailed policy or resolve its open decisions.
