@@ -13,15 +13,13 @@ CREATE TABLE question_bank (
 );
 
 CREATE TABLE identity_policy (
-  policy_version         smallint    PRIMARY KEY CHECK (policy_version > 0),
-  representation_version smallint    NOT NULL CHECK (representation_version > 0),
+  representation_version smallint    PRIMARY KEY CHECK (representation_version > 0),
   canonicalization       text        NOT NULL,
   hash_algorithm         text        NOT NULL CHECK (hash_algorithm IN ('sha256')),
   state                  text        NOT NULL CHECK (state IN ('PROPOSED','BACKFILLING','ADMITTING','RETIRED')),
   description            text        NOT NULL,
   created_at             timestamptz NOT NULL DEFAULT now(),
-  state_changed_at       timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT identity_policy_tuple_uq UNIQUE (representation_version, canonicalization, hash_algorithm)
+  state_changed_at       timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX identity_policy_single_admitting_uq ON identity_policy ((true)) WHERE state = 'ADMITTING';
 
@@ -72,7 +70,7 @@ ALTER TABLE question_entry
 
 CREATE TABLE revision_identity (
   revision_id          uuid        NOT NULL REFERENCES question_revision (id) ON DELETE RESTRICT,
-  policy_version       smallint    NOT NULL REFERENCES identity_policy (policy_version) ON DELETE RESTRICT,
+  representation_version smallint    NOT NULL REFERENCES identity_policy (representation_version) ON DELETE RESTRICT,
   prompt_canonical     text        NOT NULL,
   prompt_fingerprint   bytea       NOT NULL CHECK (octet_length(prompt_fingerprint) = 32),
   order_probe          bytea                CHECK (octet_length(order_probe) = 32),
@@ -80,32 +78,32 @@ CREATE TABLE revision_identity (
   solution_fingerprint bytea                CHECK (octet_length(solution_fingerprint) = 32),
   content_fingerprint  bytea                CHECK (octet_length(content_fingerprint) = 32),
   computed_at          timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT revision_identity_pk PRIMARY KEY (revision_id, policy_version),
-  CONSTRAINT revision_identity_fp_uq UNIQUE (revision_id, policy_version, prompt_fingerprint),
+  CONSTRAINT revision_identity_pk PRIMARY KEY (revision_id, representation_version),
+  CONSTRAINT revision_identity_fp_uq UNIQUE (revision_id, representation_version, prompt_fingerprint),
   CONSTRAINT revision_identity_solution_ck CHECK (
     (solution_canonical IS NULL) = (solution_fingerprint IS NULL)
     AND (solution_fingerprint IS NULL) = (content_fingerprint IS NULL))
 );
 -- Non-unique review probe for policy §6 row 4 (E1-DB-015). Never an arbiter.
-CREATE INDEX revision_identity_order_probe_ix ON revision_identity (policy_version, order_probe)
+CREATE INDEX revision_identity_order_probe_ix ON revision_identity (representation_version, order_probe)
   WHERE order_probe IS NOT NULL;
 
 CREATE TABLE question_identity_registry (
   bank_id            uuid        NOT NULL,
-  policy_version     smallint    NOT NULL REFERENCES identity_policy (policy_version) ON DELETE RESTRICT,
+  representation_version smallint    NOT NULL REFERENCES identity_policy (representation_version) ON DELETE RESTRICT,
   prompt_fingerprint bytea       NOT NULL,
   entry_id           uuid        NOT NULL,
   revision_id        uuid        NOT NULL,
   registered_at      timestamptz NOT NULL DEFAULT now(),
   updated_at         timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT question_identity_registry_pk       PRIMARY KEY (bank_id, policy_version, prompt_fingerprint),
-  CONSTRAINT question_identity_registry_entry_uq UNIQUE (entry_id, policy_version),
+  CONSTRAINT question_identity_registry_pk       PRIMARY KEY (bank_id, representation_version, prompt_fingerprint),
+  CONSTRAINT question_identity_registry_entry_uq UNIQUE (entry_id, representation_version),
   CONSTRAINT question_identity_registry_bank_fk  FOREIGN KEY (entry_id, bank_id)
              REFERENCES question_entry (id, bank_id) ON DELETE RESTRICT,
   CONSTRAINT question_identity_registry_current_fk FOREIGN KEY (entry_id, revision_id)
              REFERENCES question_entry (id, current_revision_id) DEFERRABLE INITIALLY DEFERRED,
-  CONSTRAINT question_identity_registry_identity_fk FOREIGN KEY (revision_id, policy_version, prompt_fingerprint)
-             REFERENCES revision_identity (revision_id, policy_version, prompt_fingerprint) ON DELETE RESTRICT
+  CONSTRAINT question_identity_registry_identity_fk FOREIGN KEY (revision_id, representation_version, prompt_fingerprint)
+             REFERENCES revision_identity (revision_id, representation_version, prompt_fingerprint) ON DELETE RESTRICT
 );
 
 -- §4 privileges (the migration wraps this in a pg_roles guard).
@@ -121,5 +119,5 @@ GRANT SELECT, INSERT                   ON revision_identity TO qe_app;
 GRANT SELECT, INSERT                   ON question_identity_registry TO qe_app;
 GRANT UPDATE (prompt_fingerprint, revision_id, updated_at) ON question_identity_registry TO qe_app;
 
-INSERT INTO identity_policy (policy_version, representation_version, canonicalization, hash_algorithm, state, description)
-VALUES (1, 1, 'qe-canonical-json-1', 'sha256', 'ADMITTING', 'verification seed');
+INSERT INTO identity_policy (representation_version, canonicalization, hash_algorithm, state, description)
+VALUES (1, 'qe-canonical-json-1', 'sha256', 'ADMITTING', 'verification seed');

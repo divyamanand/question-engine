@@ -93,7 +93,7 @@ function candidate(promptText, solutionText, orderProbeText = null, policy = 1) 
 }
 async function insertIdentity(c, revId, cand) {
   await c.query(
-    `INSERT INTO revision_identity (revision_id, policy_version, prompt_canonical, prompt_fingerprint, order_probe,
+    `INSERT INTO revision_identity (revision_id, representation_version, prompt_canonical, prompt_fingerprint, order_probe,
        solution_canonical, solution_fingerprint, content_fingerprint) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
     [
       revId,
@@ -126,8 +126,8 @@ async function admitSteps(c, bankId, cands, { registry = true } = {}) {
   if (registry) {
     for (const cand of cands) {
       const r = await c.query(
-        `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id)
-         VALUES ($1,$2,$3,$4,$5) ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING entry_id`,
+        `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id)
+         VALUES ($1,$2,$3,$4,$5) ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING RETURNING entry_id`,
         [bankId, cand.policy, cand.promptFp, entryId, revId],
       );
       if (r.rowCount === 0) won = false;
@@ -166,7 +166,7 @@ async function reviseSteps(c, entryId, expectedNo, cands, kind = 'CONTENT_CHANGE
     for (const cand of cands) {
       await c.query(
         `UPDATE question_identity_registry SET prompt_fingerprint = $1, revision_id = $2, updated_at = now()
-         WHERE entry_id = $3 AND policy_version = $4`,
+         WHERE entry_id = $3 AND representation_version = $4`,
         [cand.promptFp, revId, entryId, cand.policy],
       );
     }
@@ -191,8 +191,8 @@ async function revise(c, entryId, expectedNo, cands, kind) {
 // Order-insensitive review probe (E1-DB-015): current entries only, every step an index lookup.
 const PROBE = `SELECT g.entry_id FROM revision_identity ri
   JOIN question_revision r ON r.id = ri.revision_id
-  JOIN question_identity_registry g ON g.entry_id = r.entry_id AND g.policy_version = ri.policy_version AND g.revision_id = ri.revision_id
- WHERE ri.policy_version = 1 AND ri.order_probe = $1 AND g.bank_id = $2`;
+  JOIN question_identity_registry g ON g.entry_id = r.entry_id AND g.representation_version = ri.representation_version AND g.revision_id = ri.revision_id
+ WHERE ri.representation_version = 1 AND ri.order_probe = $1 AND g.bank_id = $2`;
 const count = async (c, sql, p = []) => Number((await c.query(sql, p)).rows[0].n);
 
 // --- D: the LLD and this harness test the same SQL --------------------------------------------
@@ -287,7 +287,7 @@ const B2 = await bank('bank-2');
       tx(app, async () => {
         const r = await admitSteps(app, B1, [candidate('P-S02-other', 'k1')], { registry: false });
         await app.query(
-          `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id)
+          `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id)
          SELECT $1, 1, $2, $3, $4`,
           [B1, candidate('P-S02', 'k1').promptFp, r.entryId, r.revId],
         );
@@ -317,7 +317,7 @@ const B2 = await bank('bank-2');
         );
         await insertIdentity(app, other, candidate('P-S05b', 'k'));
         await app.query(
-          `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
+          `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
           [B1, candidate('P-S05b', 'k').promptFp, r.entryId, other],
         );
       }),
@@ -331,7 +331,7 @@ const B2 = await bank('bank-2');
       tx(app, async () => {
         const r = await admitSteps(app, B1, [candidate('P-S06', 'k')], { registry: false });
         await app.query(
-          `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
+          `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
           [B1, fp('forged'), r.entryId, r.revId],
         );
       }),
@@ -345,7 +345,7 @@ const B2 = await bank('bank-2');
       tx(app, async () => {
         const r = await admitSteps(app, B1, [candidate('P-S07', 'k')], { registry: false });
         await app.query(
-          `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
+          `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
           [B2, candidate('P-S07', 'k').promptFp, r.entryId, r.revId],
         );
       }),
@@ -394,13 +394,13 @@ const B2 = await bank('bank-2');
     'revision_identity_solution_ck',
     () =>
       app.query(
-        `INSERT INTO revision_identity (revision_id, policy_version, prompt_canonical, prompt_fingerprint, solution_canonical, solution_fingerprint) VALUES ($1,1,'x',$2,'k',$3)`,
+        `INSERT INTO revision_identity (revision_id, representation_version, prompt_canonical, prompt_fingerprint, solution_canonical, solution_fingerprint) VALUES ($1,1,'x',$2,'k',$3)`,
         [a.revId, fp('x'), fp('k')],
       ),
   );
   await expectErr('S11', '31-byte fingerprint -> 23514', '23514', undefined, () =>
     app.query(
-      `INSERT INTO revision_identity (revision_id, policy_version, prompt_canonical, prompt_fingerprint) VALUES ($1,1,'x',$2)`,
+      `INSERT INTO revision_identity (revision_id, representation_version, prompt_canonical, prompt_fingerprint) VALUES ($1,1,'x',$2)`,
       [a.revId, fp('x').subarray(0, 31)],
     ),
   );
@@ -411,7 +411,7 @@ const B2 = await bank('bank-2');
     'identity_policy_single_admitting_uq',
     () =>
       owner.query(
-        `INSERT INTO identity_policy VALUES (2, 2, 'qe-canonical-json-2', 'sha256', 'ADMITTING', 'x')`,
+        `INSERT INTO identity_policy VALUES (2, 'qe-canonical-json-2', 'sha256', 'ADMITTING', 'x')`,
       ),
   );
   await expectErr(
@@ -506,8 +506,8 @@ const B2 = await bank('bank-2');
   // A02: explicit target does not swallow entry_uq; target-less does.
   const explicitRes = await sqlstate(() =>
     app.query(
-      `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id)
-       VALUES ($1,1,$2,$3,$4) ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING`,
+      `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id)
+       VALUES ($1,1,$2,$3,$4) ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING`,
       [B1, fp('fresh-A02'), a.entryId, a.revId],
     ),
   );
@@ -519,7 +519,7 @@ const B2 = await bank('bank-2');
     explicitRes,
   );
   const bare = await app.query(
-    `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id)
+    `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id)
      VALUES ($1,1,$2,$3,$4) ON CONFLICT DO NOTHING`,
     [B1, fp('fresh-A02'), a.entryId, a.revId],
   );
@@ -728,7 +728,7 @@ const B2 = await bank('bank-2');
   const right = candidate('mcq|UNSPECIFIED|B,A,C', 'k', 'mcq|A,B,C');
   const l = await admit(app, B1, left);
   const exactProbe = await app.query(
-    `SELECT entry_id FROM question_identity_registry WHERE bank_id = $1 AND policy_version = 1 AND prompt_fingerprint = $2`,
+    `SELECT entry_id FROM question_identity_registry WHERE bank_id = $1 AND representation_version = 1 AND prompt_fingerprint = $2`,
     [B1, right.promptFp],
   );
   const r = await admit(app, B1, right);
@@ -768,19 +768,19 @@ const B2 = await bank('bank-2');
   const e1 = await admit(app, B1, p1);
   const e2 = await admit(app, B1, p2);
   await owner.query(
-    `INSERT INTO identity_policy VALUES (2, 2, 'qe-canonical-json-2', 'sha256', 'BACKFILLING', 'v2')`,
+    `INSERT INTO identity_policy VALUES (2, 'qe-canonical-json-2', 'sha256', 'BACKFILLING', 'v2')`,
   );
   const v2 = candidate('U-merged', 'k', null, 2); // both prompts canonicalize equal under v2
   const backfill = async (entry, revId) => {
     await owner.query('BEGIN');
     await owner.query('SELECT id FROM question_entry WHERE id = $1 FOR UPDATE', [entry]);
     await owner.query(
-      `INSERT INTO revision_identity (revision_id, policy_version, prompt_canonical, prompt_fingerprint) VALUES ($1,2,$2,$3) ON CONFLICT (revision_id, policy_version) DO NOTHING`,
+      `INSERT INTO revision_identity (revision_id, representation_version, prompt_canonical, prompt_fingerprint) VALUES ($1,2,$2,$3) ON CONFLICT (revision_id, representation_version) DO NOTHING`,
       [revId, v2.promptCanonical, v2.promptFp],
     );
     const r = await owner.query(
-      `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,2,$2,$3,$4)
-       ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING entry_id`,
+      `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,2,$2,$3,$4)
+       ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING RETURNING entry_id`,
       [B1, v2.promptFp, entry, revId],
     );
     await owner.query('COMMIT');
@@ -806,22 +806,22 @@ const B2 = await bank('bank-2');
   );
 
   // R04: cut-over that keeps v1 registry rows blocks the next edit at COMMIT.
-  await owner.query(`DELETE FROM question_identity_registry WHERE policy_version = 2`);
-  await owner.query(`UPDATE identity_policy SET state = 'RETIRED' WHERE policy_version = 2`);
+  await owner.query(`DELETE FROM question_identity_registry WHERE representation_version = 2`);
+  await owner.query(`UPDATE identity_policy SET state = 'RETIRED' WHERE representation_version = 2`);
   const e3 = await admit(app, B1, candidate('R04', 'k'));
   await owner.query(
-    `INSERT INTO identity_policy VALUES (3, 3, 'qe-canonical-json-3', 'sha256', 'BACKFILLING', 'v3')`,
+    `INSERT INTO identity_policy VALUES (3, 'qe-canonical-json-3', 'sha256', 'BACKFILLING', 'v3')`,
   );
   const v3 = candidate('R04', 'k', null, 3);
   await owner.query('BEGIN');
   await insertIdentity(owner, e3.revId, v3);
   await owner.query(
-    `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,3,$2,$3,$4)`,
+    `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,3,$2,$3,$4)`,
     [B1, v3.promptFp, e3.entryId, e3.revId],
   );
   await owner.query('COMMIT');
-  await owner.query(`UPDATE identity_policy SET state = 'RETIRED' WHERE policy_version = 1`);
-  await owner.query(`UPDATE identity_policy SET state = 'ADMITTING' WHERE policy_version = 3`);
+  await owner.query(`UPDATE identity_policy SET state = 'RETIRED' WHERE representation_version = 1`);
+  await owner.query(`UPDATE identity_policy SET state = 'ADMITTING' WHERE representation_version = 3`);
   const edit = await revise(app, e3.entryId, 1, [candidate('R04-edit', 'k', null, 3)]);
   record(
     'R04',
@@ -829,8 +829,8 @@ const B2 = await bank('bank-2');
     edit.kind === 'COMMIT_FAILED' && edit.constraint === 'question_identity_registry_current_fk',
     edit,
   );
-  await owner.query(`UPDATE identity_policy SET state = 'RETIRED' WHERE policy_version = 3`);
-  await owner.query(`UPDATE identity_policy SET state = 'ADMITTING' WHERE policy_version = 1`);
+  await owner.query(`UPDATE identity_policy SET state = 'RETIRED' WHERE representation_version = 3`);
+  await owner.query(`UPDATE identity_policy SET state = 'ADMITTING' WHERE representation_version = 1`);
 }
 
 // --- T: TypeORM 1.1.4 behaviour the LLD relies on ----------------------------------------------
@@ -859,7 +859,7 @@ const B2 = await bank('bank-2');
   let err;
   try {
     await ds.query(
-      `INSERT INTO question_identity_registry (bank_id, policy_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
+      `INSERT INTO question_identity_registry (bank_id, representation_version, prompt_fingerprint, entry_id, revision_id) VALUES ($1,1,$2,$3,$4)`,
       [B1, candidate('P-S02', 'k1').promptFp, randomUUID(), randomUUID()],
     );
   } catch (e) {

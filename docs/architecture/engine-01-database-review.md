@@ -5,7 +5,7 @@ Status: REVIEW COMPLETE, 2026-12-19. Documentation only. No entity, migration or
 | Item | Value |
 | --- | --- |
 | Reviewed | `design/01-question-database` at `31a0f09f0c6b1c8219641336038d5db4efe7a78f`: [HLD](engine-01-database-hld.md), [LLD](engine-01-database-lld.md), [E1-DB-001..014](../decisions/engine-01-database.md), [charter](../product-charter.md) |
-| Policy compared | 1.1 equivalence policy draft v2, ADR D01–D19 and owner checklist OD01–OD16 on `feat/01-1-equivalence-policy` at `bf6e16d` (PR #2, 97 PROPOSED or DISPUTED pairs) |
+| Policy compared | 1.1 policy draft v2 at `bf6e16d` (97 PROPOSED or DISPUTED pairs) for the review; **re-checked against the owner-approved policy at `325adcb`** (OD01–OD24, D01–D19, 97 APPROVED pairs) in §7 |
 | Feasibility compared | 1.1A report on `research/01-1a-open-source-feasibility` at `fe00f87` |
 | Verification | [Disposable PostgreSQL 18.7 harness](engine-01-database-verification/README.md): 44 checks, 44 PASS |
 | Review branch | `review/01-question-database`, stacked on the design branch |
@@ -23,7 +23,7 @@ The corrected HLD, LLD and decision nodes in this branch resolve every finding b
 
 ## 2. Reading of "Task B"
 
-The brief asks which decisions depend on "pending Task B approval". That name appears nowhere in the repository. This review reads it as **the owner's sign-off of the revised 1.1 equivalence policy**: OD01–OD16 and D01–D19 in PR #2. §5 tags every dependent database decision with its D and OD IDs, so the mapping stays valid if "Task B" means something narrower.
+The review brief asked which decisions depended on "pending Task B approval". The review read that as the owner's sign-off of the revised 1.1 policy. That sign-off happened on 2026-12-19 (`325adcb`): every ★ option of OD01–OD24, D01–D19 and all 97 pairs. Nothing in this review now waits on it; §5 records the ruling behind each dependency.
 
 ## 3. Findings
 
@@ -70,20 +70,20 @@ Not verified here, and left to 1.8 Testcontainers tests:
 | Migration `up`/`down` and the `pg_roles` guard | No migration exists by design |
 | Staging grants | Staging must not be touched |
 
-## 5. Decisions that wait on the 1.1 owner sign-off
+## 5. Database decisions and the approved 1.1 rulings
 
-| Database decision | Waits on | If the ruling differs |
+| Database decision | Ruling (2026-12-19) | Consequence for the design |
 | --- | --- | --- |
-| A1 MCQ-first types (Zod only) | OD01 | New Zod schemas; no table change |
-| E1-DB-002 bank scope, SEPARATE_BANK = CREATED | D03, D14 row 6, OD03 | If OD03 chooses "report", add the cross-bank index `(policy_version, prompt_fingerprint)` on the registry and a report path |
-| E1-DB-004 key uses `policy_version` (U1) | D08, OD09 | Owner confirms that `policy_version` satisfies D08's "representation version" |
-| E1-DB-006 unknown = NULL | D02, OD12, OD15/D15 | OD12 "offer key fill" adds a write path (an answer-correction revision with its own `change_kind`) |
-| E1-DB-010, E1-DB-016 archived keeps key, archived is read-only | D09, OD04 | If archived matches stopped blocking, archive would delete the registry row; that needs a `DELETE` grant and a migration of existing rows |
-| E1-DB-011 rules in the domain | D05, D11, D12, D14, D15, D18, OD02, OD05–OD08, OD14, OD16 | Domain code only |
-| E1-DB-015 order probe | D05, D14 row 4, OD05, OD11 | If OD05 chooses DISTINCT **and** UNSPECIFIED order is rejected at admission, drop the probe column |
-| Hash and serializer (E1-DB-005) | 1.1A D-7 (not 1.1) | New policy row; tables unchanged |
+| A1 MCQ-first types (Zod only) | OD01: MCQ SINGLE/MULTIPLE only in 1.2–1.9 | As designed |
+| E1-DB-002 bank scope, SEPARATE_BANK = CREATED | D03, D14 row 6, OD03: silent | No cross-bank index or report |
+| E1-DB-004 → E1-DB-021 key on `representation_version` | D08 (key `(bank_id, representation_version, prompt_fingerprint)`), OD09: mismatch is REVIEW | Column renamed to match D08; any recipe change bumps the version. Harness re-run 44/44 |
+| E1-DB-006 unknown = NULL; solution includes rubric | D02, D15, OD07, OD12 (INCOMPLETE), OD15 (key plus rubric) | Key fill is an explicit answer-correction revision (LLD §5.5); no new `change_kind` |
+| E1-DB-010, E1-DB-016 archived keeps key, read-only | D09, OD04 confirmed | As designed |
+| E1-DB-011 rules in the domain | D05, D11, D12, D14, D15, D18, OD02, OD05–OD08, OD14, OD16, OD17, OD22–OD24 | Domain code only, including the OD06 positional-reference lint and OD24 ILL_FORMED_TEXT |
+| E1-DB-015 order probe | D05, D14 row 4, OD05 REVIEW, OD11 keep | Required; U14 closed. OD06 needs no probe (QE-069 prompts share a fingerprint). Lone-candidate lint is U15 |
+| E1-DB-005 hash and serializer | OD19: `canonicalize` 5.1.0 and `node:crypto` SHA-256 at 1.7; OD18 license before 1.7 | The `hash_algorithm` CHECK lists `sha256` only, as ruled |
 
-Not dependent on 1.1: E1-DB-001, 003, 007, 009, 012, 017, 018, 020.
+Still not dependent on 1.1: E1-DB-001, 003, 007, 009, 012, 017, 018, 020. Every E1-DB node remains PROPOSED until the owner reviews the database design.
 
 ## 6. Decision Graph changes
 
@@ -95,4 +95,20 @@ Not dependent on 1.1: E1-DB-001, 003, 007, 009, 012, 017, 018, 020.
 | E1-DB-015 | New: order-insensitive review probe |
 | E1-DB-016 | New: archived entries are read-only until restored |
 | E1-DB-020 | New: authorized scope on every port; bank key unique per owner |
-| Others | Policy references updated in place (D07 → D14, 1.1 at `bf6e16d`) |
+| Others | Policy references updated in place (D07 → D14, 1.1 at `325adcb`) |
+| E1-DB-004 | SUPERSEDED by E1-DB-021 in the architecture freeze (§7) |
+
+## 7. Reconciliation with the approved policy (architecture freeze, 2026-12-19)
+
+Done on `integration/architecture-freeze` after PR #2 (`325adcb`) and PR #6 (`3733010`) were folded in.
+
+| Item | Before | After |
+| --- | --- | --- |
+| Registry key | `(bank_id, policy_version, prompt_fingerprint)`, open question U1 | `(bank_id, representation_version, prompt_fingerprint)`, the key in approved D08. `identity_policy` is keyed by `representation_version`, and any change to normalization, serialization or hash bumps it (E1-DB-021). The 1.1 record field `representationVersion` is that column |
+| OD06 lint (new row-4 trigger) | Not covered | Domain rule over an exact-key match (QE-069); lone-candidate behaviour is owner clarification U15, due with the 1.4 lint list |
+| OD12 key fill | Conditional note | Ruled INCOMPLETE; a key fill is an explicit ANSWER_CORRECTED revision |
+| U2 restore with correction | Open | Closed: cannot arise under row 9 |
+| U14 order probe | Open | Closed: required by OD05 and OD11 |
+| Hash-collision REVIEW | Listed with policy outcomes | Marked as D08's integrity guard, not a §6 row |
+| DB-B15 | Treated fixture records as contracts | Uses the 1.4 contract; fixtures are illustrative |
+| Verification | 44/44 at `654982c` | 44/44 after the rename, on the integration branch (`results.json`) |

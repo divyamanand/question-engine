@@ -33,7 +33,7 @@
 | Why | The branches touch disjoint files and merged without conflicts. One pull request means one CI run and one staging migrate-and-deploy instead of four. Combined state passed format, lint, typecheck, build, 348 tests and both smoke scripts locally. |
 | Alternatives rejected | Four separate pull requests (four staging migration runs and deploys for documentation-only changes); holding every merge until the 1.1 rulings and conflicts C1/C2 are resolved (the combined state is green and marks nothing frozen; 1.2 still waits for approved labels). |
 | Depends on | DG-001, DG-002, 1.1 OD13 |
-| Status | APPROVED 2026-12-19 |
+| Status | APPROVED 2026-12-19; step 1 revised by DG-006 |
 | Owner | Project owner, in the integration session |
 
 ### DG-004 — Closure-review findings 1–2 do not block the architecture-freeze merge
@@ -59,3 +59,15 @@
 | Depends on | DG-003 |
 | Status | APPROVED 2026-12-19 |
 | Owner | Project owner, in the integration session |
+
+### DG-006 — Phase 00.1 release closure merges separately, before the integration pull request
+
+| Field | Content |
+| --- | --- |
+| Problem | By the time the other workstreams were final, `feat/00-1-release-closure` (PR #5, `01b05d2`) carried runtime changes: zod 4.6.7 in `src/config/database.ts` and staging-deploy gating in the workflows. Inside PR #3 those would make the integration merge a runtime release, contradicting DG-004's rationale. |
+| Decision | PR #5 merges to `main` on its own with a merge commit (`014ab14`), followed by its post-merge checks and the v0.0.1 tag. `integration/architecture-freeze` then merges `main` instead of the closure branch (revises step 1 of DG-003). PR #3 stays documentation, fixtures and research relative to `main`. |
+| Why | One runtime release with its own evidence and tag; PR #3's diff and staging effect stay documentation-only. Owner approval on 2026-12-19 covered the merge, its staging `migration:run` and the tag. |
+| Alternatives rejected | Keep the closure inside PR #3 (mixes a runtime release into the architecture freeze). |
+| Depends on | DG-003, DG-004 |
+| Status | APPROVED 2026-12-19 |
+| Owner | Project owner, in the architecture-freeze session |

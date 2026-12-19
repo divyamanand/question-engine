@@ -2,9 +2,9 @@
 
 Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11, 44/44 disposable-database checks). Branch `design/01-question-database`, base `0cfa4fd`. Documentation only: no entity, migration, endpoint or database change exists or is authorized by this document (DG-002). Table definitions, sequences, TypeORM mapping and the test plan are in [engine-01-database-lld.md](engine-01-database-lld.md). Every decision below is a node in the Decision Graph, [docs/decisions/engine-01-database.md](../decisions/engine-01-database.md).
 
-References such as `1.1 D14` cite the 1.1 equivalence policy draft v2, its ADR (D01–D19) and owner checklist (OD01–OD16) at commit `bf6e16d` (PR #2). "Row n" is a row of the policy §6 admission table.
+References such as `1.1 D14` cite the **owner-approved** 1.1 equivalence policy, its ADR (D01–D19) and rulings OD01–OD24 at commit `325adcb` (PR #2, approved 2026-12-19 by Divyam Anand). "Row n" is a row of the policy §6 admission table. The 1.1 decisions are mirrored as `E1-EQ-0xx` nodes in [the Decision Graph](../decisions/engine-01-equivalence.md).
 
-Inputs read: [product charter](../product-charter.md), 1.1 equivalence policy draft v2 and its 97 fixture pairs (branch `feat/01-1-equivalence-policy`, `bf6e16d`; this branch still carries draft v1 at [docs/engine-01](../engine-01/1.1-equivalence-policy.md)), the 1.1A feasibility report (`docs/research/engine-01-open-source-feasibility.md` on branch `research/01-1a-open-source-feasibility`, `fe00f87`), [00.1.3 database](../phase-00/00.1.3-database.md), [00.1.8 staging roles](../phase-00/00.1.8-staging.md), `src/database/*`.
+Inputs read: [product charter](../product-charter.md), the approved [1.1 equivalence policy](../engine-01/1.1-equivalence-policy.md), its [reconciliation with 1.1A](../engine-01/1.1-reconciliation.md) and 97 approved fixture pairs (`325adcb`, dataset sha256 `10a199a9…26ab`), the [1.1A feasibility report](../research/engine-01-open-source-feasibility.md) (`3733010`), [00.1.3 database](../phase-00/00.1.3-database.md), [00.1.8 staging roles](../phase-00/00.1.8-staging.md), `src/database/*`.
 
 ## 1. Goal and scope
 
@@ -20,7 +20,7 @@ Out of scope: semantic similarity, embeddings, curriculum, generation, assessmen
 
 ## 2. Assumptions that depend on pending work
 
-All 97 fixture pairs, decisions D01–D19 and open decisions OD01–OD16 are still PROPOSED. The design is shaped so that changing any of these moves service code, not table structure, except where noted. The full list of database decisions waiting on the 1.1 sign-off is in the [review, §5](engine-01-database-review.md#5-decisions-that-wait-on-the-11-owner-sign-off).
+The 1.1 policy, all 97 pairs, D01–D19 and OD01–OD24 were approved by the owner on 2026-12-19, each by its ★ option. The assumptions below now rest on those rulings; the E1-DB nodes built on them are still PROPOSED. The design keeps rule changes in service code, not table structure, except where noted. Mapping of every ruling: [review, §5](engine-01-database-review.md#5-database-decisions-and-the-approved-11-rulings).
 
 | ID | Assumption | Depends on | If it changes |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@ All 97 fixture pairs, decisions D01–D19 and open decisions OD01–OD16 are sti
 | A2 | Prompt identity covers type, body, `selectionMode`, options, `optionOrder`, assessment constraints, stimulus and tree structure; excludes the answer | 1.1 D01, D11 | Canonicalization code only |
 | A3 | Solution identity is the answer key plus any assessable rubric (scoring rule, accepted answers); explanations are excluded; missing solution is unknown | 1.1 D02, D15, OD07, OD15 | Canonicalization code; "key only" (OD15) would just drop rubric fields from the projection |
 | A4 | Bank is scope, never content identity; equal prompts in another bank are created silently | 1.1 D03, D14 row 6, OD03 | An OD03 "report" ruling adds a cross-bank index and report path, behind authorization (U4) |
-| A5 | Option IDs, order, selection mode and option-validity rules are domain validation | 1.1 D05, D11, D18, OD14 | Domain code only |
+| A5 | Option IDs, order, selection mode, option-validity rules and the positional-reference lint are domain validation; MULTIPLE has no selection bounds | 1.1 D05, D11, D18, OD06, OD14, OD22 | Domain code only |
 | A6 | Admission precedence is policy §6 rows 1–10: candidate invalid → stored-only invalid → version mismatch → undecidable order → distinct → other bank → conflict → incomplete → restore offer → duplicate | 1.1 D14, OD04 | Domain classifier only (E1-DB-011). Row 4 needs the order probe (E1-DB-015) |
 | A7 | An archived match blocks a new authoritative row, and an archived entry is read-only until restored | 1.1 D09, OD04 | If reversed, archive would delete the registry row: a `DELETE` grant plus a migration of existing rows |
-| A8 | Representation version starts at 1; no silent cross-version comparison; a mismatch is REVIEW | 1.1 D08, OD09 | Key shape question U1 |
+| A8 | Representation version starts at 1; no silent cross-version comparison; a mismatch is REVIEW. The registry key is D08's `(bank_id, representation_version, prompt_fingerprint)` | 1.1 D08, OD09 | E1-DB-021 |
 | A9 | Canonical form is RFC 8785 JSON text hashed with SHA-256 | 1.1A D-7, 1.7 | New `identity_policy` row; tables unchanged |
-| A10 | Math syntax is not canonicalized in v1: different notations are DISTINCT | 1.1 D04, OD16, 1.1A D-4 | New policy version |
+| A10 | Math syntax is not canonicalized in v1: different notations are DISTINCT | 1.1 D04, OD16, OD21 | New representation version at 1.3 |
 | A11 | Authorization happens before any repository call, and every port takes the authorized bank scope | Charter, E1-DB-020 | `owner_ref` becomes a real FK when the model exists (U9) |
-| A12 | Text whitespace and invisible-character rules (`bodyKind`, NBSP, ZWSP) affect canonicalization only | 1.1 D12, OD02, OD08 | Canonicalization code only |
+| A12 | Text rules (`bodyKind` required on new stems, NBSP/ZWSP kept, ill-formed UTF-16 rejected as ILL_FORMED_TEXT) affect validation and canonicalization only | 1.1 D12, OD02, OD08, OD17, OD24 | Domain code only |
 
 ## 3. What established systems do
 
@@ -120,14 +120,13 @@ An answer correction is a new revision with `change_kind = 'ANSWER_CORRECTED'`, 
 
 `revision_identity` holds, per revision and per identity policy: the canonical prompt text and its fingerprint, an order-insensitive *order probe* for MCQs (E1-DB-015), the canonical solution text and its fingerprint, and the content fingerprint. Canonical text is stored so a fingerprint match can be verified byte for byte (1.1 D08 collision verification) and so fingerprints can be reproduced after a review.
 
-Four version numbers, each answering a different question:
+Three version numbers, each answering a different question:
 
 | Version | Answers | Changes when |
 | --- | --- | --- |
 | `revision_no` | Which edit of this question? | Every content or answer change |
 | `content_schema_version` | Which payload shape is this JSON? | The prompt/solution JSON schema evolves |
-| `identity_policy.representation_version` | Which canonical representation rules? (1.1 D08) | Normalization rules change (1.2–1.6) |
-| `identity_policy.policy_version` | Which complete recipe (representation + canonical serialization + hash) produced this fingerprint? | Any of those changes |
+| `identity_policy.representation_version` | Which complete recipe (normalization rules, canonical serialization, hash) produced this fingerprint? This is the version D08 keys on, and the version a 1.1 record declares as `representationVersion` | Any of those changes (E1-DB-021) |
 
 Unknown solutions have NULL solution and content fingerprints, enforced together by a CHECK, so two unknown answers can never compare as equal (fixture QE-010).
 
@@ -137,7 +136,7 @@ Uniqueness is on the prompt fingerprint, never on the content fingerprint: keyed
 
 | Option | How | Verdict |
 | --- | --- | --- |
-| **A. Dedicated registry** `question_identity_registry (bank_id, policy_version, prompt_fingerprint)` PK → `entry_id`, `revision_id` | One row per entry per policy for its current revision; updated when content changes | **Chosen (E1-DB-003)** |
+| **A. Dedicated registry** `question_identity_registry (bank_id, representation_version, prompt_fingerprint)` PK → `entry_id`, `revision_id` | One row per entry per policy for its current revision; updated when content changes | **Chosen (E1-DB-003)** |
 | B. Partial unique index on `revision_identity` `WHERE is_current` | Flag the current identity row | Rejected: needs a mutable flag on otherwise immutable rows; two rows must flip in one transaction; every `ON CONFLICT` must repeat the predicate exactly |
 | C. Fingerprint columns on `question_entry` with a unique index | Denormalize current fingerprint into the entry | Rejected: one column set per policy; dual policies during upgrades need schema changes |
 | D. Exclusion constraint or deferrable unique | Generalized uniqueness | Rejected: neither can be an `ON CONFLICT` arbiter; no benefit for equality |
@@ -151,9 +150,9 @@ How the registry meets the requirements:
 | Historical revisions must not violate current uniqueness | Only the registry is unique; `revision_identity` is unconstrained across revisions |
 | Archived entries | Their registry rows stay (E1-DB-010), so an equal prompt meets the archived entry and gets `OFFER_RESTORE`, and restore can never collide |
 | Answer conflicts | Same prompt key → existing row wins; the domain compares solution fingerprints and returns `ANSWER_CONFLICT` |
-| Concurrent duplicate admission | `INSERT … ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING`; the second transaction waits for the first and then sees its row |
+| Concurrent duplicate admission | `INSERT … ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING`; the second transaction waits for the first and then sees its row |
 | Registry cannot drift from content | Composite FKs force the registry row to name the entry's current revision and that revision's computed fingerprint |
-| Policy versions coexist | `policy_version` is part of the key, so v1 and v2 registries can both exist during an upgrade |
+| Representation versions coexist | `representation_version` is part of the key, so v1 and v2 registries can both exist during an upgrade |
 | Undecidable order (policy row 4) is noticed | A non-unique order probe finds current MCQs with the same options in another order or under another order declaration; the domain returns REVIEW. It is advisory and never an arbiter (E1-DB-015) |
 
 ## 8. Storage trade-offs (topic 6, E1-DB-007)
@@ -208,8 +207,8 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 
 | ID | Question | Proposed default | Blocks |
 | --- | --- | --- | --- |
-| U1 | 1.1 D08 names `(bank_id, representation_version, prompt_fingerprint)`. Key on `policy_version` (which pins representation, serialization and hash) instead? | `policy_version`; `representation_version` is an attribute of the policy | 1.8 migration |
-| U2 | Accepting `OFFER_RESTORE` when the caller's key equals the archived key is a plain restore. Should restore-with-correction be one operation? | Two operations in one transaction | Admission API |
+| U1 | ~~Key on `policy_version` instead of D08's `representation_version`?~~ | Closed: the key is D08's; any recipe change bumps `representation_version` (E1-DB-021) | — |
+| U2 | ~~Restore with correction~~ cannot arise: OFFER_RESTORE requires SAME solutions (row 9). The real case is a key fill after INCOMPLETE (OD12) | Key fill is an explicit answer-correction revision (LLD §5.5), never part of admission | 1.8 API |
 | U3 | Persist duplicate and conflict reports for a review queue? | No table in 1.8; return results only | Review workflow design |
 | U4 | Is cross-bank equal-prompt discovery (`SEPARATE_BANK`) reported, and to whom? | Not reported until authorization exists | Authorization model |
 | U5 | Merging two entries after an edit or policy collision | Out of scope; reject and report | Policy upgrades with collisions |
@@ -221,7 +220,8 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | U11 | Canonical serialization and hash (RFC 8785 + SHA-256 proposed) | As proposed | 1.1A, 1.7 |
 | U12 | Content-fingerprint construction (domain separation) | Hash of tagged prompt and solution fingerprints | 1.7 |
 | U13 | First identity-policy upgrade: offline in a write freeze, or online with dual writes and a policy gate? | Offline for the first upgrade | 1.9 |
-| U14 | Order probe: keep it, or drop it because OD05 chooses DISTINCT and UNSPECIFIED order is rejected at admission? | Keep, as the proposed 1.1 policy requires REVIEW | 1.1 OD05, OD11 |
+| U14 | ~~Keep the order probe?~~ | Closed: OD05 (REVIEW) and OD11 (keep) require it | — |
+| U15 | OD06 lint on a lone candidate with no stored match: REVIEW at admission, or only when an exact match exists (QE-069)? | Only with a match: row 4 is a pair condition and QE-069 is the only fixture | 1.4 contract (lint list) |
 
 ## 13. Decisions
 
@@ -230,7 +230,7 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | E1-DB-001 | Stable question entry with immutable revisions | PROPOSED |
 | E1-DB-002 | Entries belong to one bank; the bank is not part of content identity | PROPOSED |
 | E1-DB-003 | Dedicated current-identity registry for scoped uniqueness | PROPOSED |
-| E1-DB-004 | Separate revision, content-schema and identity-policy versions | PROPOSED |
+| E1-DB-004 | Separate revision, content-schema and identity-policy versions | SUPERSEDED by E1-DB-021 |
 | E1-DB-005 | SHA-256 `bytea` fingerprints plus stored canonical text | PROPOSED |
 | E1-DB-006 | Unknown solution means NULL solution and content fingerprints | PROPOSED |
 | E1-DB-007 | Hybrid relational and validated JSONB storage | PROPOSED |
@@ -247,3 +247,4 @@ TypeORM 1.1.4 maps every table, but several constraints must be hand-written SQL
 | E1-DB-018 | Reuse by reference to a revision; cross-bank copy deferred | PROPOSED |
 | E1-DB-019 | Policy upgrades report collisions and invalid records; no archive resolution | PROPOSED |
 | E1-DB-020 | Authorized bank scope on every port; bank key unique per owner | PROPOSED |
+| E1-DB-021 | One representation version per identity recipe; D08's registry key | PROPOSED |

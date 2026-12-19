@@ -2,13 +2,13 @@
 
 Status: PROPOSED for master architecture review, 2026-12-19; revised by the [independent review](engine-01-database-review.md) the same day (findings F-01..F-11). Branch `design/01-question-database`, base `0cfa4fd`. This document specifies; it implements nothing. No table, entity or migration exists, and nothing here may be applied to any database before 1.8 is approved. The high-level design, research and trade-offs are in [engine-01-database-hld.md](engine-01-database-hld.md). Decisions are nodes `E1-DB-0xx` in [the Decision Graph](../decisions/engine-01-database.md).
 
-References such as `1.1 D14` cite the 1.1 equivalence policy draft v2, its ADR (D01–D19) and owner checklist (OD01–OD16) at commit `bf6e16d` (PR #2, 97 pairs). Row numbers such as "row 4" are rows of the policy §6 admission table.
+References such as `1.1 D14` cite the owner-approved 1.1 equivalence policy, its ADR (D01–D19) and rulings OD01–OD24 at commit `325adcb` (PR #2, 97 approved pairs, approved 2026-12-19). Row numbers such as "row 4" are rows of the policy §6 admission table. The key column follows D08 (E1-DB-021).
 
 Tags used below:
 
 | Tag | Meaning |
 | --- | --- |
-| `[1.1 Dnn]` / `[1.1 ODnn]` | Rests on a PROPOSED rule or an open owner decision of the 1.1 policy. All 97 fixture labels are still PROPOSED or DISPUTED. |
+| `[1.1 Dnn]` / `[1.1 ODnn]` | Rests on an owner-approved rule or ruling of the 1.1 policy (all 97 labels approved 2026-12-19). |
 | `[1.1A]` | Rests on the pending library feasibility study (canonicalization, hashing, math). |
 | `[OPEN Un]` | An unresolved question listed in HLD §12. |
 
@@ -53,15 +53,14 @@ erDiagram
     jsonb provenance
   }
   identity_policy {
-    smallint policy_version PK
-    smallint representation_version
+    smallint representation_version PK
     text canonicalization
     text hash_algorithm
     text state
   }
   revision_identity {
     uuid revision_id PK
-    smallint policy_version PK
+    smallint representation_version PK
     text prompt_canonical
     bytea prompt_fingerprint
     bytea order_probe
@@ -71,7 +70,7 @@ erDiagram
   }
   question_identity_registry {
     uuid bank_id PK
-    smallint policy_version PK
+    smallint representation_version PK
     bytea prompt_fingerprint PK
     uuid entry_id FK
     uuid revision_id FK
@@ -108,15 +107,13 @@ CREATE TABLE question_bank (
 );
 
 CREATE TABLE identity_policy (
-  policy_version         smallint    PRIMARY KEY CHECK (policy_version > 0),
-  representation_version smallint    NOT NULL CHECK (representation_version > 0),   -- [1.1 D08]
+  representation_version smallint    PRIMARY KEY CHECK (representation_version > 0),   -- [1.1 D08]; any change to normalization, serialization or hash bumps it
   canonicalization       text        NOT NULL,          -- e.g. 'qe-canonical-json-1' [1.1A]
   hash_algorithm         text        NOT NULL CHECK (hash_algorithm IN ('sha256')),
   state                  text        NOT NULL CHECK (state IN ('PROPOSED','BACKFILLING','ADMITTING','RETIRED')),
   description            text        NOT NULL,
   created_at             timestamptz NOT NULL DEFAULT now(),
-  state_changed_at       timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT identity_policy_tuple_uq UNIQUE (representation_version, canonicalization, hash_algorithm)
+  state_changed_at       timestamptz NOT NULL DEFAULT now()
 );
 -- Exactly zero or one policy admits new questions.
 CREATE UNIQUE INDEX identity_policy_single_admitting_uq ON identity_policy ((true)) WHERE state = 'ADMITTING';
@@ -170,7 +167,7 @@ ALTER TABLE question_entry
 
 CREATE TABLE revision_identity (
   revision_id          uuid        NOT NULL REFERENCES question_revision (id) ON DELETE RESTRICT,
-  policy_version       smallint    NOT NULL REFERENCES identity_policy (policy_version) ON DELETE RESTRICT,
+  representation_version smallint    NOT NULL REFERENCES identity_policy (representation_version) ON DELETE RESTRICT,
   prompt_canonical     text        NOT NULL,
   prompt_fingerprint   bytea       NOT NULL CHECK (octet_length(prompt_fingerprint) = 32),
   order_probe          bytea                CHECK (octet_length(order_probe) = 32),
@@ -178,27 +175,27 @@ CREATE TABLE revision_identity (
   solution_fingerprint bytea                CHECK (octet_length(solution_fingerprint) = 32),
   content_fingerprint  bytea                CHECK (octet_length(content_fingerprint) = 32),
   computed_at          timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT revision_identity_pk PRIMARY KEY (revision_id, policy_version),
-  CONSTRAINT revision_identity_fp_uq UNIQUE (revision_id, policy_version, prompt_fingerprint),
+  CONSTRAINT revision_identity_pk PRIMARY KEY (revision_id, representation_version),
+  CONSTRAINT revision_identity_fp_uq UNIQUE (revision_id, representation_version, prompt_fingerprint),
   -- Unknown solution: all three absent together (E1-DB-006, [1.1 D02]).
   CONSTRAINT revision_identity_solution_ck CHECK (
     (solution_canonical IS NULL) = (solution_fingerprint IS NULL)
     AND (solution_fingerprint IS NULL) = (content_fingerprint IS NULL))
 );
 -- Non-unique review probe for policy §6 row 4 (E1-DB-015) [1.1 D05, OD05, OD11]. Never an arbiter.
-CREATE INDEX revision_identity_order_probe_ix ON revision_identity (policy_version, order_probe)
+CREATE INDEX revision_identity_order_probe_ix ON revision_identity (representation_version, order_probe)
   WHERE order_probe IS NOT NULL;
 
 CREATE TABLE question_identity_registry (
   bank_id            uuid        NOT NULL,
-  policy_version     smallint    NOT NULL REFERENCES identity_policy (policy_version) ON DELETE RESTRICT,
+  representation_version smallint    NOT NULL REFERENCES identity_policy (representation_version) ON DELETE RESTRICT,
   prompt_fingerprint bytea       NOT NULL,
   entry_id           uuid        NOT NULL,
   revision_id        uuid        NOT NULL,
   registered_at      timestamptz NOT NULL DEFAULT now(),
   updated_at         timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT question_identity_registry_pk       PRIMARY KEY (bank_id, policy_version, prompt_fingerprint),
-  CONSTRAINT question_identity_registry_entry_uq UNIQUE (entry_id, policy_version),
+  CONSTRAINT question_identity_registry_pk       PRIMARY KEY (bank_id, representation_version, prompt_fingerprint),
+  CONSTRAINT question_identity_registry_entry_uq UNIQUE (entry_id, representation_version),
   CONSTRAINT question_identity_registry_bank_fk  FOREIGN KEY (entry_id, bank_id)
              REFERENCES question_entry (id, bank_id) ON DELETE RESTRICT,
   -- The registry can only name the entry's current revision. Deferred: a content change moves the
@@ -206,8 +203,8 @@ CREATE TABLE question_identity_registry (
   CONSTRAINT question_identity_registry_current_fk FOREIGN KEY (entry_id, revision_id)
              REFERENCES question_entry (id, current_revision_id) DEFERRABLE INITIALLY DEFERRED,
   -- The fingerprint must be the one computed for that revision under that policy.
-  CONSTRAINT question_identity_registry_identity_fk FOREIGN KEY (revision_id, policy_version, prompt_fingerprint)
-             REFERENCES revision_identity (revision_id, policy_version, prompt_fingerprint) ON DELETE RESTRICT
+  CONSTRAINT question_identity_registry_identity_fk FOREIGN KEY (revision_id, representation_version, prompt_fingerprint)
+             REFERENCES revision_identity (revision_id, representation_version, prompt_fingerprint) ON DELETE RESTRICT
 );
 ```
 
@@ -260,7 +257,7 @@ CREATE TABLE question_identity_registry (
 | Revision history | `question_revision_no_uq` | Ordered by `revision_no` |
 | Order probe (row 4) | `revision_identity_order_probe_ix` → `question_revision` PK → `question_identity_registry_entry_uq`, filtered to the current revision and the bank | Three index lookups (harness R02). History rows can match the index; the registry join keeps current ones only |
 | Entries in a bank by status | `question_entry_bank_status_ix` | Listing; paginate by `(created_at, id)` when needed |
-| Cross-bank equal prompt (`SEPARATE_BANK`) | None in Engine 01 | Silent while `[1.1 OD03]` is "silent"; a "report" ruling adds `(policy_version, prompt_fingerprint)` on the registry, behind authorization `[OPEN U4]` |
+| Cross-bank equal prompt (`SEPARATE_BANK`) | None in Engine 01 | Silent while `[1.1 OD03]` is "silent"; a "report" ruling adds `(representation_version, prompt_fingerprint)` on the registry, behind authorization `[OPEN U4]` |
 
 No GIN index on JSONB is proposed: Engine 01 never searches inside payloads. Full-text, trigram and vector indexes are Engine 02 decisions.
 
@@ -290,13 +287,13 @@ GRANT UPDATE (prompt_fingerprint, revision_id, updated_at) ON question_identity_
 
 ### 5.1 Isolation and locking rules (E1-DB-017)
 
-1.8 builds a **single-policy store**: exactly one `identity_policy` row exists and it is `ADMITTING`. Every key still carries `policy_version`, so §5.8 can add a second policy in 1.9 without reshaping a table. The rows marked *1.9* apply only once a second policy exists.
+1.8 builds a **single-policy store**: exactly one `identity_policy` row exists and it is `ADMITTING`. Every key still carries `representation_version`, so §5.8 can add a second policy in 1.9 without reshaping a table. The rows marked *1.9* apply only once a second policy exists.
 
 | Rule | Reason |
 | --- | --- |
 | READ COMMITTED, as set in 00.1.3 | The registry's unique index serializes competing admissions without SERIALIZABLE retry loops (harness C01–C05) |
 | Validation, canonicalization and hashing happen before `BEGIN` | Keeps transactions short under the 2 s `statement_timeout`; pure domain code needs no connection |
-| Admission inserts the registry row with `INSERT … ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING entry_id` | An explicit conflict target. A target-less `DO NOTHING` (TypeORM `orIgnore()`) also swallows `question_identity_registry_entry_uq` and hides bugs (harness A02, A03, T03) |
+| Admission inserts the registry row with `INSERT … ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING RETURNING entry_id` | An explicit conflict target. A target-less `DO NOTHING` (TypeORM `orIgnore()`) also swallows `question_identity_registry_entry_uq` and hides bugs (harness A02, A03, T03) |
 | Changes to an existing entry first run `SELECT id FROM question_entry WHERE id = $1 FOR UPDATE` **on its own**, then read the current revision and compare the expected `revision_no` | One writer per entry; a stale editor gets `STALE_REVISION`. Locking inside a join to the current revision (`FOR UPDATE OF e`) returns **zero rows** after a concurrent edit, because READ COMMITTED re-checks the join against the new pointer (harness C08) |
 | A content change that alters the prompt runs its registry `UPDATE` inside a savepoint | `ON CONFLICT` does not apply to `UPDATE`, and an unhandled 23505 aborts the whole transaction (harness C04). Admission needs no savepoint: a losing `DO NOTHING` raises nothing (harness A01) |
 | *1.9:* every write transaction starts with `pg_advisory_xact_lock_shared(<policy gate key>)`, then reads the policy states | Policy cut-over takes the same key exclusively, so it waits for in-flight writers and new writers wait for it (harness G04). `SELECT … FOR SHARE` on `identity_policy` would need an `UPDATE` grant that `qe_app` must not have (harness G02) |
@@ -313,12 +310,12 @@ The store returns facts; the domain applies policy §6 `[1.1 D14]`, first matchi
 | --- | --- | --- | --- |
 | 1 | `REJECT_INVALID` | None | Candidate validation before the transaction |
 | 2 | `REVIEW` (stored record invalid) | None | The exact-key or probe winner fails validation for its `content_schema_version` when re-read (QE-084) |
-| 3 | `REVIEW` (representation version) | None | A candidate that declares a representation version other than the admitting policy's (QE-057) `[1.1 D08, OD09]`. Stored rows never meet across versions: every lookup is inside one `policy_version` |
-| 4 | `REVIEW` (undecidable order) | None | An `order_probe` match whose prompt fingerprint differs, unless both sides declare MEANINGFUL (QE-055, QE-072) `[1.1 D05, OD05, OD11]` |
+| 3 | `REVIEW` (representation version) | None | A candidate that declares a representation version other than the admitting policy's (QE-057) `[1.1 D08, OD09]`. Stored rows never meet across versions: every lookup is inside one `representation_version` |
+| 4 | `REVIEW` (undecidable order) | None | An `order_probe` match whose prompt fingerprint differs, unless both sides declare MEANINGFUL (QE-055, QE-072) `[1.1 D05, OD05, OD11]`; or an exact-key match under IMMATERIAL order whose option text matches the positional-reference lint (QE-069) `[1.1 OD06]`. The lint is domain code with a closed, versioned pattern list fixed in the 1.4 contract. Whether it also applies to a lone candidate with no match is `[OPEN U15]` |
 | 5 | `CREATED` | Entry, revision 1, identity, registry row | No exact-key winner in the bank, and no row-4 match |
 | 6 | `CREATED` | As row 5 | Equal prompt in another bank. Registry scope is the bank, so it is never looked up `[1.1 D03, OD03]` |
 | 7–10 | `ANSWER_CONFLICT`, `INCOMPLETE`, `OFFER_RESTORE`, `DUPLICATE` | None | Classifier over the exact-key winner, §5.4 |
-| — | `REVIEW` (hash collision) | None | Equal fingerprint, different `prompt_canonical` `[1.1 D08]` |
+| — | `REVIEW` (hash collision) | None | Equal fingerprint, different `prompt_canonical`. An integrity guard for D08's "collision verification", not a §6 row: a SHA-256 collision is not expected to occur `[1.1 D08]` |
 | — | `REVISED` | New revision, identity, moved pointer and registry row | Content change or answer correction |
 | — | `STALE_REVISION`, `ENTRY_ARCHIVED`, `NOT_FOUND`, `BUSY` | None | Concurrency and lifecycle |
 
@@ -343,7 +340,7 @@ sequenceDiagram
   S->>DB: INSERT question_entry (status ACTIVE, current_revision_id = new id)
   S->>DB: INSERT question_revision (revision_no 1, CREATED)
   S->>DB: INSERT revision_identity
-  S->>DB: INSERT registry ... ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING entry_id
+  S->>DB: INSERT registry ... ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING RETURNING entry_id
   Note over DB: if another transaction holds the same key uncommitted, this waits for it
   alt row returned
     S->>DB: COMMIT (deferred FKs checked here)
@@ -367,7 +364,7 @@ Read-only, no transaction needed: one registry probe joined to the entry (status
 | --- | --- | --- |
 | Fails validation when re-read | — | `REVIEW` (row 2) |
 | Any | Both known, different | `ANSWER_CONFLICT` (row 7; outranks archive status) |
-| Any | Either unknown, including stored unknown with a candidate key (QE-090) | `INCOMPLETE` (row 8; never a silent key fill `[1.1 OD12]`) |
+| Any | Either unknown, including stored unknown with a candidate key (QE-090) | `INCOMPLETE` (row 8; never a silent key fill `[1.1 OD12]`; the owner fills the key explicitly through §5.5) |
 | `ARCHIVED` | Both known, equal | `OFFER_RESTORE` (row 9) `[1.1 D09, OD04]` |
 | `ACTIVE` | Both known, equal | `DUPLICATE` (row 10) |
 
@@ -387,11 +384,11 @@ sequenceDiagram
   S->>DB: INSERT question_revision (n+1, ANSWER_CORRECTED, parent = current, change_reason)
   S->>DB: INSERT revision_identity
   S->>DB: UPDATE question_entry SET current_revision_id, updated_at
-  S->>DB: UPDATE registry SET revision_id, updated_at WHERE entry_id AND policy_version
+  S->>DB: UPDATE registry SET revision_id, updated_at WHERE entry_id AND representation_version
   S->>DB: COMMIT
 ```
 
-The old revision row is untouched. Anything that recorded its `id` (a future assessment item or attempt) still resolves to the exact prompt and key that was used. Whether existing assessments should follow the correction is an assessment decision (Engine 06), made through their own reference mode (HLD §10), not by rewriting history. If `[1.1 OD12]` chooses "offer key fill", filling an unknown key is this same path with its own `change_kind` value.
+The old revision row is untouched. Anything that recorded its `id` (a future assessment item or attempt) still resolves to the exact prompt and key that was used. Whether existing assessments should follow the correction is an assessment decision (Engine 06), made through their own reference mode (HLD §10), not by rewriting history. `[1.1 OD12]` ruled that a missing stored key is INCOMPLETE and that a key fill is a separate 1.8 lifecycle action. A key fill is this same path: `change_kind = 'ANSWER_CORRECTED'` with a `change_reason`, from a NULL solution to a known one. No separate `change_kind` value is proposed.
 
 ### 5.6 Change question content
 
@@ -406,7 +403,7 @@ sequenceDiagram
   S->>DB: INSERT revision n+1 and its revision_identity
   S->>DB: UPDATE question_entry SET current_revision_id
   S->>DB: SAVEPOINT move
-  S->>DB: UPDATE registry SET prompt_fingerprint = new, revision_id = new WHERE entry_id, policy_version
+  S->>DB: UPDATE registry SET prompt_fingerprint = new, revision_id = new WHERE entry_id, representation_version
   alt 23505 on question_identity_registry_pk
     S->>DB: ROLLBACK TO SAVEPOINT move, read the entry that owns the new fingerprint, ROLLBACK
     S-->>S: classify → DUPLICATE / ANSWER_CONFLICT / INCOMPLETE / OFFER_RESTORE (no revision written)
@@ -435,7 +432,7 @@ sequenceDiagram
   S->>DB: COMMIT
 ```
 
-Because the registry keeps the archived entry's row, nothing can take its prompt while it is archived, so restore can never collide (harness L01). An archived entry is read-only: §5.5 and §5.6 return `ENTRY_ARCHIVED` until it is restored (E1-DB-016). The schema alone would allow the edit (harness L02), so this is a service rule with test DB-B16. `OFFER_RESTORE` is only an offer `[1.1 D09]`: accepting it is this restore transaction, optionally followed in the same transaction by an answer correction (§5.5) when the caller's key differs `[OPEN U2]`. Restoring an archived entry that has an answer conflict with the caller (fixture QE-011) is an `ANSWER_CONFLICT`, not a restore `[1.1 D14 row 7]`.
+Because the registry keeps the archived entry's row, nothing can take its prompt while it is archived, so restore can never collide (harness L01). An archived entry is read-only: §5.5 and §5.6 return `ENTRY_ARCHIVED` until it is restored (E1-DB-016). The schema alone would allow the edit (harness L02), so this is a service rule with test DB-B16. `OFFER_RESTORE` is only an offer `[1.1 D09]`: accepting it is this restore transaction, and nothing else: OFFER_RESTORE implies the caller's key equals the archived one (row 9), so there is no correction to combine with it (HLD U2, closed). Restoring an archived entry that has an answer conflict with the caller (fixture QE-011) is an `ANSWER_CONFLICT`, not a restore `[1.1 D14 row 7]`.
 
 ### 5.8 Upgrade the identity policy (1.9, E1-DB-019)
 
@@ -443,7 +440,7 @@ Not built in 1.8. This section fixes what any upgrade must guarantee, so the 1.8
 
 | Guarantee | How |
 | --- | --- |
-| No silent merge, no failed migration, no silent cross-version comparison `[1.1 D08]`, QE-057 | New registry rows are built beside the old ones under the new `policy_version`; nothing is recomputed in place |
+| No silent merge, no failed migration, no silent cross-version comparison `[1.1 D08]`, QE-057 | New registry rows are built beside the old ones under the new `representation_version`; nothing is recomputed in place |
 | Key collisions are reported, never merged | `INSERT … ON CONFLICT (pk) DO NOTHING RETURNING`; entries with no row go to the report as `KEY_COLLISION` |
 | Records that become invalid are reported, never hashed | Each current revision is re-validated under the new representation (for example two options that become equal, D18). Failures go to the report as `INVALID_UNDER_NEW_POLICY` and get no row `[1.1 D14 row 2]` |
 | Cut-over only when the report is empty | Every entry has a row under the new policy, checked again inside the cut-over transaction |
@@ -585,7 +582,7 @@ All tests run against real PostgreSQL 18.7 through Testcontainers (00.1.5 patter
 | DB-B12 | Archive then restore | Registry row identical throughout; restore cannot collide |
 | DB-B13 | Equal fingerprint, different canonical text (forced by inserting a crafted identity as `qe_owner`) | `REVIEW`, never `DUPLICATE` |
 | DB-B14 | Historical revision equal to another entry's current prompt | No conflict: history does not compete |
-| DB-B15 | Prompt shapes from all MCQ fixtures in `pairs.json` | Round-trip through JSONB and Zod without loss of assessable fields |
+| DB-B15 | Prompt shapes of the 1.4 contract, exercised with the assessable fields of every MCQ fixture in `pairs.json` (the fixture records are illustrative, not the domain contract) | Round-trip through JSONB and Zod without loss of assessable fields |
 | DB-B16 | Answer correction or content change of an ARCHIVED entry | `ENTRY_ARCHIVED`; no revision written |
 | DB-B17 | UNSPECIFIED-order permutation of a stored MCQ (QE-055); same options with contradictory declarations (QE-072); MEANINGFUL permutation | `REVIEW`, `REVIEW`, `CREATED`; the probe never matches a historical revision |
 | DB-B18 | Stored winner that fails validation when re-read (crafted as `qe_owner`, QE-084) | `REVIEW`; the valid candidate is not rejected |

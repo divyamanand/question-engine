@@ -1,6 +1,6 @@
 # Engine 01 database decisions (E1-DB-0xx)
 
-Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session. The [independent review](../architecture/engine-01-database-review.md) the same day superseded three of them and added E1-DB-015..020. Every node awaits master architecture review. Policy references cite 1.1 draft v2 at `bf6e16d` (D01–D19, OD01–OD16). Context: [HLD](../architecture/engine-01-database-hld.md), [LLD](../architecture/engine-01-database-lld.md).
+Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session; E1-DB-021 was added in the architecture freeze. The [independent review](../architecture/engine-01-database-review.md) the same day superseded three of them and added E1-DB-015..020. Every node awaits master architecture review. Policy references cite the owner-approved 1.1 policy at `325adcb` (D01–D19, OD01–OD24, mirrored as [E1-EQ nodes](engine-01-equivalence.md)). Context: [HLD](../architecture/engine-01-database-hld.md), [LLD](../architecture/engine-01-database-lld.md).
 
 ### E1-DB-001 — Stable question entry with immutable revisions
 
@@ -31,7 +31,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session.
 | Field | Content |
 | --- | --- |
 | Problem | Exactly one authoritative entry per prompt per bank, enforced under concurrency, while historical revisions keep their old fingerprints. |
-| Decision | `question_identity_registry` with PK `(bank_id, policy_version, prompt_fingerprint)`, one row per entry per policy, composite FKs tying it to the entry's current revision and that revision's computed fingerprint. The key is the prompt fingerprint, never the content fingerprint. |
+| Decision | `question_identity_registry` with PK `(bank_id, representation_version, prompt_fingerprint)` (column named by E1-DB-021; was `policy_version`), one row per entry per policy, composite FKs tying it to the entry's current revision and that revision's computed fingerprint. The key is the prompt fingerprint, never the content fingerprint. |
 | Why | Plain non-deferrable unique key: a valid `ON CONFLICT` arbiter, no predicate-matching traps. History never competes. Keying on content would admit answer conflicts as separate entries. |
 | Alternatives rejected | Partial unique index `WHERE is_current` on identity rows (mutable flag on immutable rows); fingerprint columns on the entry (one column set per policy); exclusion or deferrable constraint (cannot be an arbiter); SERIALIZABLE check-then-insert; advisory locks. |
 | Depends on | E1-DB-001, E1-DB-004, E1-DB-005; 1.1 D08, D14; charter Engine 01 exit gate |
@@ -47,7 +47,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session.
 | Why | Charter "keep content revision, schema, identity-policy and later model versions distinct"; 1.1 D08 "no silent cross-version comparison". |
 | Alternatives rejected | A single version number; storing only `representation_version` (hash or serialization changes would be invisible). Whether the registry key uses `policy_version` instead of D08's `representation_version` is open question U1. |
 | Depends on | 1.1 D08, OD09 |
-| Status | PROPOSED 2026-12-19 |
+| Status | SUPERSEDED by E1-DB-021, 2026-12-19 |
 | Owner | pending review |
 
 ### E1-DB-005 — SHA-256 `bytea` fingerprints plus stored canonical text
@@ -175,10 +175,10 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session.
 | Field | Content |
 | --- | --- |
 | Problem | Policy §6 row 4 sends an unspecified-order permutation (QE-055) and contradictory order declarations (QE-072) to REVIEW. Their prompt fingerprints differ by design, so an exact-key lookup cannot find the stored record, and the candidate was silently CREATED (review F-01, harness R01). |
-| Decision | `revision_identity.order_probe` (nullable, 32 bytes) holds, for MCQs, the hash of the canonical prompt with options sorted and `optionOrder` removed. A non-unique partial index `(policy_version, order_probe)` supports an advisory pre-admission lookup restricted to current entries in the bank. The domain returns REVIEW for a match with a different prompt fingerprint unless both sides declare MEANINGFUL. The probe is never unique and never an arbiter. |
+| Decision | `revision_identity.order_probe` (nullable, 32 bytes) holds, for MCQs, the hash of the canonical prompt with options sorted and `optionOrder` removed. A non-unique partial index `(representation_version, order_probe)` supports an advisory pre-admission lookup restricted to current entries in the bank. The domain returns REVIEW for a match with a different prompt fingerprint unless both sides declare MEANINGFUL. The probe is never unique and never an arbiter. |
 | Why | Still a function of one record, so it adds no similarity and cannot break transitivity. It is three index lookups (harness R02). Missing a probe match under a race creates two entries, a missed review rather than a false merge, which the 1.1 policy accepts. |
 | Alternatives rejected | Unique probe (would forbid legitimate MEANINGFUL permutations); scanning the bank's MCQs (unbounded); reject UNSPECIFIED order at admission (changes the proposed policy; kept as owner option U14). |
-| Depends on | E1-DB-003, E1-DB-011; 1.1 D05, D14 (row 4), OD05, OD11, OD01 |
+| Depends on | E1-DB-003, E1-DB-011; 1.1 D05, D14 (row 4), OD05, OD11, OD01 (all approved 2026-12-19; U14 closed). OD06's lint needs no probe: QE-069's prompts share a fingerprint |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |
 
@@ -199,7 +199,7 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session.
 | Field | Content |
 | --- | --- |
 | Problem | E1-DB-008 put the online policy-upgrade machinery (advisory gate on every write, dual writes, second-policy branches) into every 1.8 write path, before any second policy exists (review F-05). It also kept a redundant create-path savepoint (F-08) and did not warn against locking the entry inside a join (F-09). |
-| Decision | 1.8 runs with exactly one ADMITTING policy and no policy gate. READ COMMITTED; admission arbitrated by `INSERT … ON CONFLICT (bank_id, policy_version, prompt_fingerprint) DO NOTHING RETURNING`, with no savepoint; edits lock `question_entry` by id alone, then read the current revision and check the expected `revision_no`; the content-change registry `UPDATE` runs in a savepoint; a losing admission that finds no winner retries once, then returns `BUSY`. `policy_version` stays in every key. |
+| Decision | 1.8 runs with exactly one ADMITTING policy and no policy gate. READ COMMITTED; admission arbitrated by `INSERT … ON CONFLICT (bank_id, representation_version, prompt_fingerprint) DO NOTHING RETURNING`, with no savepoint; edits lock `question_entry` by id alone, then read the current revision and check the expected `revision_no`; the content-change registry `UPDATE` runs in a savepoint; a losing admission that finds no winner retries once, then returns `BUSY`. `representation_version` (E1-DB-021) stays in every key. |
 | Why | Verified on PostgreSQL 18.7: harness C01–C08, A01–A03, G01–G03. Halves the write paths 1.8's TDD must cover without closing the 1.9 upgrade. |
 | Alternatives rejected | Keep E1-DB-008 as is (correct, harness G04 and R04, but premature); SERIALIZABLE; advisory locks for uniqueness; target-less `ON CONFLICT`. |
 | Depends on | E1-DB-003; 00.1.3 isolation decision |
@@ -242,5 +242,18 @@ Nodes E1-DB-001..014 were PROPOSED on 2026-12-19 by the database design session.
 | Why | Charter: authorization before retrieval and scoped access. Verified: harness S16, S17. |
 | Alternatives rejected | Unscoped ports with checks in callers (one missed check leaks content); RLS now (no authorization model yet, U9); a tenant column on every table (speculative). |
 | Depends on | E1-DB-002; U9 |
+| Status | PROPOSED 2026-12-19 |
+| Owner | pending review |
+
+### E1-DB-021 — One representation version per identity recipe; D08's registry key
+
+| Field | Content |
+| --- | --- |
+| Problem | Approved 1.1 D08 (E1-EQ-008) names the uniqueness key `(bank_id, representation_version, prompt_fingerprint)`. E1-DB-004 keyed on a separate `policy_version` and left the difference as open question U1. The 1.1 record field `representationVersion` had no column (freeze conflicts C2, C3). |
+| Decision | `identity_policy` is keyed by `representation_version`. Any change to normalization rules, canonical serialization or hash algorithm creates a new `representation_version`. `revision_identity` and `question_identity_registry` carry `representation_version` instead of `policy_version`, so the registry key is D08's key exactly. A 1.1 record's `representationVersion` is the version that computed its identity; a candidate declaring a different version than the admitting one is REVIEW (row 3, OD09). |
+| Why | Conforms to an approved decision instead of asking to amend it, and removes one of four version numbers. Bumping on any recipe change keeps D08's "never compare across versions silently" true even for a hash change. Verified: harness 44/44 after the rename, D01 confirms the LLD and the tested SQL match. |
+| Alternatives rejected | Keep `policy_version` and amend D08 (changes an approved decision for no behavioural gain); keep both columns with `UNIQUE (representation_version)` (two isomorphic identifiers). |
+| Depends on | E1-EQ-008 (D08), E1-EQ-028 (OD09), E1-DB-003 |
+| Supersedes | E1-DB-004 |
 | Status | PROPOSED 2026-12-19 |
 | Owner | pending review |

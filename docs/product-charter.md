@@ -55,13 +55,13 @@ North star (future, empirical): improvement in delayed recall/transfer per unit 
 One atomic subproblem at a time; understand first principles -> requirements and decision records -> failing tests for behavior -> learner implements core -> review/refactor -> verify -> commit and report. Mentor prepares scaffolding/tests, reviews architecture/code and pushes agreed changes; learner runs local tests and owns core implementation unless explicitly delegated. Never claim tests executed without evidence. For each milestone report engine/subproblem, decisions, acceptance criteria, test evidence, commit, unresolved risks, next action. No unrelated scope expansion or changes to Memon. Scope and sequencing changes require explicit decision records, not silent drift.
 
 ## Current status
-Updated 2026-12-19 by the architecture-freeze integration (see [integration report](architecture/integration-freeze-report.md)). Nothing below is frozen yet.
+Updated 2026-12-19 by the architecture freeze (see [freeze report](architecture/integration-freeze-report.md)).
 
 | Workstream | Head | State |
 | --- | --- | --- |
-| Phase 00.1 backend foundation | 0cfa4fd (main) | Merged and on staging. Closure records (zod acceptance, deploy-workflow deferral, v0.0.1 tag) pending owner approval |
-| 1.1 Equivalence policy | bf6e16d (PR #2, draft) | 97 pairs: 89 PROPOSED, 8 DISPUTED, 0 APPROVED. OD01–OD16 and D01–D19 await owner rulings |
-| 1.1A Open-source feasibility | fe00f87 | Research report, recommendations only; evaluated the earlier 59-pair set. No dependency adopted |
-| Engine 01 database design | 31a0f09 | DG-001, DG-002 APPROVED; E1-DB-001..014 PROPOSED. Documentation only |
+| Phase 00.1 backend foundation | 014ab14 (main, tag `v0.0.1`) | Released: release closure (PR #5) merged, CI and staging passed |
+| 1.1 Equivalence policy | 325adcb (PR #2) | **APPROVED** by the owner: D01–D19, OD01–OD24, all 97 pairs, frozen (sha256 `10a199a9…26ab`) |
+| 1.1A Open-source feasibility | 3733010 (PR #6) | Complete; adopt/adapt/reject decisions ruled by OD17–OD24. Dependencies are added only in their milestones (1.2, 1.7) |
+| Engine 01 database design | 31a0f09 + review 654982c (PR #4) + freeze reconciliation | Reconciled with the approved policy; E1-DB-001..021 PROPOSED, awaiting owner review before 1.8 |
 
-Next action: owner rulings on 1.1 (OD01–OD16, D01–D19, disputed pairs), then E1-DB review and the 1.1A adopt/adapt/reject decisions. Milestone 1.2 starts from the `main` merge commit that contains the owner-approved 1.1 labels; that commit does not exist yet. This charter does not replace the detailed policy or resolve its open decisions.
+Next action: milestone 1.2 (text normalization), starting from the `main` merge commit of the architecture freeze (PR #3). The E1-DB review must be approved before 1.8 persistence. This charter does not replace the detailed policy.

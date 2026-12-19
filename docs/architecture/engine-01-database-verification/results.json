@@ -2,7 +2,7 @@
   "summary": {
     "server": "18.7 (Debian 18.7-1.pgdg12+5)",
     "node": "v24.22.2",
-    "database": "qe_verify_1797662372465",
+    "database": "qe_verify_1797664370876",
     "pass": 44,
     "fail": 0
   },
@@ -21,8 +21,8 @@
       "claim": "admission inserts entry, revision 1, identity, registry row (deferred cycle FK accepts the insert order)",
       "result": "PASS",
       "observed": {
-        "entryId": "18deb1d9-fd4c-4018-96b2-e9412bfbfa5d",
-        "revId": "7ea8df26-1e78-449e-88f2-7e64758acc41",
+        "entryId": "7c12f11d-5b78-4678-af34-06eb77714731",
+        "revId": "97e87d88-04f4-4f68-94b5-a545fef05e5f",
         "won": true
       }
     },
@@ -40,8 +40,8 @@
       "claim": "same fingerprint in another bank is admitted (SEPARATE_BANK -> CREATED)",
       "result": "PASS",
       "observed": {
-        "entryId": "83afa6d4-4f44-4a40-b3ec-9304580bf565",
-        "revId": "3b796b67-17d1-4846-9003-9dbae495fb1e",
+        "entryId": "3eafdf0d-00a4-4ecb-a317-a2890d7fa471",
+        "revId": "98f50d3f-dfe9-4da9-9f25-f7cc8c460255",
         "won": true
       }
     },
@@ -210,8 +210,8 @@
       "claim": "qe_app runs INSERT ... ON CONFLICT (pk) DO NOTHING RETURNING with INSERT+SELECT only",
       "result": "PASS",
       "observed": {
-        "entryId": "b52fdcb8-79ea-40c9-a067-c26c5976a4fb",
-        "revId": "a794b17b-0b53-4cdb-afde-917159071402",
+        "entryId": "aa37f586-06e1-4fa8-abc1-440ca3e30a84",
+        "revId": "88fbd87b-5061-42a6-a844-580fc0460730",
         "won": true
       }
     },
@@ -352,7 +352,7 @@
       "result": "PASS",
       "observed": {
         "kind": "REVISED",
-        "revId": "074b8060-aa8e-4939-8448-43b6eda65c03"
+        "revId": "c3aac092-c714-407b-87fd-19045f1fda88"
       }
     },
     {
@@ -370,7 +370,7 @@
       "result": "PASS",
       "observed": {
         "matches": 1,
-        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((policy_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (policy_version = 1)) / Filter: ((bank_id = '900dd51c-1dc1-4e3b-9500-84049df6807e'::uuid) AND (r.id = revision_id))"
+        "plan": "Nested Loop / ->  Nested Loop / ->  Index Scan using revision_identity_order_probe_ix on revision_identity ri / Index Cond: ((representation_version = 1) AND (order_probe = '\\xf83dddc849011bfeb22f81d05c20987bb9f7a738463aa05df791c1ca7ce6c503'::bytea)) / ->  Index Scan using question_revision_pkey on question_revision r / Index Cond: (id = ri.revision_id) / ->  Index Scan using question_identity_registry_entry_uq on question_identity_registry g / Index Cond: ((entry_id = r.entry_id) AND (representation_version = 1)) / Filter: ((bank_id = 'a2fa9e02-3343-449d-a886-ccf7f8ad73c6'::uuid) AND (r.id = revision_id))"
       }
     },
     {
